@@ -160,25 +160,31 @@ async function rooms(req: Request, url: URL, env: Env, ctx: ExecutionContext): P
   const b = await readBody(req);
   if (!b) return fail(400, "送った内容を読めませんでした。");
   if (id && !ROOM_ID.test(id)) return fail(404, "部屋が見つかりません。");
-  // 部屋を作る／答えを出す。どちらも1人版と同じ Decision を1回呼ぶ
-  if (!id || action === "answer") {
+  // 部屋を作る。名前だけで作れる。答えが付いていれば、作った人の最初の答えとして判定する
+  if (!id) {
     const name = cleanName(b.name), p = toProfile(b);
+    if (!name) return fail(400, "名前を入れてください。");
+    if (p && closed("draft", env, ctx)) return fail(503, CLOSED.draft);
+    const first = p ? await seatOf(p, name, env) : null, hostId = crypto.randomUUID().slice(0, 8);
+    log("room_create", { answered: !!p });
+    for (let i = 0; i < 3; i++) {
+      const rid = roomId(), t = newToken();
+      if (await room(env, rid).create(hostId, name, t, first)) return json({ room: rid, token: t, me: first ? hostId : null, name });
+    }
+    return fail(503, "部屋を作れませんでした。もう一度どうぞ。");
+  }
+  // 答えを出す。1人版と同じ Decision を1回呼ぶ
+  if (action === "answer") {
+    const t = typeof b.token === "string" && b.token ? b.token : null, p = toProfile(b);
+    const name = cleanName(b.name) || (t ? "-" : ""); // 部屋を作った人や答え直す人は、部屋にある名前を使う
     if (!name) return fail(400, "名前を入れてください。");
     if (!p) return fail(400, "自己紹介か質問の答えを1つ以上入れてください。");
     if (closed("draft", env, ctx)) return fail(503, CLOSED.draft);
-    if (id && !(await room(env, id).view(null))) return fail(404, "部屋が見つかりません。期限が切れたかもしれません。");
-    const { seat, slots } = await seatOf(p, name, env);
-    log("room_answer", { create: !id, pass: seat.pass ?? null });
-    if (!id) {
-      for (let i = 0; i < 3; i++) {
-        const rid = roomId(), t = newToken();
-        if (await room(env, rid).create(seat, slots, t)) return json({ room: rid, token: t, me: seat.id });
-      }
-      return fail(503, "部屋を作れませんでした。もう一度どうぞ。");
-    }
-    const t = typeof b.token === "string" && b.token ? b.token : newToken();
-    const r = await room(env, id).answer(seat, slots, t);
-    return r.ok ? json({ room: id, token: t, me: r.me }) : fail(409, r.error);
+    if (!(await room(env, id).view(null))) return fail(404, "部屋が見つかりません。期限が切れたかもしれません。");
+    const { seat, slots } = await seatOf(p, name, env), token = t ?? newToken();
+    log("room_answer", { pass: seat.pass ?? null });
+    const r = await room(env, id).answer(seat, slots, token);
+    return r.ok ? json({ room: id, token, me: r.me, name: r.name }) : fail(409, r.error);
   }
   const t = typeof b.token === "string" ? b.token : "";
   if (!t) return fail(403, "この部屋の参加者ではありません。");

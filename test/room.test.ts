@@ -94,7 +94,7 @@ describe("部屋", () => {
   });
   it("ほかの人に見せる形には、相性の一覧も答えも入らない", () => {
     const seats = [person("a", [["jimny", 0.9]]), person("b", [["nbox", 0.9]])].map((m) => ({ ...m, use: "kids", slots: { budget: "b1" }, token: "secret" }));
-    const v = publicView({ status: "done", host: "a", seats, result: lock(seats, 1, CARS, 0) }, "b");
+    const v = publicView({ status: "done", hostName: "a", seats, result: lock(seats, 1, CARS, 0) }, "b", false);
     const raw = JSON.stringify(v);
     for (const bad of ["cars", "fits", "slots", "token", "secret", "b1", "退場"]) expect(raw).not.toContain(bad);
     expect(v).toMatchObject({ me: "b", isHost: false, host: "a" });

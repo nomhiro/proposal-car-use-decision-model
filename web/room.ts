@@ -13,7 +13,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (id: string) => document.getElementById(id)!;
 const id = location.pathname.split("/")[2] ?? "";
 /** この端末だけに残す、自分の token と答え。答えは口説き文句を書くときにだけ送る */
-interface Saved { token: string; me: string; taps: Record<string, string>; text: string }
+interface Saved { token: string; me: string | null; taps?: Record<string, string>; text?: string }
 const saved: Saved | null = (() => { try { return JSON.parse(localStorage.getItem(`kd:room:${id}`) ?? "null"); } catch { return null; } })();
 /** 答えから付ける守備位置 */
 const POS: Record<string, string> = { kids: "送迎担当", outdoor: "外遊び派", daily: "通勤派", drive: "走り屋", work: "働き者", rare: "月イチ派" };
@@ -44,12 +44,12 @@ const post = async (action: string, body: object) => {
 let poll = 0;
 function lobby() {
   const n = view.seats.length, link = `${location.origin}/g/${id}`, invite = `${view.host}さんが、クルマドラフト会議の部屋を作りました。答えると、40台のクルマがあなたを指名します。`;
-  app.innerHTML = `<div class="sign lobby-sign"><h1>${esc(view.host)}さんの部屋</h1><p>指名会議の控室です。${n}人が答えました（${MAX_SEATS}人まで）</p></div>
-<ol class="lot-row seats" aria-label="答えた人">${view.seats.map((s) => `<li class="${s.id === view.me ? "me" : ""}">${s.id === view.me ? `<span class="you">あなた</span>` : ""}<span class="spot"></span><span class="who" style="--n:${Math.max(3, [...s.name].length)}">${esc(s.name)}</span><span class="pos">${POS[s.use] ?? ""}</span></li>`).join("")}</ol>
+  app.innerHTML = `<div class="sign lobby-sign"><h1>${esc(view.host)}さんの部屋</h1><p>指名会議の控室です。${n ? `${n}人が答えました（${MAX_SEATS}人まで）` : `まだ誰も答えていません（${MAX_SEATS}人まで）`}</p></div>
+${!n ? "" : `<ol class="lot-row seats" aria-label="答えた人">${view.seats.map((s) => `<li class="${s.id === view.me ? "me" : ""}">${s.id === view.me ? `<span class="you">あなた</span>` : ""}<span class="spot"></span><span class="who" style="--n:${Math.max(3, [...s.name].length)}">${esc(s.name)}</span><span class="pos">${POS[s.use] ?? ""}</span></li>`).join("")}</ol>`}
 <section class="step"><h2>友だちを呼ぶ</h2><p>リンクを送ると、7日間この部屋に参加できます。</p>
 <div class="share"><a class="btn line" href="https://line.me/R/share?text=${encodeURIComponent(`${invite}\n${link}`)}" target="_blank" rel="noopener">LINEで送る</a><button class="btn" type="button" id="copy">リンクをコピー</button></div><p id="copied" class="small" role="status"></p></section>
-<section class="step">${view.me ? `<p>あなたは答えました。<a href="/?room=${id}">答えを直す</a></p>` : view.full ? `<p>この部屋は満員です。</p>` : `<a class="btn main" href="/?room=${id}">自分も答える</a>`}</section>
-<section class="step">${view.isHost ? `<h2>会議を開く</h2><p>締め切ると、答えた${n}人で会議を開きます。まだ答えていない人は入れません。</p><button class="go" type="button" id="start" ${n < 2 ? "disabled" : ""}>${n < 2 ? "2人以上が答えると開けます" : `締め切って、${n}人で会議を開く`}</button><p id="err" class="small" role="alert"></p>`
+<section class="step">${view.me ? `<p>あなたは答えました。<a href="/?room=${id}">答えを直す</a></p>` : view.full ? `<p>この部屋は満員です。</p>` : `${view.isHost ? "<p>友だちにリンクを送ったら、自分も答えてください。</p>" : ""}<a class="btn main" href="/?room=${id}">自分も答える</a>`}</section>
+<section class="step">${view.isHost ? `<h2>会議を開く</h2><p>${n < 2 ? "2人以上が答えると、会議を開けます。" : `締め切ると、答えた${n}人で会議を開きます。`}まだ答えていない人は入れません。</p><button class="go" type="button" id="start" ${n < 2 ? "disabled" : ""}>${n < 2 ? "2人以上が答えると開けます" : `締め切って、${n}人で会議を開く`}</button><p id="err" class="small" role="alert"></p>`
     : `<p>${esc(view.host)}さんが会議を開くと、ここで中継が始まります。このページを開いたまま待てます。</p>`}</section>`;
   $("copy").onclick = async () => { try { await navigator.clipboard.writeText(link); $("copied").textContent = "コピーしました"; } catch { $("copied").textContent = link; } };
   document.getElementById("start")?.addEventListener("click", async (e) => {
@@ -67,7 +67,7 @@ function gone() { app.innerHTML = `<div class="call"><p id="call">この部屋�
 /* ---- 口説き文句。中継が始まったら裏で書いてもらう ---- */
 let pitch: Promise<{ buy: Buy; speech: Speech; by: string } | null> = Promise.resolve(null);
 const mine = () => view.result!.picks.find((p) => p.member === view.me);
-function askPitch() { if (saved && mine()?.car) pitch = post("pitch", { token: saved.token, taps: saved.taps, text: saved.text }).catch(() => null); }
+function askPitch() { if (saved && mine()?.car) pitch = post("pitch", { token: saved.token, taps: saved.taps ?? {}, text: saved.text ?? "" }).catch(() => null); }
 
 /* ---- 中継 ---- */
 type Scene =
