@@ -21,6 +21,8 @@ let read: Record<string, string> = {}, editing: string | null = null;
 let sent = "", seq = 0, flight: AbortController | null = null, timer = 0;
 const about = $<HTMLTextAreaElement>("about"), words = $<HTMLDetailsElement>("words"), board = $("board"), go = $<HTMLButtonElement>("go"), meter = $("meter"), stage = $<HTMLDialogElement>("stage"), stageIn = $("stage-in");
 
+/** グループ版の部屋に答えを出すとき（/?room=部屋の番号） */
+const joinRoom = /^[a-z2-9]{10}$/.test(new URLSearchParams(location.search).get("room") ?? "") ? new URLSearchParams(location.search).get("room")! : null;
 /** 押した札と、自分の言葉を合わせた自己紹介 */
 const told = () => [chipText(on), about.value.trim()].filter(Boolean).join("\n");
 const silent = () => !told() && !Object.keys(taps).length;
@@ -113,7 +115,7 @@ function refresh() {
   const n = rest().length, quiet = silent();
   $("left").textContent = n ? `あと${n}問` : "";
   $("road").style.setProperty("--p", String(1 - n / ORDER.length)); $("bubble").style.setProperty("--p", String(1 - n / ORDER.length));
-  go.disabled = quiet; go.textContent = quiet ? "1つ答えると始められます" : "ドラフトを始める";
+  go.disabled = quiet; go.textContent = quiet ? "1つ答えると始められます" : joinRoom ? "部屋に答えを出す" : "ドラフトを始める";
   for (const b of $("ask").querySelectorAll<HTMLElement>("[data-chip]")) b.setAttribute("aria-pressed", String(on.has(b.dataset.chip!)));
   for (const b of $("ask").querySelectorAll<HTMLElement>("[data-opt]")) b.setAttribute("aria-pressed", String((taps[now!] ?? read[now!]) === b.dataset.opt));
   const next = $("ask").querySelector<HTMLElement>(".next");
@@ -225,6 +227,7 @@ const yen = (q: Quote) => (q.buy === "cash" ? `一括 ${Math.round(q.total / 10_
 const BY = { decision: "Decision-1.1", code: "プログラム", llm: "LLM" };
 
 go.addEventListener("click", async () => {
+  if (joinRoom) return nameForm(joinRoom);
   stageIn.innerHTML = `<div class="call"><div class="sign" id="call">第1巡選択希望オーナー<b>あなた</b></div><div class="lamps" role="status" aria-label="会議中"><i></i><i></i><i></i></div></div>`;
   stage.showModal(); stage.scrollTop = 0; document.body.style.overflow = "hidden";
   const opened = Date.now(); let result: Result | null = null;
@@ -247,7 +250,7 @@ go.addEventListener("click", async () => {
 });
 const close = () => { stage.close(); };
 stage.addEventListener("close", () => { document.body.style.overflow = ""; if (!editing && !words.contains(document.activeElement)) go.focus(); });
-stageIn.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-close]"); if (!b) return; editing = null; close(); if (b.dataset.close) edit(b.dataset.close); });
+stageIn.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("[data-room]")) return nameForm(null); const b = (e.target as HTMLElement).closest<HTMLElement>("[data-close]"); if (!b) return; editing = null; close(); if (b.dataset.close) edit(b.dataset.close); });
 function oops(message: string) { stageIn.innerHTML = `<div class="call"><p id="call" tabindex="-1">${esc(message)}</p><button class="btn" data-close>もどる</button></div>`; $("call").focus({ preventScroll: true }); }
 
 const stagesHtml = (s: Stage[], ms: number) => `<details class="stages"><summary>この指名の裏側（発表まで${(ms / 1000).toFixed(1)}秒）</summary><table>${s.map((x) =>
@@ -303,8 +306,46 @@ function share(car: Car | null, buy: Buy, speech: string | null) {
   const url = `${location.origin}/r/${car ? `${car.id}-${buy}` : NO_DRAFT}`, keep = ($("share").querySelector("input") as HTMLInputElement | null)?.checked ?? false;
   const text = (on: boolean) => car ? `${car.maker} ${car.name}から1位指名されました。買い方は「${BUY_LABEL[buy]}」。${on && speech ? `\n「${[...speech].slice(0, 60).join("")}${[...speech].length > 60 ? "…" : ""}」` : ""}\n#クルマドラフト会議` : "40台のクルマ全員に指名を見送られました。\n#クルマドラフト会議";
   const link = (on: boolean) => `https://x.com/intent/post?text=${encodeURIComponent(text(on))}&url=${encodeURIComponent(url)}`;
-  $("share").innerHTML = `${speech ? `<label><input type="checkbox" ${keep ? "checked" : ""}>口説き文句も載せる（話した内容が入ることがあります）</label>` : ""}<a class="btn x" target="_blank" rel="noopener" href="${link(keep)}">Xで報告する</a><button class="btn" data-close>答えを変えて、もう一度</button>`;
+  $("share").innerHTML = `${speech ? `<label><input type="checkbox" ${keep ? "checked" : ""}>口説き文句も載せる（話した内容が入ることがあります）</label>` : ""}<a class="btn x" target="_blank" rel="noopener" href="${link(keep)}">Xで報告する</a><button class="btn" type="button" data-room>友だちと指名会議を開く</button><button class="btn" data-close>答えを変えて、もう一度</button>`;
   $("share").querySelector("input")?.addEventListener("change", (e) => { $("share").querySelector("a")!.href = link((e.target as HTMLInputElement).checked); });
+}
+
+/* ---- グループ版 ---- */
+/** 部屋で使う名前を聞いて、答えを部屋に出す。room が null なら部屋を作る */
+function nameForm(room: string | null) {
+  const last = localStorage.getItem("kd:name") ?? "";
+  stageIn.innerHTML = `<form class="res naming" id="naming"><p class="sub">${room ? "部屋に答えを出します" : "友だちと指名会議を開きます"}</p><h2 id="call" tabindex="-1">部屋で使う名前</h2>
+<label for="nick">ほかの参加者に見えます。本名でなくてかまいません（8文字まで）</label><input id="nick" maxlength="8" autocomplete="nickname" required value="${esc(last)}">
+<p class="small">${room ? "" : "部屋を作ると、あなたの答えで最初の席に座ります。"}部屋には名前、選んだ答え、40台との相性を保存し、7日で消します。書いた文章は保存せず、この端末にだけ残します。</p>
+<p id="nick-err" class="small" role="alert"></p><div class="share"><button class="btn x" type="submit">${room ? "部屋に答えを出す" : "部屋を作る"}</button><button class="btn" type="button" data-close>もどる</button></div></form>`;
+  if (!stage.open) { stage.showModal(); document.body.style.overflow = "hidden"; }
+  stage.scrollTop = 0; $("nick").focus();
+  $("naming").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const nick = $<HTMLInputElement>("nick").value.trim(), btn = stageIn.querySelector<HTMLButtonElement>("[type=submit]")!;
+    if (!nick) return;
+    btn.disabled = true; btn.textContent = "40台が採点しています…";
+    const old = room ? JSON.parse(localStorage.getItem(`kd:room:${room}`) ?? "null") : null;
+    try {
+      const r = await fetch(room ? `/api/rooms/${room}/answer` : "/api/rooms", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: nick, taps, text: told(), token: old?.token }) });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error);
+      localStorage.setItem("kd:name", nick);
+      localStorage.setItem(`kd:room:${j.room}`, JSON.stringify({ token: j.token, me: j.me, taps, text: told() }));
+      location.href = `/g/${j.room}`;
+    } catch (x) { $("nick-err").textContent = (x as Error).message || "通信が切れました。もう一度どうぞ。"; btn.disabled = false; btn.textContent = room ? "部屋に答えを出す" : "部屋を作る"; }
+  });
+}
+if (joinRoom) {
+  const old = JSON.parse(localStorage.getItem(`kd:room:${joinRoom}`) ?? "null");
+  fetch(`/api/rooms/${joinRoom}`, { headers: old ? { "x-room-token": old.token } : {} }).then(async (r) => {
+    $("friend").hidden = false;
+    if (!r.ok) { $("friend").textContent = "部屋が見つかりません。作ってから7日たつと消えます。1人で会議を開くこともできます。"; return; }
+    const v = await r.json();
+    if (v.status === "done") { location.replace(`/g/${joinRoom}`); return; }
+    $("friend").textContent = `${v.host}さんの部屋の指名会議に${v.me ? "答え直して" : "参加して"}います。答え終わったら「部屋に答えを出す」を押してください。`;
+  }).catch(() => {});
+  document.querySelector(".privacy")!.textContent = "選んだ内容と書いた内容は、Microsoft Azure上のAIに送って判定に使います。部屋には名前、選んだ答え、相性を保存し、7日で消します。書いた文章は保存しません。";
 }
 
 /* ---- はじめの表示 ---- */

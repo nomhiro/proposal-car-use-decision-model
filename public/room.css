@@ -1,0 +1,89 @@
+/* グループ版の中継と結果一覧。地の色、看板、ナンバー、駐車場は1人版と同じものを使う */
+body.room{padding-bottom:0;min-height:100dvh}
+.proto{background:var(--kei);color:var(--ink);text-align:center;font-size:.8rem;font-weight:700;padding:.25rem 1rem}
+#app{max-width:40rem;margin:auto;padding:.8rem 1rem 1.5rem}
+.hall{display:grid;grid-template-rows:auto 1fr auto auto;gap:.8rem;min-height:calc(100dvh - 3.2rem)}
+.hall-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-weight:700}
+.hall-top h1{font:800 1.05rem/1.4 var(--round)}
+.hall-top p{font-size:.85rem;white-space:nowrap}
+/* 読み上げの看板。1人版の発表と同じ二重の縁 */
+.board-call{display:grid;align-content:center;text-align:center;gap:.4rem;min-height:21rem}
+.board-call .sign{padding:.8rem 1rem;font:800 clamp(1rem,4.6vw,1.3rem)/1.5 var(--round)}
+.board-call .sign b{display:block;font-size:clamp(2rem,10vw,3.2rem);line-height:1.25}
+.board-call .lane{overflow:hidden;margin:0 -1rem;background:linear-gradient(var(--ground) 80%,var(--road) 80%)}
+.board-call .lane svg{display:block;width:min(78%,24rem);margin:auto}
+.board-call .lane.go svg{animation:drive .9s cubic-bezier(.15,.8,.3,1) both}
+.to{font:800 clamp(1.3rem,6vw,1.8rem)/1.4 var(--round)}
+.to small{display:block;font:700 .9rem/1.5 var(--body);color:#454d51}
+.crush{justify-self:center;margin-top:.2rem;padding:.25rem .7rem;border:2px solid var(--ink);border-radius:6px;background:#fff;font-weight:700;font-size:.92rem}
+/* 抽選の封筒 */
+.envs{display:flex;justify-content:center;gap:1rem;margin-top:.6rem}
+.env{position:relative;width:7.2rem;aspect-ratio:1.5;border:3px solid var(--ink);border-radius:6px;background:#fff;font:800 .95rem/1.3 var(--round);display:grid;place-items:end center;padding-bottom:.5rem}
+.env::before{content:"";position:absolute;inset:0 0 auto;height:55%;background:linear-gradient(to bottom right,transparent 49%,var(--ink) 49% 51%,transparent 51%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49%,var(--ink) 49% 51%,transparent 51%) right/50% 100% no-repeat}
+.env.win{background:#fff3c4}
+.env.win::after{content:"交渉権確定";position:absolute;top:-.9rem;right:-.8rem;padding:.15rem .4rem;border:3px solid var(--stamp);border-radius:6px;background:#fff;color:var(--stamp);font-size:.8rem;transform:rotate(8deg)}
+.env.lose{opacity:.45}
+.board-call .go-btn{justify-self:center;margin-top:.8rem;min-height:3.2rem;padding:0 1.6rem;border:0;border-radius:10px;background:var(--stamp);color:#fff;font:800 1.1rem/1 var(--round)}
+.board-call .go-btn:hover{background:#a51124}
+/* 駐車場。1人1枠で、交渉権が決まったクルマがそこに停まる */
+.lot-row{list-style:none;padding:.7rem .5rem .6rem;margin:0;background:var(--road);border-radius:6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(4.2rem,1fr));gap:.5rem 0}
+.lot-row li{border-left:3px solid rgb(255 255 255/.72);padding:0 .3rem;color:#fff;text-align:center;min-width:0}
+.lot-row li:last-child{border-right:3px solid rgb(255 255 255/.72)}
+.spot{display:grid;place-items:end center;height:3.2rem}
+.spot svg{width:100%;display:block}
+.spot .q{display:flex;gap:2px;align-items:end;justify-content:center;width:100%}
+.spot .q svg{flex:1;min-width:0;width:auto;opacity:.6}
+.lot-row li{container-type:inline-size}
+.lot-row .who{display:block;font:800 min(.9rem,calc(96cqi/var(--n)))/1.3 var(--round);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:.25rem}
+.lot-row .pos{display:block;font-size:.68rem;line-height:1.3}
+.lot-row li{position:relative}
+.lot-row .me{background:rgb(255 255 255/.12)}
+.you{position:absolute;top:-.55rem;left:50%;transform:translateX(-50%);padding:0 .35rem;border-radius:4px;background:var(--stamp);font-size:.66rem;font-weight:700;line-height:1.5;white-space:nowrap}
+.lot-row .park svg{animation:park .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes park{from{transform:translateY(-70%);opacity:0}}
+.ctrl{display:flex;gap:.5rem}
+.ctrl button{min-height:2.9rem;padding:.3rem .9rem;border:2px solid var(--ink);border-radius:8px;background:#fff;font-weight:700}
+.ctrl button:hover{background:#e9eceb}
+.ctrl .skip{margin-left:auto}
+/* 結果一覧 */
+.sheet h1{font:800 clamp(1.5rem,6.6vw,2.1rem)/1.3 var(--round);margin-top:.4rem}
+.sheet .meta{font-size:.9rem;color:#454d51}
+.picks{list-style:none;padding:0;margin-top:1rem;border-top:3px solid var(--ink)}
+.picks>li{display:grid;grid-template-columns:5.4rem 1fr;gap:.2rem .8rem;padding:.8rem .2rem;border-bottom:1px solid #8b9498}
+.picks .me{background:#fff;box-shadow:inset 5px 0 0 var(--stamp);padding-left:.7rem}
+.picks .car svg{display:block;width:100%}
+.picks .car .plate{width:78%;margin:.2rem auto 0}
+.picks h2{font:800 1.1rem/1.4 var(--round)}
+.picks h2 small{font:700 .8rem var(--body);color:#454d51;margin-left:.3rem}
+.picks .got{font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.3rem}
+.tags span{font-size:.78rem;font-weight:700;padding:.05rem .45rem;border-radius:4px;background:var(--sign);color:#fff}
+.tags .hot{background:var(--stamp)}
+.tags .soft{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.picks .say{grid-column:1/-1;font:500 .95rem/1.75 var(--round);padding:.5rem .7rem;border-left:3px solid var(--ink);background:rgb(255 255 255/.6)}
+.picks .note{grid-column:1/-1;font-size:.85rem;color:#454d51}
+.all{margin-top:1.4rem;padding:1rem;border-radius:10px;background:var(--sign);color:#fff;box-shadow:inset 0 0 0 4px var(--sign),inset 0 0 0 7px #fff;display:grid;grid-template-columns:7rem 1fr;gap:.8rem;align-items:center}
+.all h2{font:800 1.15rem/1.4 var(--round)}
+.all p{font-size:.88rem;line-height:1.6}
+.all .bay{background:linear-gradient(#f3f5f4 84%,#8b9398 84%);border-radius:6px;overflow:hidden}
+.all svg{display:block;width:100%;margin-top:4%}
+@media(prefers-reduced-motion:reduce){.board-call .lane.go svg,.lot-row .park svg{animation:none}}
+.signed{display:grid;grid-template-columns:auto auto;justify-content:center;gap:.3rem 1.2rem;margin-top:.4rem;font:800 1.2rem/1.4 var(--round);text-align:left}
+.signed dd{margin:0}
+.signed dt::after{content:"";}
+.all h2 b{display:block;font-size:1.5rem}
+h1:focus{outline:0;box-shadow:none}
+.hall{min-height:calc(100dvh - 2.4rem)}
+.shown{display:contents}
+.lobby-sign{margin-bottom:1rem}
+.lobby-sign h1{font:800 clamp(1.5rem,6.6vw,2.2rem)/1.25 var(--round)}
+.seats .spot{height:1rem}
+.step{margin-top:1.4rem}
+.step h2{margin-bottom:.3rem}
+.step .share{margin-top:.6rem}
+.btn.line{background:#06c755;border-color:#06c755;color:#fff}
+.btn.main{background:var(--ink);color:#fff}
+.step a:not(.btn){color:var(--sign);font-weight:700}
+.step .go{width:100%;margin-top:.6rem}
+.picks .say small{display:block;margin-top:.3rem;font:700 .85rem var(--body)}
+.call{display:grid;gap:1rem;padding:3rem 0;text-align:center}

@@ -5,7 +5,7 @@
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-12-16",
   "workers_dev": true,
-  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/r/*"] },
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/r/*", "/g/*"] },
   "vars": {
     "DECISION_ENDPOINT": "https://aif-kuruma-draft-jpe.cognitiveservices.azure.com",
     // 入力中の採点と指名でデプロイを分け、採点が混んでも指名が止まらないようにする
@@ -18,8 +18,8 @@
     "DRAFT_PER_DAY": "20000",
     "LLM_PER_DAY": "3000"
   },
-  "durable_objects": { "bindings": [{ "name": "LEDGER", "class_name": "Ledger" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Ledger"] }],
+  "durable_objects": { "bindings": [{ "name": "LEDGER", "class_name": "Ledger" }, { "name": "ROOM", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Ledger"] }, { "tag": "v2", "new_sqlite_classes": ["Room"] }],
   "ratelimits": [
     { "name": "SCOUT_LIMIT", "namespace_id": "2601", "simple": { "limit": 90, "period": 60 } },
     { "name": "DRAFT_LIMIT", "namespace_id": "2602", "simple": { "limit": 20, "period": 60 } }

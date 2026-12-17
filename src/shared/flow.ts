@@ -6,7 +6,9 @@ import { runoff, type LlmConfig } from "./llm";
 export interface Stage { by: "decision" | "code" | "llm"; what: string; ms: number; tokens?: number }
 export interface Choice {
   kind: "blocked" | "none" | "offtopic" | "car";
-  slots: SlotValues; order: Ranked[]; split: boolean; eased: boolean; byBudget?: boolean; safe: boolean; llmOk: boolean; stages: Stage[];
+  slots: SlotValues; order: Ranked[];
+  /** 退場したクルマも含めた40台。グループ版の「全員で1台」に使う */
+  all: Ranked[]; split: boolean; eased: boolean; byBudget?: boolean; safe: boolean; llmOk: boolean; stages: Stage[];
   usage: { decision: number; input: number; output: number };
 }
 /** 決選投票に残す台数 */
@@ -23,7 +25,7 @@ export async function choose(p: Profile, cfg: { decision: DecisionConfig; runoff
   if (eased) { ranked = rank(first.answers, { ...rest, people: "four" }); alive = ranked.filter((r) => !r.out); }
   const safe = (first.answers.attack?.noul ?? 0) < TH.attack;
   stages.push({ by: "code", what: `高さ、定員、予算で${ranked.length - alive.length}台が退場`, ms: 0 });
-  const base = { slots, order: alive, split: false, eased: eased && alive.length > 0, safe, llmOk: false, stages, usage: { decision: first.tokens, input: 0, output: 0 } };
+  const base = { slots, order: alive, all: ranked, split: false, eased: eased && alive.length > 0, safe, llmOk: false, stages, usage: { decision: first.tokens, input: 0, output: 0 } };
   // 月1万円では、どのクルマも持てない。条件をゆるめさせるより、持たない暮らしを勧める
   if (!alive.length && slots.budget === "b1") return { ...base, kind: "none", byBudget: true };
   if (!alive.length) return { ...base, kind: "blocked" };
