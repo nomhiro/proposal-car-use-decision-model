@@ -48,7 +48,7 @@ function paint(rows: Row[]) {
     else li.querySelector(".plate-num")!.textContent = plateNumber(r.fit);
     board.append(li);
   }
-  const top = sorted.filter((r) => !r.out).slice(0, 4); lead(top);
+  const top = sorted.filter((r) => !r.out).slice(0, 4); lead(top); toHall(top.map((r) => r.id), !top.length && rows.length > 0);
   if (calm) return top[0]?.id;
   for (const [id, li] of items) {
     const a = was.get(id)!, b = li.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
@@ -68,7 +68,7 @@ function lead(top: Row[]) {
   }
 }
 function reset() {
-  lead([]);
+  lead([]); toHall([]);
   for (const car of CARS) { const li = items.get(car.id)!; li.innerHTML = card(car, null); board.append(li); }
   meter.textContent = "話を聞くと、40台が並び替わります";
 }
@@ -372,6 +372,43 @@ if (joinRoom) {
     $("friend").textContent = v.isHost && !v.me ? "あなたの部屋です。答え終わったら「部屋に答えを出す」を押してください。" : `${v.host}さんの部屋の指名会議に${v.me ? "答え直して" : "参加して"}います。答え終わったら「部屋に答えを出す」を押してください。`;
   }).catch(() => {});
   document.querySelector(".privacy")!.textContent = "選んだ内容と書いた内容は、Microsoft Azure上のAIに送って判定に使います。部屋には名前、選んだ答え、相性、結果、口説き文句を保存し、7日で消します。書いた文章はこの端末にだけ残します。";
+}
+
+/* ---- 3Dの会場（背景）。選んだ人にだけ three.js を読み込む。道路の帯が会場をのぞく窓になり、いまの1位が回転台に載る ---- */
+type StageMod = typeof import("./stage3d");
+const gl = (() => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } })();
+const view3d = $<HTMLButtonElement>("view3d"), road = $("road");
+const idle = [...CARS].sort(() => Math.random() - 0.5).slice(0, 4).map((c) => c.id);
+let hall: import("./stage3d").Stage | null = null, hallLoading = false, ranked: string[] = [], allOut = false;
+function hallState(): import("./stage3d").StageState {
+  const name = (id: string) => CAR_BY_ID.get(id)!.name;
+  if (allOut) return { parked: {}, waiting: {}, pool: [], passed: [], cue: { kind: "lineup", title: "いまの条件に合うクルマがいません", big: "全車、見送り", sub: "答えを変えると戻ってきます", note: "", lines: [], hero: null, pic: null, who: [] } };
+  const top = ranked.length ? ranked : idle, [hero, ...rest] = top;
+  const cue = ranked.length
+    ? { kind: "lineup" as const, title: "いまの相性 1位", big: name(hero!), sub: rest.map((id, k) => `${k + 2}位 ${name(id)}`).join("　"), note: "", lines: [], hero: hero!, pic: hero!, who: [] }
+    : { kind: "lineup" as const, title: "40台が、あなたの話を待っています", big: "クルマドラフト会議", sub: "答えるたびに、相性のいい1台が回転台に上がります", note: "", lines: [], hero: hero!, pic: null, who: [] };
+  return { parked: {}, waiting: {}, pool: rest, passed: [], cue };
+}
+function toHall(top: string[], none = false) { ranked = top; allOut = none; hall?.apply(hallState(), true); }
+function label() { view3d.textContent = hallLoading ? "読み込み中…" : hall ? "ふつうの画面にもどす" : "3Dの会場で答える"; }
+async function hallOn() {
+  if (hall || hallLoading) return;
+  hallLoading = true; label();
+  try {
+    const url = "/stage3d.js", mod = (await import(url)) as StageMod;
+    if (localStorage.getItem("kd:hall") !== "3d") return; // 読み込み中に戻された
+    const host = document.createElement("div"); host.id = "hall3d"; document.body.prepend(host); document.body.classList.add("d3h");
+    hall = mod.createStage(host, [], calm, { window: () => road, maxFps: 30 });
+    hall.apply(hallState(), false); hall.suspend(stage.open);
+  } catch { localStorage.setItem("kd:hall", "2d"); hallOff(); } finally { hallLoading = false; label(); }
+}
+function hallOff() { hall?.dispose(); hall = null; document.getElementById("hall3d")?.remove(); document.body.classList.remove("d3h"); label(); }
+if (gl) {
+  view3d.hidden = false; label();
+  view3d.addEventListener("click", () => { const on = !hall && !hallLoading; localStorage.setItem("kd:hall", on ? "3d" : "2d"); if (on) void hallOn(); else hallOff(); });
+  if (localStorage.getItem("kd:hall") === "3d") requestAnimationFrame(() => void hallOn());
+  // 結果の画面を重ねているあいだは、会場を描かない
+  new MutationObserver(() => hall?.suspend(stage.open)).observe(stage, { attributes: true, attributeFilter: ["open"] });
 }
 
 /* ---- はじめの表示 ---- */

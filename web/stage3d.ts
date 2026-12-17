@@ -7,18 +7,22 @@ import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
+import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { Reflector } from "three/examples/jsm/objects/Reflector.js";
 import { CAR_BY_ID, type Car } from "../src/shared/cars";
 import { look } from "../src/shared/look";
 import { ROOF, WINDOW, silhouette, type P } from "../src/shared/silhouette";
 
 export interface StageSeat { id: string; name: string; pos: string; me: boolean }
-export type CueKind = "intro" | "round" | "nominate" | "lottery" | "opened" | "signs" | "pass" | "speech" | "together";
+/** lineup は1人版の質問画面。いまの1位を回転台に載せ、窓（opts.window）の奥に見せ続ける */
+export type CueKind = "intro" | "round" | "nominate" | "lottery" | "opened" | "signs" | "pass" | "speech" | "together" | "lineup";
 /** 場面の見出しと映すもの。大型画面に出す文字、hero: 回転台に載せる車のキー（全員の1台は group:id）、pic: 画面に出す車、who: 映す人 */
 export interface StageCue { kind: CueKind; title: string; big: string; sub: string; note: string; lines: [string, string][]; hero: string | null; pic: string | null; who: string[] }
 /** parked: 交渉権が決まった車、waiting: その人を指名して来ている車、pool: この回にまだ指名していない車 */
 export interface StageState { parked: Record<string, string>; waiting: Record<string, string[]>; pool: string[]; passed: string[]; cue: StageCue }
-export interface Stage { apply(s: StageState, animate: boolean): void; pause(on: boolean): void; dispose(): void }
+export interface Stage { apply(s: StageState, animate: boolean): void; pause(on: boolean): void; suspend(on: boolean): void; dispose(): void }
+/** window: 回転台を、この要素の真ん中に見せる。maxFps: 背景として使うときは描く回数を減らす */
+export interface StageOptions { window?: () => HTMLElement | null; maxFps?: number }
 
 type V3 = THREE.Vector3;
 const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
@@ -173,7 +177,7 @@ interface Beam { m: THREE.Mesh; mat: THREE.ShaderMaterial; from: V3; to: V3; spr
 interface Move { p0: V3; p1: V3; y0: number; y1: number; h: number; t: number; dur: number; wait: number; leave: boolean; back: boolean }
 interface Mob extends Built { id: string; yaw: number; move: Move | null }
 
-export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean): Stage {
+export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean, opts: StageOptions = {}): Stage {
   const force = new URLSearchParams(location.search).has("hq"); // 確認用：重くても画質を落とさない
   const small = matchMedia("(pointer: coarse)").matches || Math.min(innerWidth, innerHeight) < 700;
   let hq = !small;
@@ -181,7 +185,7 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
   const ratio = () => Math.min(devicePixelRatio, hq ? 1.75 : 1.5);
   renderer.setPixelRatio(ratio());
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
-  renderer.shadowMap.enabled = hq; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = hq; renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.domElement.setAttribute("aria-hidden", "true");
   host.append(renderer.domElement);
 
@@ -212,7 +216,7 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
   const floor = mesh(new THREE.PlaneGeometry(90, 90), floorMat); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
   function useMirror(on: boolean) {
     if (on && !mirror) {
-      mirror = new Reflector(new THREE.PlaneGeometry(90, 90), { clipBias: 0.003, textureWidth: 512, textureHeight: 512, color: 0x8a909c });
+      mirror = new Reflector(new THREE.PlaneGeometry(90, 90), { clipBias: 0.003, textureWidth: 512, textureHeight: 512, color: 0x8a909c, multisample: 0 });
       mirror.rotation.x = -Math.PI / 2; mirror.position.y = -0.002; scene.add(mirror);
     } else if (!on && mirror) { scene.remove(mirror); mirror.dispose(); mirror = null; }
     Object.assign(floorMat, on ? { transparent: true, opacity: 0.82, roughness: 0.4, metalness: 0.2 } : { transparent: false, opacity: 1, roughness: 0.5, metalness: 0.35 });
@@ -473,9 +477,16 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
   /* カメラ。場面ごとに1つの画を決めて、そこへゆっくり寄せる。縦長の画面では、主役が収まるまで引く */
   const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 160), HFOV = THREE.MathUtils.degToRad(64);
   let scale = 1;
-  const composerTarget = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
+  // HalfFloat と MSAA を一緒に使うと、真っ黒になる GPU がある（AMD の Direct3D 11 で確認）。光のにじみを残すため、MSAA をやめる（床の映り込みも同じ）
+  const composerTarget = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
   const composer = new EffectComposer(renderer, composerTarget), bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.6, 0.5, 0.9);
-  composer.addPass(new RenderPass(scene, camera)); composer.addPass(bloom); composer.addPass(new OutputPass());
+  // 強い映り込みが HalfFloat の上限を超えると、光のにじみがそれを画面じゅうに広げて真っ黒になる。にじませる前に、壊れた値を消して上限をかける
+  const sane = new ShaderPass({
+    uniforms: { tDiffuse: { value: null } },
+    vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: "uniform sampler2D tDiffuse; varying vec2 vUv; void main() { vec4 c = texture2D(tDiffuse, vUv); if (any(isnan(c)) || any(isinf(c))) c = vec4(0.0, 0.0, 0.0, 1.0); gl_FragColor = vec4(clamp(c.rgb, 0.0, 24.0), c.a); }",
+  });
+  composer.addPass(new RenderPass(scene, camera)); composer.addPass(sane); composer.addPass(bloom); composer.addPass(new OutputPass());
   function size() {
     const w = host.clientWidth || 1, h = host.clientHeight || 1, a = w / h;
     renderer.setPixelRatio(ratio()); renderer.setSize(w, h, false); composer.setPixelRatio(ratio()); composer.setSize(w, h);
@@ -493,6 +504,7 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
     return { pos, at: b.at.clone().addScaledVector(b.d, 0.8).setY(1.15), fit: 1 };
   }
   function shot(t: number): { pos: V3; at: V3; fit: number } {
+    t = Math.min(t, 14); // 押すまで進まない場面（抽選）で、カメラが車に突っ込まないように
     const c = cue, sgn = c.hero && [...c.hero].reduce((s, ch) => s + ch.charCodeAt(0), 0) % 2 ? 1 : -1;
     switch (c.kind) {
       case "intro": { const e = ease(Math.min(1, t / 3.4)); return { pos: v(0, lerp(10, 2.2, e), lerp(16, 10.5, e)), at: v(0, lerp(3, 6.8, e), SCREEN_Z), fit: 0.4 }; }
@@ -520,11 +532,14 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
   el.addEventListener("pointerdown", down); el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
 
   /* 毎フレーム */
-  let paused = false, raf = 0, last = performance.now(), frames = 0, slow = 0;
+  let paused = false, suspended = false, offset = false, raf = 0, last = performance.now(), frames = 0, slow = 0;
+  const minGap = opts.maxFps ? 1000 / opts.maxFps - 2 : 0;
   const look3 = new THREE.Vector3(), side3 = new THREE.Vector3(), before = new THREE.Vector3();
   function tick(now: number) {
     raf = requestAnimationFrame(tick);
-    const dt = Math.min(0.25, (now - last) / 1000); // 遅い端末でも、場面の時間内に車が着くように last = now; time += dt; if (!paused && !calm) shotT += dt;
+    if (minGap && now - last < minGap) return;
+    const dt = Math.min(0.25, (now - last) / 1000); // 遅い端末でも、場面の時間内に車が着くように
+    last = now; time += dt; if (!paused && !calm) shotT += dt;
     while (later.length && later[0]!.at <= time) later.shift()!.f();
     // 車
     for (const m of [...mobs.values()]) {
@@ -563,9 +578,21 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
     }
     confetti(dt, time);
     // カメラ
-    const s = shot(shotT), k = (1 + (scale - 1) * s.fit) * (camera.aspect > 1.2 && s.fit > 0.7 ? 1.3 : 1); // 横長の画面では字幕に隠れないよう少し引く
-    want.copy(s.pos).sub(s.at).multiplyScalar(k).add(s.at); wantAt.copy(s.at);
-    want.set(clamp(want.x, -21.5, 21.5), clamp(want.y, 0.6, 15), clamp(want.z, -22, 17.5));
+    const win = cue.kind === "lineup" ? opts.window?.() ?? null : null;
+    if (win) {
+      // 窓の幅に回転台（約7m）が、窓の高さに車（約3m）が収まる距離から、ゆっくり左右に揺れて見る。窓の真ん中に回転台が来るよう、画面をずらす
+      const r = win.getBoundingClientRect(), W = host.clientWidth || 1, H = host.clientHeight || 1;
+      const vf = THREE.MathUtils.degToRad(camera.fov), hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
+      const d = Math.min(24, Math.max((8.6 * W) / Math.max(1, r.width) / (2 * Math.tan(hf / 2)), (3.8 * H) / Math.max(1, r.height) / (2 * Math.tan(vf / 2)))); // 会場の壁を越えない
+      const a = calm ? 0.4 : 0.4 + Math.sin(time * 0.12) * 0.32, e = 0.2;
+      wantAt.set(T.x, 0.75, T.z); want.set(T.x + Math.sin(a) * Math.cos(e) * d, 0.75 + Math.sin(e) * d, T.z + Math.cos(a) * Math.cos(e) * d);
+      camera.setViewOffset(W, H, W / 2 - (r.left + r.width / 2), H / 2 - (r.top + r.height / 2), W, H); offset = true;
+    } else {
+      if (offset) { camera.clearViewOffset(); offset = false; }
+      const s = shot(shotT), k = (1 + (scale - 1) * s.fit) * (camera.aspect > 1.2 && s.fit > 0.7 ? 1.3 : 1); // 横長の画面では字幕に隠れないよう少し引く
+      want.copy(s.pos).sub(s.at).multiplyScalar(k).add(s.at); wantAt.copy(s.at);
+      want.set(clamp(want.x, -21.5, 21.5), clamp(want.y, 0.6, 15), clamp(want.z, -22, 17.5));
+    }
     if (snap) { camPos.copy(want); camAt.copy(wantAt); snap = false; }
     else { const f = 1 - Math.exp(-dt * 1.7); camPos.lerp(want, f); camAt.lerp(wantAt, f); }
     if (!drag && now - touched > 4000) { const f = Math.exp(-dt * 1.5); yawOff *= f; pitchOff *= f; }
@@ -578,12 +605,13 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
       if (slow > 0.6) { slow = 0; frames = 30; if (mirror) { useMirror(false); renderer.shadowMap.enabled = false; key.castShadow = false; } else if (hq) { hq = false; size(); } else bloom.enabled = false; }
     }
   }
-  const vis = () => { cancelAnimationFrame(raf); if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const vis = () => { cancelAnimationFrame(raf); if (!document.hidden && !suspended) { last = performance.now(); raf = requestAnimationFrame(tick); } };
   document.addEventListener("visibilitychange", vis); vis();
 
   return {
     apply,
     pause(on) { paused = on; }, // カメラのゆっくりした動きだけ止める。走っている車は止めない
+    suspend(on) { suspended = on; vis(); }, // 描くのをやめる（上に結果の画面を重ねているあいだなど）
     dispose() {
       cancelAnimationFrame(raf); document.removeEventListener("visibilitychange", vis); ro.disconnect();
       el.removeEventListener("pointerdown", down); el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up);
@@ -591,7 +619,7 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
       useMirror(false);
       scene.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); });
       for (const d of kit.disposables) d.dispose();
-      beamGeo.dispose(); env.dispose(); pmrem.dispose(); bloom.dispose(); composer.dispose(); composerTarget.dispose();
+      beamGeo.dispose(); env.dispose(); pmrem.dispose(); bloom.dispose(); sane.dispose(); composer.dispose(); composerTarget.dispose();
       renderer.dispose(); renderer.forceContextLoss(); el.remove();
     },
   };
