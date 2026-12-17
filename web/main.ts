@@ -76,7 +76,7 @@ function reset() {
 /* ---- 質問 ---- */
 const TOPIC = new Map(CHIPS.map((g) => [g.id, g]));
 /** 答えの一覧に出す、質問の短い名前。聞く順番に入っていない3つは、自分の言葉から読み取れたときだけ出る */
-const NAME: Record<string, string> = { past: "昔のクルマ", home: "家族", budget: "月の予算", words: "自分の言葉", people: "最大人数", use: "多い出番", parking: "駐車場", house: "家の事情", must: "ゆずれない", off: "休みの日", cash: "支払い", road: "走る道", skill: "運転", span: "乗る期間" };
+const NAME: Record<string, string> = { past: "昔のクルマ", home: "家族", budget: "予算", words: "自分の言葉", people: "最大人数", use: "多い出番", parking: "駐車場", house: "家の事情", must: "ゆずれない", off: "休みの日", cash: "支払い", road: "走る道", skill: "運転", span: "乗る期間" };
 /** 自由に書く欄に出す例。いまの質問に合わせて替える */
 const EXAMPLE: Record<string, string> = { past: "昔はシビックに乗ってたけど、結婚して手放した", home: "来年、子どもが生まれる。実家の母もたまに乗せたい", budget: "貯金は残したい。月3万円を超えると家計がきつい", people: "ふだんは1人。お盆だけ親戚と6人で乗る", use: "平日は駅までの送り迎え、週末は少年野球", parking: "マンションの機械式で、背の高い車は入らない", house: "家の前の道が狭くて、すれ違えない", must: "腰が悪いので、座面が低い車はつらい", off: "月に1回、スキー板を積んで長野まで行く", cash: "車検のたびに大きな出費があるのがいや" };
 const ROWS = ["words", ...[...ORDER].reverse(), ...SLOTS.map((s) => s.id).filter((id) => !ORDER.includes(id))];
@@ -86,6 +86,10 @@ const rest = () => ORDER.filter((id) => !done(id));
 const before = (id: string | null) => ORDER.slice(0, id ? Math.max(0, ORDER.indexOf(id)) : ORDER.length).filter(done).at(-1);
 /** いま出している質問。null は全部終わったあと */
 let now: string | null = null, rolled = false;
+/** 予算を月々で答えるか、総額で答えるか。答えや読み取りが総額なら、総額の札を出す */
+let unit: "m" | "t" = "m", unitPicked = false;
+const unitOf = (v?: string) => (v?.startsWith("t") ? "t" : v?.startsWith("b") ? "m" : null);
+const UNIT_HINT = { m: "ローンやリースの毎月の支払いです。", t: "ローンなら利息も入れた、支払いの合計です。" };
 /** 1つだけ選ぶ質問で、採点と並び替えが終わるのを待っている間だけ入る */
 let waiting = 0;
 
@@ -93,7 +97,7 @@ function answerOf(id: string): { text: string; note?: string } | null {
   if (id === "words") { const t = about.value.trim(); return t && !words.open ? { text: esc(t) } : null; }
   if (TOPIC.has(id)) { const c = picked(id); return c.length ? { text: c.map((x) => x.label).join("、") } : skipped.has(id) ? { text: rolled || about.value.trim() ? "選んでいません" : "とくにない" } : null; }
   const v = taps[id] ?? read[id];
-  if (v) return { text: SLOT_BY_ID.get(id)!.options.find((o) => o.id === v)!.label, ...(taps[id] ? {} : { note: "話から推測" }) };
+  if (v) return { text: (id === "budget" && v !== "free" ? (v.startsWith("t") ? "総額" : "月") : "") + SLOT_BY_ID.get(id)!.options.find((o) => o.id === v)!.label, ...(taps[id] ? {} : { note: "話から推測" }) };
   return skipped.has(id) ? { text: "答えていません" } : null;
 }
 /** 答えの一覧。新しい答えほど上に置き、直したい答えが質問のすぐ下に来るようにする */
@@ -129,6 +133,12 @@ function refresh() {
   $("count").textContent = `あと${about.maxLength - about.value.length}字。書くのを止めると、40台が採点します`;
   renderAnswers();
 }
+/** 予算の答え方の切り替え。選ぶと札が入れ替わる */
+function unitHtml() {
+  unit = unitOf(taps.budget) ?? (unitPicked ? null : unitOf(read.budget)) ?? unit;
+  const b = (u: "m" | "t", t: string) => `<button type="button" data-unit="${u}" aria-pressed="${unit === u}">${t}</button>`;
+  return `<div class="unit" role="group" aria-label="答え方">${b("m", "月々で")}${b("t", "総額で")}</div><p class="unit-note">${UNIT_HINT[unit]}</p>`;
+}
 /** 次の質問に入れ替える */
 function ask() {
   clearTimeout(waiting); waiting = 0;
@@ -139,7 +149,7 @@ function ask() {
   const head = (t: string, hint = true) => `<h3 id="q" tabindex="-1">${t}</h3>${hint ? `<p id="hint" class="hint"></p>` : ""}`;
   const dice = `<button type="button" id="dice" class="dice" data-dice>${rolled ? "おまかせを引き直す" : "おまかせで答える"}</button>`;
   if (topic) box.innerHTML = `${head(topic.title)}<div class="chips" role="group" aria-labelledby="q" aria-describedby="hint">${topic.chips.map((c) => `<button type="button" data-chip="${c.id}">${c.label}</button>`).join("")}</div><div class="nav">${back}<button type="button" class="next" data-next></button></div>${dice}`;
-  else if (s) box.innerHTML = `${head(`${s.ask}？`)}<div class="opts ${s.id}" role="group" aria-labelledby="q" aria-describedby="hint">${s.options.map((o) => `<button type="button" data-opt="${o.id}">${o.label}</button>`).join("")}</div><div class="nav">${back}<button type="button" class="next" data-next>${editing ? "変えずに戻る" : "飛ばす"}</button></div>${editing && taps[s.id] ? `<button type="button" class="dice" data-clear>この答えを消す</button>` : ""}${dice}`;
+  else if (s) box.innerHTML = `${head(`${s.ask}？`)}${s.id === "budget" ? unitHtml() : ""}<div class="opts ${s.id}${s.id === "budget" && unit === "t" ? " total" : ""}" role="group" aria-labelledby="q" aria-describedby="hint">${s.options.filter((o) => s.id !== "budget" || o.id === "free" || unitOf(o.id) === unit).map((o) => `<button type="button" data-opt="${o.id}">${o.label}</button>`).join("")}</div><div class="nav">${back}<button type="button" class="next" data-next>${editing ? "変えずに戻る" : "飛ばす"}</button></div>${editing && taps[s.id] ? `<button type="button" class="dice" data-clear>この答えを消す</button>` : ""}${dice}`;
   else if (silent()) box.innerHTML = `${head("まだ何も伝わっていません", false)}<p>1つ答えるだけで始められます。</p><div class="nav"><button type="button" class="next main" data-restart>最初から答える</button></div>`;
   else box.innerHTML = `${head("もう十分に伝わりました", false)}<p>「ドラフトを始める」を押してください。言い足りないことは、自分の言葉で書けます。</p><div class="nav">${back}</div>`;
   if (!words.contains(document.activeElement)) words.open = false;
@@ -166,6 +176,7 @@ $("ask").addEventListener("click", (e) => {
   if ("dice" in d) return roll();
   if ("restart" in d) { skipped.clear(); return ask(); }
   if (d.back) return edit(d.back);
+  if (d.unit) { unit = d.unit as "m" | "t"; unitPicked = true; if (unitOf(taps.budget) && unitOf(taps.budget) !== unit) { delete taps.budget; scout(0); } ask(); refresh(); return ($("ask").querySelector(`[data-unit="${unit}"]`) as HTMLElement | null)?.focus(); }
   if (d.chip) { if (!on.delete(d.chip)) on.add(d.chip); refresh(); return scout(350); } // 続けて押す間は待ち、まとめて1回で採点する
   if (d.opt) {
     taps[now!] = d.opt; skipped.delete(now!);
@@ -224,7 +235,7 @@ function scout(delay: number) {
 interface Stage { by: "decision" | "code" | "llm"; what: string; ms: number; tokens?: number }
 interface Result { type: "result"; none?: boolean; byBudget?: boolean; blocked?: boolean; offtopic?: boolean; by?: string[]; fixes?: { slot: string; count: number }[]; car: Row; others: Row[]; split: boolean; eased?: boolean; buy: Buy; buys: (Quote & { p: number })[]; stages: Stage[]; ms: number }
 interface Speech { type: "speech"; speech: string; reasons: string[]; buyWhy: string; caution: string; by: string; stages: Stage[]; ms: number }
-const yen = (q: Quote) => (q.buy === "cash" ? `一括 ${Math.round(q.total / 10_000)}万円` : q.buy === "share" ? `月 約${(q.monthly / 10_000).toFixed(0)}万円` : `月 ${(q.monthly / 10_000).toFixed(1)}万円`);
+const yen = (q: Quote) => (q.buy === "cash" ? `一括 ${Math.round(q.total / 10_000)}万円` : q.buy === "share" ? `月 約${(q.monthly / 10_000).toFixed(0)}万円` : `月 ${(q.monthly / 10_000).toFixed(1)}万円<small>合計 ${Math.round(q.total / 10_000)}万円</small>`);
 const BY = { decision: "Decision-1.1", code: "プログラム", llm: "LLM" };
 
 go.addEventListener("click", async () => {
@@ -280,7 +291,7 @@ function showSpeech(r: Result, s: Speech) {
   $("buywhy").textContent = s.buyWhy; $("back").innerHTML = stagesHtml(s.stages, r.ms);
   share(car, r.buy, s.by === "llm" ? s.speech : null);
 }
-const RELAX: Record<string, string> = { parking: "駐車場を、高さ制限のない場所に変える", people: "乗る人数を見直す（大人数の日だけレンタカーにする）", budget: "月の予算を上げる" };
+const RELAX: Record<string, string> = { parking: "駐車場を、高さ制限のない場所に変える", people: "乗る人数を見直す（大人数の日だけレンタカーにする）", budget: "予算を上げる" };
 const COND: Record<string, string> = { parking: "駐車場の高さ", people: "乗る人数", budget: "予算" };
 function showOfftopic() {
   stageIn.innerHTML = `<article class="res"><p class="sub">協議の結果</p><h2 id="call" tabindex="-1">どのクルマも、首をかしげています</h2>
@@ -299,7 +310,7 @@ function showNone(r: Result) {
   stageIn.innerHTML = `<article class="res"><p class="sub">協議の結果</p><h2 id="call" tabindex="-1">全車、指名を見送りました</h2>
 <div class="speech" style="margin-top:1.2rem">${r.byBudget ? "月1万円に収まるクルマが、40台の中にいませんでした。無理に買わず、必要な日だけ借りるのをおすすめします。月の予算を上げられるなら、答えを直してもう一度どうぞ。" : "いまのあなたは、クルマを持たないほうが身軽に暮らせそうです。必要な日だけ借りるのが、いちばん似合います。浮いたお金で、好きなことをしてください。"}</div>
 <h3>買い方は「買わずにカーシェアで」</h3><p>月2回、6時間ずつなら月1万円ほどが目安です。暮らしが変わったら、また会議を開いてください。</p>
-${r.byBudget ? `<div class="share"><button class="btn" data-close="budget">月の予算の答えを変える</button></div>` : ""}
+${r.byBudget ? `<div class="share"><button class="btn" data-close="budget">予算の答えを変える</button></div>` : ""}
 <div class="share" id="share"></div><div id="back"></div></article>`;
   share(null, "share", null); $("back").innerHTML = stagesHtml(r.stages, r.ms); $("call").focus({ preventScroll: true });
 }

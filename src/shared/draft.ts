@@ -1,7 +1,7 @@
 import { CARS, type Car } from "./cars";
 import { SLOTS } from "./slots";
 import { carsOf, KIND_OF, KINDS } from "./kinds";
-import { BUY_LABEL, BUDGET_MAX, budgetLimit, overBudget, quotes, type Buy, type Quote } from "./money";
+import { BUY_LABEL, budgetText, overBudget, quotes, withinBudget, type Buy, type Quote } from "./money";
 
 export type Question =
   | { type: "noul"; instructions: string; criteria?: { true: string; false: string } }
@@ -117,7 +117,7 @@ export function outReason(car: Car, s: SlotValues): string | null {
   if (s.parking === "low" && car.height > 1550) return `全高${car.height}mmで入らない`;
   if (s.people && car.seats < (SEATS[s.people] ?? 1)) return `${car.seats}人乗りで足りない`;
   const budget = budgetOf(s);
-  if (budget && overBudget(car, budget)) return `月${(BUDGET_MAX[budget] ?? 0) / 10_000}万円に収まらない`;
+  if (budget && overBudget(car, budget)) return `${budgetText(budget)}に収まらない`;
   return null;
 }
 
@@ -158,8 +158,8 @@ export const nextQuestion = (s: SlotValues) => ASK_ORDER.find((id) => !s[id]) ??
 
 /** 買い方の候補を予算で絞ってから Decision に選ばせる。金額は計算済みのものを見せる */
 export function buyOptions(car: Car, s: SlotValues): Quote[] {
-  const max = budgetLimit(budgetOf(s));
-  const q = quotes(car).filter((x) => x.buy === "cash" || x.buy === "share" || x.monthly <= max);
+  const budget = budgetOf(s);
+  const q = quotes(car).filter((x) => withinBudget(x, budget));
   return ["b1", "b15", "b2"].includes(s.budget ?? "") && s.cash !== "lump" ? q.filter((x) => x.buy !== "cash") : q;
 }
 const BUY_WHO: Record<Buy, string> = {

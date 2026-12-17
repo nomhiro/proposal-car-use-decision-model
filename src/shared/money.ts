@@ -54,7 +54,16 @@ export function quotes(car: Car): Quote[] {
 }
 /** いちばん安い月払い（現金とカーシェアは除く） */
 export const cheapest = (car: Car) => Math.min(...quotes(car).filter((q) => q.buy !== "cash" && q.buy !== "share").map((q) => q.monthly));
-export const BUDGET_MAX: Record<string, number> = { b1: 10_000, b15: 15_000, b2: 20_000, b3: 30_000, b4: 40_000, b5: 50_000, b7: 70_000, free: Infinity };
+/** 予算の上限。b は月々の額、t は支払いの総額（利息込み） */
+export const BUDGET_MAX: Record<string, number> = { b1: 10_000, b15: 15_000, b2: 20_000, b3: 30_000, b4: 40_000, b5: 50_000, b7: 70_000,
+  t100: 1_000_000, t150: 1_500_000, t200: 2_000_000, t250: 2_500_000, t300: 3_000_000, t400: 4_000_000, t500: 5_000_000, free: Infinity };
+export const isTotal = (budget?: string) => !!budget && /^t\d/.test(budget);
 export const budgetLimit = (budget?: string) => (budget ? (BUDGET_MAX[budget] ?? Infinity) : Infinity);
-/** どの買い方でも月の上限を超えるか（現金は貯金しだいなので見ない） */
-export const overBudget = (car: Car, budget?: string) => cheapest(car) > budgetLimit(budget);
+/** 予算を「月3万円」「総額200万円」のように書く */
+export const budgetText = (budget?: string) => `${isTotal(budget) ? "総額" : "月"}${budgetLimit(budget) / 10_000}万円`;
+/** この買い方が予算に収まるか。カーシェアはいつでも残す。月々の予算では、現金は貯金しだいなので見ない */
+export const withinBudget = (q: Quote, budget?: string) =>
+  q.buy === "share" || (isTotal(budget) ? q.total <= budgetLimit(budget) : q.buy === "cash" || q.monthly <= budgetLimit(budget));
+/** どの買い方でも予算を超えるか */
+export const overBudget = (car: Car, budget?: string) =>
+  isTotal(budget) ? !quotes(car).some((q) => q.buy !== "share" && withinBudget(q, budget)) : cheapest(car) > budgetLimit(budget);

@@ -126,4 +126,13 @@ describe("予算", () => {
   it("言われた上限を超える車は残さない", () => {
     for (const c of CARS) expect(outReason(c, { budget: "b3" }) === null).toBe(cheapest(c) <= 30_000);
   });
+  it("総額で答えたら、支払いの合計（利息込み）で比べる", () => {
+    const ok = (id: string, b: string) => outReason(CAR_BY_ID.get(id)!, { budget: b }) === null;
+    expect(ok("miraes", "t100")).toBe(true); // 5年落ちの中古なら100万円以内
+    expect(ok("alphard", "t300")).toBe(false);
+    expect(outReason(CAR_BY_ID.get("alphard")!, { budget: "t300" })).toBe("総額300万円に収まらない");
+    for (const c of CARS) for (const q of buyOptions(c, { budget: "t200" })) expect(q.buy === "share" || q.total <= 2_000_000).toBe(true);
+    // 月々の予算では現金一括を予算で外さないが、総額では外す
+    expect(buyOptions(CAR_BY_ID.get("harrier")!, { budget: "t200" }).some((q) => q.buy === "cash")).toBe(false);
+  });
 });

@@ -163,3 +163,9 @@ summary{min-height:2.75rem;padding-block:.6rem}
 .host:hover{background:#e6eefa}
 .host[hidden]{display:none}
 .going .host{display:none}
+.unit{display:grid;grid-template-columns:1fr 1fr;margin:0 0 .35rem;border:2px solid var(--sign);border-radius:8px;overflow:hidden}
+.unit button{min-height:2.75rem;padding:.3rem 1rem;border:0;background:#fff;font-weight:700}
+.unit button+button{border-left:2px solid var(--sign)}
+.unit button[aria-pressed=true]{background:var(--sign);color:#fff}
+.unit-note{margin:0 0 .5rem;font-size:.85rem;color:#444}
+.opts.budget.total{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.budget.total button:last-child{grid-column:span 2}
