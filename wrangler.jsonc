@@ -8,12 +8,12 @@
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/r/*", "/g/*"] },
   "vars": {
     "DECISION_ENDPOINT": "https://aif-kuruma-draft-jpe.cognitiveservices.azure.com",
-    // 入力中の採点と指名でデプロイを分け、採点が混んでも指名が止まらないようにする
+    // 入力中の採点と指名でデプロイを分け、採点が混んでも指名が止まらないようにする。決選投票も安い luna に任せる
     "SCOUT_DEPLOYMENT": "decision11",
     "DRAFT_DEPLOYMENT": "decision11-draft",
     "LLM_ENDPOINT": "https://aif-kuruma-draft-jpe.openai.azure.com",
     "LLM_DEPLOYMENT": "gpt-6-luna",
-    "RUNOFF_DEPLOYMENT": "gpt-6.2-sol",
+    "RUNOFF_DEPLOYMENT": "gpt-6-luna",
     "SCOUT_PER_DAY": "100000",
     "DRAFT_PER_DAY": "20000",
     "LLM_PER_DAY": "3000"
