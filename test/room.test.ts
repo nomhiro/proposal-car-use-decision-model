@@ -98,6 +98,8 @@ describe("部屋", () => {
     const raw = JSON.stringify(v);
     for (const bad of ["cars", "fits", "slots", "token", "secret", "b1", "退場"]) expect(raw).not.toContain(bad);
     expect(v).toMatchObject({ me: "b", isHost: false, host: "a" });
+    const budget = publicView({ status: "open", hostName: "a", seats: [{ ...seats[0]!, pass: "budget" as const, noDraft: true }], result: null }, null, false);
+    expect(JSON.stringify(budget)).not.toContain("budget"); // 予算が理由の見送りは、ほかの人には分からない
   });
   it("名前は制御文字を除いて8文字まで", () => {
     expect(cleanName("  たなか\u202e\n  ")).toBe("たなか");

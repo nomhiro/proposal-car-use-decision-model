@@ -17,9 +17,8 @@ interface Saved { token: string; me: string | null; taps?: Record<string, string
 const saved: Saved | null = (() => { try { return JSON.parse(localStorage.getItem(`kd:room:${id}`) ?? "null"); } catch { return null; } })();
 /** 答えから付ける守備位置 */
 const POS: Record<string, string> = { kids: "送迎担当", outdoor: "外遊び派", daily: "通勤派", drive: "走り屋", work: "働き者", rare: "月イチ派" };
-const PASS: Record<PassReason, string> = {
-  none: "クルマを持たないほうが身軽に暮らせそうです。必要な日だけ借りるのがいちばん似合います。",
-  budget: "いまの条件で持てるクルマが、40台の中にいませんでした。必要な日だけ借りるのがおすすめです。",
+const PASS: Record<Exclude<PassReason, "budget">, string> = {
+  none: "いまの条件では、クルマを持たないほうがよさそうです。必要な日だけ借りるのがいちばん似合います。",
   blocked: "条件を全部満たすクルマがいませんでした。",
   offtopic: "話が聞き取れず、どのクルマも首をかしげています。",
 };

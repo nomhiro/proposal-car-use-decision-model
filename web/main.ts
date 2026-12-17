@@ -338,7 +338,7 @@ function nameForm(room: string | "new" | "empty") {
   const last = localStorage.getItem("kd:name") ?? "", label = join ? "部屋に答えを出す" : "部屋を作る";
   stageIn.innerHTML = `<form class="res naming" id="naming"><p class="sub">${join ? "部屋に答えを出します" : "友だちと指名会議を開きます"}</p><h2 id="call" tabindex="-1">部屋で使う名前</h2>
 <label for="nick">ほかの参加者に見えます。本名でなくてかまいません（8文字まで）</label><input id="nick" maxlength="8" autocomplete="nickname" required value="${esc(last)}">
-<p class="small">${room === "empty" ? "部屋を作ったら、友だちにリンクを送ってから、自分も答えてください。" : room === "new" ? "いまの答えで、あなたが最初の席に座ります。" : ""}部屋には名前、選んだ答え、40台との相性を保存し、7日で消します。書いた文章は保存せず、この端末にだけ残します。</p>
+<p class="small">${room === "empty" ? "部屋を作ったら、友だちにリンクを送ってから、自分も答えてください。" : room === "new" ? "いまの答えで、あなたが最初の席に座ります。" : ""}部屋には名前、選んだ答え、40台との相性、結果、あなたへの口説き文句を保存し、7日で消します。書いた文章はこの端末にだけ残します。</p>
 <p id="nick-err" class="small" role="alert"></p><div class="share"><button class="btn x" type="submit">${label}</button><button class="btn" type="button" data-close>もどる</button></div></form>`;
   $("nick").focus();
   $("naming").addEventListener("submit", (e) => {
@@ -360,7 +360,7 @@ if (joinRoom) {
     if (v.status === "done") { location.replace(`/g/${joinRoom}`); return; }
     $("friend").textContent = v.isHost && !v.me ? "あなたの部屋です。答え終わったら「部屋に答えを出す」を押してください。" : `${v.host}さんの部屋の指名会議に${v.me ? "答え直して" : "参加して"}います。答え終わったら「部屋に答えを出す」を押してください。`;
   }).catch(() => {});
-  document.querySelector(".privacy")!.textContent = "選んだ内容と書いた内容は、Microsoft Azure上のAIに送って判定に使います。部屋には名前、選んだ答え、相性を保存し、7日で消します。書いた文章は保存しません。";
+  document.querySelector(".privacy")!.textContent = "選んだ内容と書いた内容は、Microsoft Azure上のAIに送って判定に使います。部屋には名前、選んだ答え、相性、結果、口説き文句を保存し、7日で消します。書いた文章はこの端末にだけ残します。";
 }
 
 /* ---- はじめの表示 ---- */

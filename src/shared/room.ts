@@ -136,12 +136,13 @@ export function lock(seats: Seat[], seed: number, cars: Car[], at = Date.now()):
   return { events, picks: picks.map((p) => ({ ...p, fit: fit(p.member, p.car) })), group: groupCar(seats, cars)?.id ?? null, at };
 }
 /** ほかの人に見せてよいものだけ。相性の一覧、退場の理由、答えは出さない */
-export interface PublicSeat { id: string; name: string; use: string; pass?: PassReason; eased?: boolean }
+export interface PublicSeat { id: string; name: string; use: string; pass?: Exclude<PassReason, "budget"> }
 export interface RoomView { status: "open" | "done"; host: string; seats: PublicSeat[]; me: string | null; isHost: boolean; full: boolean; result: Locked | null }
 export function publicView(r: { status: "open" | "done"; hostName: string; seats: Seat[]; result: Locked | null }, me: string | null, isHost: boolean): RoomView {
   return {
     status: r.status, host: r.hostName, me, isHost, full: r.seats.length >= MAX_SEATS,
-    seats: r.seats.map(({ id, name, use, pass, eased }) => ({ id, name, use, ...(pass ? { pass } : {}), ...(eased ? { eased } : {}) })),
+    // 見送りの理由のうち、予算（月1万円）は「持たないほうがいい」と同じに見せる。ほかの人に予算が分からないように
+    seats: r.seats.map(({ id, name, use, pass }) => ({ id, name, use, ...(pass ? { pass: pass === "budget" ? "none" : pass } : {}) })),
     result: r.result,
   };
 }
