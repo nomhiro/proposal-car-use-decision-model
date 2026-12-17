@@ -97,14 +97,22 @@ function build() {
   if (mine()?.car) scenes.push({ kind: "speech" });
   if (group) scenes.push({ kind: "together" });
 }
-function lotAt(upto: number) {
-  const parked = new Map<string, string>(), waiting = new Map<string, string[]>(); let fresh: string[] = [];
+/** 場面 upto まで進んだときの駐車場。2Dの駐車場と3Dの会場の両方がこれを描く */
+function stateAt(upto: number) {
+  const parked = new Map<string, string>(), waiting = new Map<string, string[]>(), passed = new Set<string>();
+  let fresh: string[] = [], pool: string[] = [], group: string | null = null;
   for (let i = 0; i <= upto; i++) {
     const s = scenes[i]!; fresh = [];
-    if (s.kind === "round") waiting.clear();
-    if (s.kind === "nominate") waiting.set(s.member, [...(waiting.get(s.member) ?? []), s.car]);
+    if (s.kind === "round") { waiting.clear(); pool = scenes.flatMap((x) => (x.kind === "nominate" && x.round === s.n ? [x.car] : [])); }
+    if (s.kind === "nominate") { waiting.set(s.member, [...(waiting.get(s.member) ?? []), s.car]); pool = pool.filter((c) => c !== s.car); }
     if (s.kind === "signs") for (const x of s.list) { parked.set(x.member, x.car); waiting.delete(x.member); fresh.push(x.member); }
+    if (s.kind === "pass") passed.add(s.member);
+    if (s.kind === "together") group = view.result!.group;
   }
+  return { parked, waiting, fresh, pool, passed, group };
+}
+function lotAt(upto: number) {
+  const { parked, waiting, fresh } = stateAt(upto);
   return `<ol class="lot-row" aria-label="駐車場。1人1枠で、交渉権が決まったクルマが停まります">${view.seats.map((m) => {
     const p = parked.get(m.id), w = waiting.get(m.id) ?? [];
     const spot = p ? silhouette(car(p), true) : w.length ? `<span class="q">${w.map((c) => silhouette(car(c), true)).join("")}</span>` : "";
@@ -131,32 +139,108 @@ ${s.stolen ? `<p class="crush">${name(s.stolen)}さんの1位でしたが、${na
     case "together": { const c = car(view.result!.group!); return `<div class="sign">最後に、${n}人まとめて<b>${esc(c.name)}</b></div><div class="lane ${calm ? "" : "go"}">${silhouette(c)}</div><p>${n}人で出かける日は、このクルマを借りてください。全員の答えを合わせて、全員がそこそこ満足できる1台を選びました。</p>`; }
   }
 }
+/* ---- 3Dの会場で使う見出し。大型画面（canvas）には生の文字、字幕（HTML）にはエスケープして出す ---- */
+type Cue = import("./stage3d").StageCue;
+const raw = (m: string) => view.seats.find((s) => s.id === m)?.name ?? "";
+function cueOf(s: Scene, opened = false): Cue {
+  const n = view.seats.length, base = { sub: "", note: "", lines: [] as [string, string][], hero: null as string | null, pic: null as string | null, who: [] as string[] };
+  switch (s.kind) {
+    case "intro": return { ...base, kind: "intro", title: `${view.host}さんの部屋・${n}人`, big: "指名会議", sub: "開会します" };
+    case "round": return { ...base, kind: "round", title: roundName(s.n), big: `${s.count}台が指名` };
+    case "nominate": return { ...base, kind: "nominate", title: roundName(s.round), big: car(s.car).name, sub: `${raw(s.member)}さんを指名`, note: s.stolen ? `${raw(s.stolen)}さんの1位でしたが` : "", hero: s.car, pic: s.car, who: [s.member] };
+    case "lottery": return opened
+      ? { ...base, kind: "opened", title: "抽選結果", big: car(s.winner).name, sub: `${raw(s.member)}さんの交渉権を獲得`, pic: s.winner, who: [s.member] }
+      : { ...base, kind: "lottery", title: `${s.cars.length}台競合`, big: raw(s.member), sub: s.cars.map((c) => car(c).name).join("・"), who: [s.member] };
+    case "signs": {
+      if (s.list.length === 1) { const x = s.list[0]!; return { ...base, kind: "signs", title: "交渉権確定", big: raw(x.member), sub: car(x.car).name, note: x.rivals > 1 ? `${x.rivals}台の競合から抽選で` : "", pic: x.car, who: [x.member] }; }
+      return { ...base, kind: "signs", title: "交渉権確定", big: `単独指名${s.list.length}人`, lines: s.list.map((x) => [raw(x.member), car(x.car).name]), who: s.list.map((x) => x.member) };
+    }
+    case "pass": return { ...base, kind: "pass", title: "見送り", big: raw(s.member), who: [s.member] };
+    case "speech": { const c = mine()!.car!; return { ...base, kind: "speech", title: "指名あいさつ", big: car(c).name, sub: `${raw(view.me!)}さんへ`, hero: c, pic: c, who: [view.me!] }; }
+    case "together": { const g = view.result!.group!; return { ...base, kind: "together", title: `最後に、${n}人まとめて`, big: car(g).name, sub: `${n}人で出かける日に借りる1台`, hero: `group:${g}`, pic: g }; }
+  }
+}
+/** 3Dのときの字幕。テレビ中継の下の帯のように、場面の見出しと、押すもの・読むものだけを出す */
+function telopOf(s: Scene): string {
+  const c = cueOf(s), head = `<div class="telop"><span>${esc(c.title)}</span><b>${esc(c.big)}</b>${c.sub ? `<small>${esc(c.sub)}</small>` : ""}</div>`;
+  switch (s.kind) {
+    case "nominate": return head + (s.stolen ? `<p class="crush">${name(s.stolen)}さんの1位でしたが、${name(s.member)}さんを指名</p>` : "");
+    case "lottery": return head + `<div class="envs" id="envs">${s.cars.map((c) => `<span class="env" data-car="${c}">${esc(car(c).name)}</span>`).join("")}</div><button class="go-btn" id="open" type="button">封筒を開ける</button>`;
+    case "signs": return s.list.length > 1 ? head + `<dl class="signed">${s.list.map((x) => `<dt>${name(x.member)}</dt><dd>${esc(car(x.car).name)}</dd>`).join("")}</dl>` : head + (s.list[0]!.rivals > 1 ? `<p class="t-note">${s.list[0]!.rivals}台の競合から、抽選で</p>` : "");
+    case "pass": { const r = view.seats.find((x) => x.id === s.member)?.pass ?? "none"; return head + `<p class="t-note">${PASS[r]}</p>`; }
+    case "speech": return head + `<div class="speech wait" id="speech">${esc(c.big)}が、言葉を選んでいます…</div>`;
+    case "together": return head + `<p class="t-note">全員の答えを合わせて、全員がそこそこ満足できる1台を選びました。</p>`;
+    default: return head;
+  }
+}
 const lineOf = (s: Scene) => { const t = document.createElement("div"); t.innerHTML = callOf(s).replace(/<(b|small|p|div|dt|dd|span)[\s>]/g, " $&"); t.querySelectorAll("svg,button").forEach((x) => x.remove()); return t.textContent!.replace(/\s+/g, " ").trim(); };
+
+/* ---- 3Dの会場。選んだ人にだけ three.js を読み込む ---- */
+type StageMod = typeof import("./stage3d");
+const gl = (() => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } })();
+let mode: "2d" | "3d" = gl && localStorage.getItem("kd:view") === "3d" ? "3d" : "2d";
+let stage: import("./stage3d").Stage | null = null, staged = -2, loading: Promise<import("./stage3d").Stage | null> | null = null;
+function stageReady(): Promise<import("./stage3d").Stage | null> {
+  if (stage) return Promise.resolve(stage);
+  loading ??= (async () => {
+    const url = "/stage3d.js", mod = (await import(url)) as StageMod;
+    const host = document.createElement("div"); host.id = "stage3d"; document.body.prepend(host);
+    stage = mod.createStage(host, view.seats.map((m) => ({ id: m.id, name: m.name, pos: POS[m.use] ?? "", me: m.id === view.me })), calm);
+    return stage;
+  })().catch(() => { mode = "2d"; return null; }).finally(() => { loading = null; });
+  return loading;
+}
+function closeStage() { stage?.dispose(); stage = null; staged = -2; document.getElementById("stage3d")?.remove(); document.body.classList.remove("d3"); }
+const toStage = (i: number, override?: (w: Map<string, string[]>) => void, opened = false) => {
+  const st = stateAt(i); override?.(st.waiting);
+  return { parked: Object.fromEntries(st.parked), waiting: Object.fromEntries(st.waiting), pool: st.pool, passed: [...st.passed], cue: cueOf(scenes[i]!, opened) };
+};
+/** 場面 i を3Dで見せる。続きの場面なら走らせ、飛んできたなら1つ前の配置を先に置く */
+function stageTo(i: number) {
+  stageReady().then((st) => {
+    if (!st) return show(at);
+    if (at !== i) return;
+    if (staged !== i - 1) st.apply(toStage(Math.max(0, i - 1)), false);
+    st.apply(toStage(i), true); st.pause(paused); staged = i;
+  });
+}
 
 let at = 0, paused = false, timer = 0;
 const STEP = { intro: 2200, round: 1800, nominate: 2600, lottery: 0, signs: 2600, pass: 3200, speech: 7000, together: 4200 };
 function show(i: number) {
   clearTimeout(timer); at = i; const s = scenes[i]!;
-  app.innerHTML = `<div class="hall"><div class="hall-top"><h1>クルマドラフト会議</h1><p>${at + 1} / ${scenes.length}</p></div>
-<section class="board-call"><p class="sr" aria-live="polite">${esc(lineOf(s))}</p><div class="shown">${callOf(s)}</div></section>
-${lotAt(i)}
+  const d3 = mode === "3d"; document.body.classList.toggle("d3", d3);
+  const flip = gl ? `<button type="button" class="flip" id="flip">${d3 ? "2Dで見る" : "3Dで見る"}</button>` : "";
+  app.innerHTML = `<div class="hall"><div class="hall-top"><h1>クルマドラフト会議</h1>${flip}<p>${at + 1} / ${scenes.length}</p></div>
+<section class="board-call"><p class="sr" aria-live="polite">${esc(lineOf(s))}</p><div class="shown">${d3 ? telopOf(s) : callOf(s)}</div></section>
+${d3 ? `<div class="gap3d"></div>` : lotAt(i)}
 <div class="ctrl"><button type="button" id="pause">${paused ? "再開する" : "一時停止"}</button><button type="button" id="next">次へ</button><button type="button" class="skip" id="skip">結果まで飛ばす</button></div></div>`;
-  $("pause").onclick = () => { paused = !paused; show(at); };
+  $("pause").onclick = () => { paused = !paused; stage?.pause(paused); show(at); };
+  document.getElementById("flip")?.addEventListener("click", () => {
+    mode = d3 ? "2d" : "3d"; localStorage.setItem("kd:view", mode);
+    if (!d3) $("flip").textContent = "読み込み中…"; else closeStage();
+    show(at); document.getElementById("flip")?.focus();
+  });
+  if (d3 && staged !== i) stageTo(i);
   $("next").onclick = next; $("skip").onclick = sheet;
   if (s.kind === "speech") { let gone = false; pitch.then((p) => { const el = document.getElementById("speech"); if (!el || gone) return; el.classList.remove("wait"); el.textContent = p?.speech.speech ?? "口説き文句を受け取れませんでした。結果一覧でもう一度読み込みます。"; if (!paused) timer = window.setTimeout(next, STEP.speech); }); $("next").addEventListener("click", () => { gone = true; }); return; }
   if (s.kind === "lottery") {
     $("next").hidden = true;
-    $("open").onclick = () => { for (const e of document.querySelectorAll<HTMLElement>("#envs .env")) e.classList.add(e.dataset.car === s.winner ? "win" : "lose"); $("open").remove(); timer = window.setTimeout(next, 1800); };
+    $("open").onclick = () => {
+      for (const e of document.querySelectorAll<HTMLElement>("#envs .env")) e.classList.add(e.dataset.car === s.winner ? "win" : "lose"); $("open").remove();
+      stage?.apply(toStage(i, (w) => w.set(s.member, [s.winner]), true), true); // 外れた車は会場から出ていく
+      timer = window.setTimeout(next, 1800);
+    };
     return;
   }
-  if (!paused) timer = window.setTimeout(next, STEP[s.kind]);
+  if (!paused) timer = window.setTimeout(next, STEP[s.kind] * (d3 && (s.kind === "nominate" || s.kind === "signs") ? 1.2 : 1)); // 3Dは車が走るぶん、少し長く見せる
 }
 const next = () => (at + 1 < scenes.length ? show(at + 1) : sheet());
 function opening() { build(); askPitch(); clearTimeout(poll); if (localStorage.getItem(`kd:seen:${id}`)) sheet(); else { localStorage.setItem(`kd:seen:${id}`, "1"); show(0); } }
 
 /* ---- 結果一覧 ---- */
 function sheet() {
-  clearTimeout(timer);
+  clearTimeout(timer); closeStage();
   const r = view.result!, me = mine();
   const rows = view.seats.map((m) => {
     const p = r.picks.find((x) => x.member === m.id)!, c = p.car ? car(p.car) : null;

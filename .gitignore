@@ -7,3 +7,4 @@ worker-configuration.d.ts
 .env*
 eval/out/
 __pycache__/
+public/stage3d.js
