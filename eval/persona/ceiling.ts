@@ -1,0 +1,7 @@
+// 「アプリに伝わったことだけ」から人（AI）が選ぶとどこまで当たるか。 write=問題を書き出す score=採点  npx tsx eval/persona/ceiling.ts write|score <フォルダー>
+import { existsSync, readFileSync, writeFileSync } from "node:fs"; import { CHIPS } from "../../src/shared/chips"; import { SLOT_BY_ID } from "../../src/shared/slots"; import type { Row } from "./run";
+const [, , mode, dir] = process.argv, rows = JSON.parse(readFileSync(new URL("./personas.json", import.meta.url), "utf8")) as Row[];
+if (mode === "write") for (const kind of ["tap", "text"]) writeFileSync(`${dir}/ceiling-${kind}.json`, JSON.stringify(rows.map((r) => kind === "text" ? { id: r.id, text: r.input.text } : { id: r.id,
+  pressed: CHIPS.map((g) => ({ question: g.title, answers: g.chips.filter((c) => r.input.chips.includes(c.id)).map((c) => c.label) })).filter((x) => x.answers.length).concat(Object.entries(r.input.taps).map(([k, v]) => ({ question: SLOT_BY_ID.get(k)!.ask + "？", answers: [SLOT_BY_ID.get(k)!.options.find((o) => o.id === v)!.label] }))) }), null, 1));
+else for (const kind of ["tap", "text"].filter((k) => existsSync(`${dir}/ceiling-${k}-out.json`))) { const a = JSON.parse(readFileSync(`${dir}/ceiling-${kind}-out.json`, "utf8")) as { id: number; ranked: string[] }[];
+  for (const split of ["dev", "test"]) { const rs = rows.filter((r) => r.split === split), p = (r: Row) => a.find((x) => x.id === r.id)!.ranked[0]!; console.log(kind, split, "最も合うと一致", (rs.filter((r) => r.best.includes(p(r))).length / rs.length * 100).toFixed(1), "許容に入る", (rs.filter((r) => r.ok.includes(p(r))).length / rs.length * 100).toFixed(1)); } }

@@ -1,0 +1,2573 @@
+{
+ "tap": [
+  {
+   "id": 1,
+   "pick": "corollatouring",
+   "ms": 2346,
+   "split": true,
+   "usd": 0.0014903980000000002,
+   "slots": {
+    "people": "four",
+    "parking": "low",
+    "budget": "b7",
+    "cash": "monthly",
+    "road": "highway"
+   },
+   "top": [
+    "corollatouring 0.73/0.48",
+    "levorg 0.60/0.44",
+    "probox 0.62/0.03",
+    "fit 0.54/0.02",
+    "civic 0.44/0.01",
+    "golf 0.28/0.00",
+    "prius 0.18/0.01",
+    "leaf 0.18/0.00"
+   ]
+  },
+  {
+   "id": 3,
+   "pick": "nvan",
+   "ms": 6009,
+   "split": true,
+   "usd": 0.001477112,
+   "slots": {
+    "people": "one",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "lump",
+    "road": "city",
+    "skill": "love"
+   },
+   "top": [
+    "nvan 0.57/0.24",
+    "raize 0.58/0.38",
+    "fit 0.67/0.11",
+    "roomy 0.60/0.03",
+    "probox 0.57/0.03",
+    "nbox 0.53/0.04",
+    "spacia 0.53/0.02",
+    "canbus 0.51/0.03"
+   ]
+  },
+  {
+   "id": 5,
+   "pick": "miraes",
+   "ms": 723,
+   "split": false,
+   "usd": 0.000290808,
+   "slots": {
+    "parking": "none",
+    "budget": "b2",
+    "cash": "monthly",
+    "road": "city"
+   },
+   "top": [
+    "miraes 0.78/1.00",
+    "nvan 0.31/0.00",
+    "hijet 0.26/0.00"
+   ]
+  },
+  {
+   "id": 7,
+   "pick": "corollatouring",
+   "ms": 730,
+   "split": false,
+   "usd": 0.000287994,
+   "slots": {
+    "people": "one",
+    "parking": "low",
+    "budget": "b4",
+    "cash": "monthly",
+    "road": "suburb"
+   },
+   "top": [
+    "corollatouring 0.49/0.72",
+    "swift 0.51/0.13",
+    "fit 0.46/0.01",
+    "none 0.34/0.07",
+    "probox 0.23/0.01",
+    "yaris 0.17/0.01",
+    "gr86 0.06/0.02",
+    "miraes 0.03/0.00"
+   ]
+  },
+  {
+   "id": 9,
+   "pick": "miraes",
+   "ms": 342,
+   "split": false,
+   "usd": 0.000285978,
+   "slots": {
+    "people": "two",
+    "parking": "none",
+    "budget": "b2",
+    "cash": "monthly"
+   },
+   "top": [
+    "miraes 0.45/0.83",
+    "hijet 0.22/0.15",
+    "nvan 0.28/0.02"
+   ]
+  },
+  {
+   "id": 11,
+   "pick": "raize",
+   "ms": 2782,
+   "split": true,
+   "usd": 0.001382356,
+   "slots": {
+    "people": "four",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "monthly"
+   },
+   "top": [
+    "raize 0.62/0.14",
+    "vezel 0.60/0.17",
+    "fit 0.61/0.15",
+    "roomy 0.65/0.07",
+    "sienta 0.65/0.04",
+    "delicamini 0.63/0.05",
+    "hustler 0.55/0.07",
+    "nbox 0.51/0.09"
+   ]
+  },
+  {
+   "id": 13,
+   "pick": "nvan",
+   "ms": 1660,
+   "split": true,
+   "usd": 0.001414398,
+   "slots": {
+    "people": "one",
+    "parking": "none",
+    "budget": "b4",
+    "cash": "monthly",
+    "road": "city"
+   },
+   "top": [
+    "nvan 0.67/0.36",
+    "probox 0.71/0.07",
+    "fit 0.76/0.05",
+    "raize 0.51/0.15",
+    "nbox 0.55/0.11",
+    "spacia 0.55/0.06",
+    "roomy 0.63/0.01",
+    "canbus 0.55/0.03"
+   ]
+  },
+  {
+   "id": 15,
+   "pick": "spacia",
+   "ms": 1969,
+   "split": true,
+   "usd": 0.001491574,
+   "slots": {
+    "people": "two",
+    "parking": "none",
+    "budget": "b4",
+    "cash": "monthly",
+    "road": "city"
+   },
+   "top": [
+    "spacia 0.88/0.19",
+    "nbox 0.83/0.30",
+    "fit 0.87/0.10",
+    "roomy 0.78/0.05",
+    "raize 0.54/0.17",
+    "canbus 0.60/0.04",
+    "delicamini 0.60/0.03",
+    "sienta 0.51/0.03"
+   ]
+  },
+  {
+   "id": 17,
+   "pick": "nodraft",
+   "ms": 304,
+   "split": false,
+   "usd": 0.00030097200000000005,
+   "slots": {},
+   "top": [
+    "sakura 0.94/0.22",
+    "canbus 0.90/0.20",
+    "yaris 0.65/0.21",
+    "miraes 0.55/0.23",
+    "raize 0.92/0.02",
+    "swift 0.65/0.01",
+    "fit 0.64/0.01",
+    "none 0.48/0.01"
+   ]
+  },
+  {
+   "id": 19,
+   "pick": "sienta",
+   "ms": 2409,
+   "split": true,
+   "usd": 0.001400692,
+   "slots": {
+    "people": "five",
+    "parking": "ok",
+    "budget": "b7",
+    "cash": "monthly",
+    "use": "kids"
+   },
+   "top": [
+    "sienta 0.69/0.45",
+    "freed 0.80/0.41",
+    "roomy 0.61/0.05",
+    "noah 0.59/0.05",
+    "fit 0.55/0.02",
+    "forester 0.36/0.00",
+    "raize 0.35/0.00",
+    "corollatouring 0.33/0.00"
+   ]
+  },
+  {
+   "id": 21,
+   "pick": "fit",
+   "ms": 1470,
+   "split": true,
+   "usd": 0.0014356579999999998,
+   "slots": {
+    "people": "two",
+    "parking": "low",
+    "budget": "b4",
+    "cash": "lump",
+    "road": "city"
+   },
+   "top": [
+    "fit 0.77/0.43",
+    "yaris 0.81/0.45",
+    "swift 0.67/0.02",
+    "miraes 0.58/0.03",
+    "none 0.60/0.01",
+    "corollatouring 0.51/0.05",
+    "probox 0.29/0.01",
+    "roadster 0.25/0.01"
+   ]
+  },
+  {
+   "id": 23,
+   "pick": "levorg",
+   "ms": 289,
+   "split": false,
+   "usd": 0.000286986,
+   "slots": {
+    "people": "two",
+    "parking": "low",
+    "budget": "free",
+    "cash": "lump",
+    "skill": "love"
+   },
+   "top": [
+    "levorg 0.70/0.81",
+    "gr86 0.80/0.08",
+    "roadster 0.84/0.03",
+    "swift 0.85/0.01",
+    "fairladyz 0.83/0.01",
+    "civic 0.81/0.01",
+    "none 0.78/0.00",
+    "golf 0.67/0.02"
+   ]
+  },
+  {
+   "id": 25,
+   "pick": "miraes",
+   "ms": 1380,
+   "split": true,
+   "usd": 0.001443112,
+   "slots": {
+    "people": "one",
+    "parking": "none",
+    "budget": "b4",
+    "cash": "monthly",
+    "road": "city"
+   },
+   "top": [
+    "miraes 0.70/0.03",
+    "raize 0.84/0.37",
+    "yaris 0.89/0.23",
+    "fit 0.85/0.19",
+    "swift 0.79/0.01",
+    "roomy 0.57/0.05",
+    "canbus 0.58/0.04",
+    "sakura 0.63/0.01"
+   ]
+  },
+  {
+   "id": 27,
+   "pick": "raize",
+   "ms": 320,
+   "split": false,
+   "usd": 0.000286734,
+   "slots": {
+    "people": "two",
+    "parking": "ok",
+    "budget": "b7",
+    "cash": "lump",
+    "road": "city"
+   },
+   "top": [
+    "raize 0.88/0.54",
+    "fit 0.84/0.08",
+    "yaris 0.84/0.06",
+    "yariscross 0.77/0.06",
+    "swift 0.77/0.01",
+    "hijet 0.54/0.09",
+    "canbus 0.65/0.02",
+    "miraes 0.57/0.00"
+   ]
+  },
+  {
+   "id": 29,
+   "pick": "hiace",
+   "ms": 1684,
+   "split": true,
+   "usd": 0.0014846500000000001,
+   "slots": {
+    "people": "two",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "lump",
+    "road": "snow"
+   },
+   "top": [
+    "hiace 0.57/0.08",
+    "probox 0.49/0.08",
+    "corollatouring 0.45/0.09",
+    "yariscross 0.28/0.16",
+    "nvan 0.50/0.03",
+    "raize 0.32/0.04",
+    "delicamini 0.29/0.05",
+    "hustler 0.20/0.10"
+   ]
+  },
+  {
+   "id": 31,
+   "pick": "miraes",
+   "ms": 374,
+   "split": false,
+   "usd": 0.000286608,
+   "slots": {
+    "people": "one",
+    "parking": "none",
+    "budget": "b2",
+    "cash": "monthly"
+   },
+   "top": [
+    "miraes 0.44/0.54",
+    "hijet 0.10/0.37",
+    "nvan 0.32/0.09"
+   ]
+  },
+  {
+   "id": 33,
+   "pick": "nodraft",
+   "ms": 304,
+   "split": false,
+   "usd": 0.00029437800000000003,
+   "slots": {
+    "budget": "b2",
+    "cash": "monthly"
+   },
+   "top": [
+    "miraes 0.57/1.00",
+    "hijet 0.26/0.00",
+    "nvan 0.19/0.00"
+   ]
+  },
+  {
+   "id": 35,
+   "pick": "swift",
+   "ms": 331,
+   "split": false,
+   "usd": 0.00028665000000000006,
+   "slots": {
+    "people": "one",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "monthly",
+    "road": "suburb",
+    "skill": "love"
+   },
+   "top": [
+    "swift 0.85/0.66",
+    "roadster 0.83/0.20",
+    "gr86 0.55/0.09",
+    "none 0.64/0.00",
+    "yaris 0.48/0.01",
+    "hustler 0.48/0.00",
+    "jimny 0.41/0.00",
+    "vezel 0.37/0.00"
+   ]
+  },
+  {
+   "id": 37,
+   "pick": "swift",
+   "ms": 382,
+   "split": false,
+   "usd": 0.000286104,
+   "slots": {
+    "people": "four",
+    "parking": "low",
+    "budget": "b4",
+    "cash": "monthly",
+    "skill": "love"
+   },
+   "top": [
+    "swift 0.75/0.67",
+    "none 0.67/0.18",
+    "corollatouring 0.46/0.11",
+    "fit 0.54/0.01",
+    "yaris 0.27/0.01",
+    "miraes 0.15/0.00",
+    "probox 0.13/0.00",
+    "gr86 0.06/0.01"
+   ]
+  },
+  {
+   "id": 39,
+   "pick": "corollatouring",
+   "ms": 349,
+   "split": false,
+   "usd": 0.00028845600000000003,
+   "slots": {
+    "people": "four",
+    "parking": "low",
+    "budget": "b4",
+    "cash": "monthly"
+   },
+   "top": [
+    "corollatouring 0.71/0.81",
+    "fit 0.64/0.07",
+    "probox 0.46/0.10",
+    "swift 0.21/0.01",
+    "none 0.09/0.00",
+    "miraes 0.01/0.01",
+    "yaris 0.02/0.00",
+    "gr86 0.00/0.01"
+   ]
+  },
+  {
+   "id": 41,
+   "pick": "hiace",
+   "ms": 1571,
+   "split": true,
+   "usd": 0.0014367339999999998,
+   "slots": {
+    "people": "four",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "monthly",
+    "use": "kids"
+   },
+   "top": [
+    "hiace 0.54/0.04",
+    "sienta 0.28/0.32",
+    "nbox 0.36/0.17",
+    "roomy 0.34/0.09",
+    "delicamini 0.29/0.09",
+    "probox 0.37/0.02",
+    "corollatouring 0.31/0.05",
+    "spacia 0.32/0.03"
+   ]
+  },
+  {
+   "id": 43,
+   "pick": "spacia",
+   "ms": 1663,
+   "split": true,
+   "usd": 0.0013719360000000002,
+   "slots": {
+    "people": "four",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "monthly",
+    "use": "kids",
+    "road": "city"
+   },
+   "top": [
+    "spacia 0.90/0.12",
+    "nbox 0.89/0.33",
+    "fit 0.89/0.19",
+    "raize 0.83/0.04",
+    "miraes 0.58/0.15",
+    "swift 0.81/0.01",
+    "roomy 0.69/0.05",
+    "hustler 0.67/0.01"
+   ]
+  },
+  {
+   "id": 45,
+   "pick": "miraes",
+   "ms": 291,
+   "split": false,
+   "usd": 0.00028614600000000003,
+   "slots": {
+    "people": "two",
+    "parking": "ok",
+    "budget": "b2",
+    "cash": "monthly"
+   },
+   "top": [
+    "miraes 0.53/0.96",
+    "nvan 0.52/0.01",
+    "hijet 0.43/0.03"
+   ]
+  },
+  {
+   "id": 47,
+   "pick": "miraes",
+   "ms": 274,
+   "split": false,
+   "usd": 0.00028602000000000006,
+   "slots": {
+    "people": "two",
+    "parking": "none",
+    "budget": "b4",
+    "cash": "monthly"
+   },
+   "top": [
+    "miraes 0.62/0.77",
+    "swift 0.91/0.03",
+    "yaris 0.75/0.09",
+    "yariscross 0.74/0.00",
+    "canbus 0.70/0.02",
+    "fit 0.66/0.00",
+    "hustler 0.64/0.01",
+    "raize 0.64/0.00"
+   ]
+  },
+  {
+   "id": 49,
+   "pick": "swift",
+   "ms": 1715,
+   "split": true,
+   "usd": 0.001424566,
+   "slots": {
+    "people": "one",
+    "parking": "ok",
+    "budget": "b7",
+    "cash": "lump",
+    "skill": "love"
+   },
+   "top": [
+    "swift 0.89/0.24",
+    "civic 0.82/0.13",
+    "levorg 0.69/0.18",
+    "gr86 0.67/0.18",
+    "roadster 0.68/0.09",
+    "golf 0.63/0.04",
+    "none 0.56/0.00",
+    "harrier 0.46/0.00"
+   ]
+  },
+  {
+   "id": 51,
+   "pick": "probox",
+   "ms": 1892,
+   "split": true,
+   "usd": 0.0014907339999999999,
+   "slots": {
+    "people": "two",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "monthly"
+   },
+   "top": [
+    "probox 0.67/0.09",
+    "hiace 0.57/0.11",
+    "corollatouring 0.39/0.20",
+    "nvan 0.45/0.08",
+    "yariscross 0.24/0.15",
+    "roomy 0.44/0.03",
+    "vezel 0.33/0.07",
+    "canbus 0.37/0.02"
+   ]
+  },
+  {
+   "id": 53,
+   "pick": "levorg",
+   "ms": 1531,
+   "split": true,
+   "usd": 0.001462272,
+   "slots": {
+    "people": "two",
+    "parking": "ok",
+    "budget": "b7",
+    "cash": "lump",
+    "use": "outdoor",
+    "road": "highway"
+   },
+   "top": [
+    "levorg 0.58/0.07",
+    "forester 0.70/0.21",
+    "harrier 0.67/0.08",
+    "corollatouring 0.52/0.16",
+    "hiace 0.59/0.08",
+    "probox 0.56/0.06",
+    "delicad5 0.56/0.05",
+    "nvan 0.48/0.02"
+   ]
+  },
+  {
+   "id": 55,
+   "pick": "corollatouring",
+   "ms": 1762,
+   "split": true,
+   "usd": 0.0015049859999999998,
+   "slots": {
+    "people": "two",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "lump"
+   },
+   "top": [
+    "corollatouring 0.49/0.12",
+    "vezel 0.50/0.14",
+    "hijet 0.45/0.15",
+    "yariscross 0.41/0.13",
+    "hiace 0.51/0.05",
+    "nvan 0.47/0.05",
+    "nbox 0.50/0.03",
+    "fit 0.50/0.02"
+   ]
+  },
+  {
+   "id": 57,
+   "pick": "nvan",
+   "ms": 290,
+   "split": false,
+   "usd": 0.000286986,
+   "slots": {
+    "people": "two",
+    "parking": "ok",
+    "budget": "b2",
+    "cash": "lump",
+    "use": "kids",
+    "road": "city"
+   },
+   "top": [
+    "nvan 0.54/0.75",
+    "hijet 0.37/0.24",
+    "miraes 0.02/0.02"
+   ]
+  },
+  {
+   "id": 59,
+   "pick": "hijet",
+   "ms": 295,
+   "split": false,
+   "usd": 0.00028551600000000004,
+   "slots": {
+    "people": "two",
+    "parking": "ok",
+    "budget": "b2",
+    "cash": "lump",
+    "road": "suburb"
+   },
+   "top": [
+    "hijet 0.08/0.57",
+    "miraes 0.33/0.35",
+    "nvan 0.27/0.08"
+   ]
+  },
+  {
+   "id": 61,
+   "pick": "nvan",
+   "ms": 2087,
+   "split": true,
+   "usd": 0.00150707,
+   "slots": {
+    "people": "one",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "monthly",
+    "road": "snow"
+   },
+   "top": [
+    "nvan 0.49/0.27",
+    "hiace 0.57/0.14",
+    "probox 0.48/0.11",
+    "nbox 0.35/0.08",
+    "corollatouring 0.28/0.05",
+    "delicamini 0.29/0.04",
+    "roomy 0.27/0.03",
+    "spacia 0.26/0.03"
+   ]
+  },
+  {
+   "id": 63,
+   "pick": "swift",
+   "ms": 273,
+   "split": false,
+   "usd": 0.00028618800000000005,
+   "slots": {
+    "people": "one",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "monthly",
+    "use": "drive",
+    "road": "suburb",
+    "skill": "love"
+   },
+   "top": [
+    "swift 0.79/0.61",
+    "hustler 0.77/0.01",
+    "gr86 0.37/0.13",
+    "none 0.56/0.02",
+    "roadster 0.35/0.11",
+    "vezel 0.47/0.02",
+    "jimny 0.47/0.00",
+    "raize 0.45/0.01"
+   ]
+  },
+  {
+   "id": 65,
+   "pick": "forester",
+   "ms": 350,
+   "split": false,
+   "usd": 0.000287112,
+   "slots": {
+    "people": "one",
+    "parking": "ok",
+    "budget": "b7",
+    "cash": "lump",
+    "road": "snow"
+   },
+   "top": [
+    "forester 0.82/0.65",
+    "delicad5 0.65/0.16",
+    "crosstrek 0.49/0.12",
+    "hiace 0.64/0.01",
+    "levorg 0.64/0.00",
+    "probox 0.45/0.01",
+    "nvan 0.38/0.00",
+    "noah 0.38/0.00"
+   ]
+  },
+  {
+   "id": 67,
+   "pick": "freed",
+   "ms": 308,
+   "split": false,
+   "usd": 0.00028749,
+   "slots": {
+    "people": "five",
+    "parking": "ok",
+    "budget": "b7",
+    "cash": "monthly",
+    "use": "kids"
+   },
+   "top": [
+    "freed 0.62/0.54",
+    "noah 0.84/0.15",
+    "delicad5 0.65/0.06",
+    "sienta 0.31/0.18",
+    "roomy 0.32/0.02",
+    "forester 0.34/0.01",
+    "hiace 0.25/0.00",
+    "fit 0.18/0.01"
+   ]
+  },
+  {
+   "id": 69,
+   "pick": "roomy",
+   "ms": 3934,
+   "split": true,
+   "usd": 0.001402146,
+   "slots": {
+    "people": "two",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "monthly"
+   },
+   "top": [
+    "roomy 0.84/0.22",
+    "fit 0.91/0.19",
+    "raize 0.81/0.23",
+    "yaris 0.86/0.11",
+    "canbus 0.81/0.08",
+    "swift 0.87/0.01",
+    "nbox 0.75/0.04",
+    "yariscross 0.72/0.02"
+   ]
+  },
+  {
+   "id": 71,
+   "pick": "sienta",
+   "ms": 1678,
+   "split": true,
+   "usd": 0.00140643,
+   "slots": {
+    "people": "four",
+    "parking": "ok",
+    "budget": "b4"
+   },
+   "top": [
+    "sienta 0.37/0.29",
+    "raize 0.22/0.19",
+    "fit 0.36/0.06",
+    "roomy 0.33/0.06",
+    "delicamini 0.32/0.06",
+    "nbox 0.27/0.08",
+    "spacia 0.28/0.02",
+    "corollatouring 0.23/0.03"
+   ]
+  },
+  {
+   "id": 73,
+   "pick": "spacia",
+   "ms": 1676,
+   "split": true,
+   "usd": 0.0013880619999999998,
+   "slots": {
+    "people": "one",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "monthly"
+   },
+   "top": [
+    "spacia 0.68/0.08",
+    "fit 0.71/0.22",
+    "nbox 0.69/0.19",
+    "roomy 0.73/0.05",
+    "raize 0.59/0.10",
+    "hustler 0.64/0.07",
+    "delicamini 0.67/0.05",
+    "canbus 0.59/0.05"
+   ]
+  },
+  {
+   "id": 75,
+   "pick": "swift",
+   "ms": 394,
+   "split": false,
+   "usd": 0.000287868,
+   "slots": {
+    "people": "one",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "monthly",
+    "skill": "love"
+   },
+   "top": [
+    "swift 0.75/0.60",
+    "gr86 0.44/0.07",
+    "vezel 0.36/0.05",
+    "corollatouring 0.33/0.03",
+    "yaris 0.30/0.02",
+    "none 0.33/0.01",
+    "sienta 0.19/0.07",
+    "hustler 0.30/0.01"
+   ]
+  },
+  {
+   "id": 77,
+   "pick": "probox",
+   "ms": 1508,
+   "split": true,
+   "usd": 0.0014829020000000001,
+   "slots": {
+    "people": "one",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "monthly"
+   },
+   "top": [
+    "probox 0.71/0.12",
+    "yariscross 0.42/0.31",
+    "corollatouring 0.58/0.11",
+    "nvan 0.45/0.11",
+    "nbox 0.48/0.02",
+    "spacia 0.45/0.01",
+    "delicamini 0.44/0.02",
+    "fit 0.44/0.02"
+   ]
+  },
+  {
+   "id": 79,
+   "pick": "miraes",
+   "ms": 463,
+   "split": false,
+   "usd": 0.00028656600000000003,
+   "slots": {
+    "people": "four",
+    "parking": "ok",
+    "budget": "b2",
+    "cash": "monthly",
+    "use": "kids",
+    "road": "city"
+   },
+   "top": [
+    "miraes 0.70/1.00",
+    "nvan 0.35/0.00"
+   ]
+  },
+  {
+   "id": 81,
+   "pick": "spacia",
+   "ms": 1657,
+   "split": true,
+   "usd": 0.001414188,
+   "slots": {
+    "people": "one",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "monthly",
+    "road": "city"
+   },
+   "top": [
+    "spacia 0.73/0.14",
+    "nbox 0.63/0.22",
+    "nvan 0.59/0.14",
+    "canbus 0.56/0.11",
+    "delicamini 0.58/0.08",
+    "raize 0.49/0.12",
+    "fit 0.64/0.02",
+    "roomy 0.56/0.02"
+   ]
+  },
+  {
+   "id": 83,
+   "pick": "nbox",
+   "ms": 1640,
+   "split": true,
+   "usd": 0.00142823,
+   "slots": {
+    "people": "one",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "monthly",
+    "use": "kids"
+   },
+   "top": [
+    "nbox 0.60/0.25",
+    "nvan 0.54/0.19",
+    "hiace 0.57/0.11",
+    "probox 0.58/0.07",
+    "roomy 0.51/0.04",
+    "spacia 0.51/0.03",
+    "fit 0.48/0.04",
+    "sienta 0.39/0.08"
+   ]
+  },
+  {
+   "id": 85,
+   "pick": "yaris",
+   "ms": 325,
+   "split": false,
+   "usd": 0.000286524,
+   "slots": {
+    "people": "one",
+    "parking": "low",
+    "budget": "b4",
+    "cash": "monthly",
+    "road": "city"
+   },
+   "top": [
+    "yaris 0.85/0.77",
+    "none 0.75/0.14",
+    "swift 0.76/0.03",
+    "corollatouring 0.61/0.02",
+    "roadster 0.46/0.02",
+    "miraes 0.43/0.02",
+    "fit 0.46/0.00",
+    "probox 0.17/0.00"
+   ]
+  },
+  {
+   "id": 87,
+   "pick": "nvan",
+   "ms": 1633,
+   "split": true,
+   "usd": 0.0014326500000000002,
+   "slots": {
+    "people": "one",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "monthly"
+   },
+   "top": [
+    "nvan 0.62/0.33",
+    "raize 0.47/0.29",
+    "probox 0.64/0.03",
+    "nbox 0.50/0.05",
+    "delicamini 0.43/0.06",
+    "fit 0.51/0.02",
+    "spacia 0.48/0.03",
+    "roomy 0.48/0.02"
+   ]
+  },
+  {
+   "id": 89,
+   "pick": "sienta",
+   "ms": 2034,
+   "split": true,
+   "usd": 0.001399978,
+   "slots": {
+    "people": "four",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "monthly",
+    "use": "kids",
+    "road": "highway"
+   },
+   "top": [
+    "sienta 0.51/0.28",
+    "nbox 0.57/0.19",
+    "corollatouring 0.59/0.10",
+    "fit 0.62/0.07",
+    "roomy 0.59/0.07",
+    "hiace 0.61/0.05",
+    "probox 0.60/0.02",
+    "spacia 0.55/0.04"
+   ]
+  },
+  {
+   "id": 91,
+   "pick": "hijet",
+   "ms": 365,
+   "split": false,
+   "usd": 0.00028665000000000006,
+   "slots": {
+    "people": "one",
+    "parking": "ok",
+    "budget": "b2",
+    "cash": "monthly",
+    "use": "drive"
+   },
+   "top": [
+    "hijet 0.09/0.58",
+    "miraes 0.23/0.31",
+    "nvan 0.37/0.12"
+   ]
+  },
+  {
+   "id": 93,
+   "pick": "nbox",
+   "ms": 1392,
+   "split": true,
+   "usd": 0.0014999940000000002,
+   "slots": {
+    "people": "two",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "lump",
+    "use": "kids",
+    "road": "city"
+   },
+   "top": [
+    "nbox 0.38/0.14",
+    "raize 0.36/0.28",
+    "sienta 0.51/0.15",
+    "delicamini 0.46/0.15",
+    "roomy 0.58/0.06",
+    "spacia 0.50/0.04",
+    "fit 0.46/0.03",
+    "nvan 0.35/0.01"
+   ]
+  },
+  {
+   "id": 95,
+   "pick": "jimny",
+   "ms": 1646,
+   "split": true,
+   "usd": 0.001387884,
+   "slots": {
+    "people": "two",
+    "parking": "ok",
+    "budget": "b4"
+   },
+   "top": [
+    "jimny 0.55/0.02",
+    "yariscross 0.59/0.40",
+    "hustler 0.64/0.25",
+    "vezel 0.51/0.07",
+    "delicamini 0.51/0.04",
+    "raize 0.46/0.07",
+    "fit 0.46/0.01",
+    "swift 0.45/0.01"
+   ]
+  },
+  {
+   "id": 97,
+   "pick": "miraes",
+   "ms": 370,
+   "split": false,
+   "usd": 0.000285852,
+   "slots": {
+    "people": "one",
+    "parking": "ok",
+    "budget": "b2",
+    "cash": "monthly",
+    "skill": "love"
+   },
+   "top": [
+    "miraes 0.61/0.99",
+    "nvan 0.46/0.00",
+    "hijet 0.31/0.01"
+   ]
+  },
+  {
+   "id": 99,
+   "pick": "hijet",
+   "ms": 1506,
+   "split": true,
+   "usd": 0.001192524,
+   "slots": {
+    "people": "one",
+    "parking": "ok",
+    "budget": "b2",
+    "cash": "lump",
+    "road": "city"
+   },
+   "top": [
+    "hijet 0.90/0.48",
+    "nvan 0.74/0.50",
+    "miraes 0.27/0.02"
+   ]
+  },
+  {
+   "id": 101,
+   "pick": "nbox",
+   "ms": 2274,
+   "split": true,
+   "usd": 0.001392608,
+   "slots": {
+    "people": "two",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "monthly",
+    "use": "kids",
+    "road": "suburb"
+   },
+   "top": [
+    "nbox 0.78/0.29",
+    "roomy 0.79/0.24",
+    "fit 0.80/0.05",
+    "swift 0.74/0.01",
+    "yariscross 0.69/0.04",
+    "hustler 0.65/0.05",
+    "raize 0.64/0.04",
+    "delicamini 0.61/0.04"
+   ]
+  },
+  {
+   "id": 103,
+   "pick": "miraes",
+   "ms": 3399,
+   "split": true,
+   "usd": 0.001155768,
+   "slots": {
+    "people": "two",
+    "parking": "ok",
+    "budget": "b2",
+    "cash": "lump"
+   },
+   "top": [
+    "miraes 0.44/0.48",
+    "hijet 0.19/0.45",
+    "nvan 0.33/0.07"
+   ]
+  },
+  {
+   "id": 105,
+   "pick": "probox",
+   "ms": 1824,
+   "split": true,
+   "usd": 0.0014768600000000002,
+   "slots": {
+    "people": "one",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "monthly",
+    "use": "outdoor"
+   },
+   "top": [
+    "probox 0.76/0.24",
+    "nvan 0.54/0.15",
+    "corollatouring 0.43/0.16",
+    "yariscross 0.40/0.13",
+    "fit 0.55/0.04",
+    "hiace 0.50/0.04",
+    "nbox 0.48/0.03",
+    "vezel 0.46/0.02"
+   ]
+  },
+  {
+   "id": 107,
+   "pick": "hustler",
+   "ms": 1684,
+   "split": true,
+   "usd": 0.0015377000000000001,
+   "slots": {
+    "people": "one",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "monthly",
+    "road": "snow",
+    "skill": "love"
+   },
+   "top": [
+    "hustler 0.48/0.19",
+    "nvan 0.40/0.13",
+    "hiace 0.41/0.06",
+    "corollatouring 0.26/0.09",
+    "delicamini 0.32/0.03",
+    "yariscross 0.26/0.06",
+    "swift 0.22/0.07",
+    "vezel 0.30/0.03"
+   ]
+  },
+  {
+   "id": 109,
+   "pick": "nvan",
+   "ms": 269,
+   "split": false,
+   "usd": 0.000285894,
+   "slots": {
+    "people": "four",
+    "parking": "ok",
+    "budget": "b2",
+    "cash": "monthly"
+   },
+   "top": [
+    "nvan 0.48/0.97",
+    "miraes 0.11/0.03"
+   ]
+  },
+  {
+   "id": 111,
+   "pick": "miraes",
+   "ms": 1960,
+   "split": true,
+   "usd": 0.001190272,
+   "slots": {
+    "people": "one",
+    "parking": "ok",
+    "budget": "b2",
+    "cash": "monthly"
+   },
+   "top": [
+    "miraes 0.37/0.46",
+    "hijet 0.22/0.46",
+    "nvan 0.34/0.08"
+   ]
+  },
+  {
+   "id": 113,
+   "pick": "sienta",
+   "ms": 1336,
+   "split": true,
+   "usd": 0.001395884,
+   "slots": {
+    "people": "four",
+    "parking": "ok",
+    "budget": "b4",
+    "use": "kids"
+   },
+   "top": [
+    "sienta 0.36/0.34",
+    "nbox 0.29/0.21",
+    "spacia 0.45/0.07",
+    "roomy 0.39/0.10",
+    "delicamini 0.33/0.10",
+    "hiace 0.47/0.03",
+    "fit 0.37/0.02",
+    "corollatouring 0.33/0.02"
+   ]
+  },
+  {
+   "id": 115,
+   "pick": "miraes",
+   "ms": 277,
+   "split": false,
+   "usd": 0.000285684,
+   "slots": {
+    "people": "one",
+    "parking": "ok",
+    "budget": "b2",
+    "cash": "monthly"
+   },
+   "top": [
+    "miraes 0.73/0.81",
+    "hijet 0.12/0.17",
+    "nvan 0.33/0.02"
+   ]
+  },
+  {
+   "id": 117,
+   "pick": "swift",
+   "ms": 2033,
+   "split": true,
+   "usd": 0.001463952,
+   "slots": {
+    "people": "four",
+    "parking": "ok",
+    "budget": "b4",
+    "cash": "monthly",
+    "road": "snow",
+    "skill": "love"
+   },
+   "top": [
+    "swift 0.46/0.22",
+    "gr86 0.13/0.21",
+    "sienta 0.28/0.12",
+    "vezel 0.27/0.04",
+    "delicamini 0.28/0.03",
+    "hustler 0.22/0.04",
+    "roomy 0.25/0.02",
+    "spacia 0.27/0.01"
+   ]
+  },
+  {
+   "id": 119,
+   "pick": "hustler",
+   "ms": 1538,
+   "split": true,
+   "usd": 0.001456682,
+   "slots": {
+    "people": "one",
+    "parking": "ok",
+    "budget": "b4"
+   },
+   "top": [
+    "hustler 0.53/0.34",
+    "raize 0.52/0.15",
+    "canbus 0.58/0.09",
+    "vezel 0.57/0.08",
+    "jimny 0.49/0.07",
+    "yariscross 0.47/0.08",
+    "roomy 0.52/0.04",
+    "delicamini 0.50/0.03"
+   ]
+  }
+ ],
+ "text": [
+  {
+   "id": 1,
+   "pick": "fit",
+   "ms": 1618,
+   "split": true,
+   "usd": 0.0015427519999999999,
+   "slots": {
+    "people": "four",
+    "parking": "low",
+    "use": "kids",
+    "budget": "b7",
+    "road": "highway"
+   },
+   "top": [
+    "fit 0.49/0.17",
+    "levorg 0.44/0.31",
+    "corollatouring 0.39/0.21",
+    "probox 0.24/0.03",
+    "prius 0.07/0.10",
+    "swift 0.08/0.05",
+    "none 0.12/0.01",
+    "golf 0.09/0.02"
+   ]
+  },
+  {
+   "id": 3,
+   "pick": "spacia",
+   "ms": 1845,
+   "split": true,
+   "usd": 0.001534962,
+   "slots": {
+    "parking": "ok",
+    "use": "work",
+    "road": "city",
+    "cash": "lump"
+   },
+   "top": [
+    "spacia 0.70/0.12",
+    "roomy 0.58/0.23",
+    "raize 0.49/0.19",
+    "nbox 0.56/0.12",
+    "canbus 0.52/0.14",
+    "fit 0.66/0.01",
+    "delicamini 0.53/0.06",
+    "sienta 0.41/0.01"
+   ]
+  },
+  {
+   "id": 5,
+   "pick": "nodraft",
+   "ms": 293,
+   "split": false,
+   "usd": 0.00030399600000000006,
+   "slots": {
+    "parking": "none",
+    "budget": "b2",
+    "skill": "love",
+    "cash": "monthly"
+   },
+   "top": [
+    "miraes 0.69/0.93",
+    "nvan 0.29/0.01",
+    "hijet 0.03/0.06"
+   ]
+  },
+  {
+   "id": 7,
+   "pick": "levorg",
+   "ms": 687,
+   "split": false,
+   "usd": 0.000305004,
+   "slots": {
+    "parking": "low",
+    "use": "outdoor",
+    "road": "snow",
+    "skill": "love"
+   },
+   "top": [
+    "levorg 0.50/0.74",
+    "swift 0.65/0.07",
+    "corollatouring 0.50/0.07",
+    "none 0.60/0.01",
+    "probox 0.53/0.02",
+    "civic 0.51/0.01",
+    "fit 0.51/0.01",
+    "yaris 0.40/0.01"
+   ]
+  },
+  {
+   "id": 9,
+   "pick": "miraes",
+   "ms": 379,
+   "split": false,
+   "usd": 0.00030424800000000007,
+   "slots": {
+    "use": "outdoor",
+    "budget": "b2",
+    "road": "suburb"
+   },
+   "top": [
+    "miraes 0.15/0.90",
+    "nvan 0.18/0.01",
+    "hijet 0.05/0.08"
+   ]
+  },
+  {
+   "id": 11,
+   "pick": "roomy",
+   "ms": 2003,
+   "split": true,
+   "usd": 0.001531214,
+   "slots": {
+    "parking": "ok",
+    "use": "kids"
+   },
+   "top": [
+    "roomy 0.56/0.07",
+    "forester 0.83/0.47",
+    "crosstrek 0.66/0.11",
+    "fit 0.67/0.01",
+    "nbox 0.44/0.09",
+    "delicad5 0.54/0.03",
+    "freed 0.47/0.04",
+    "raize 0.51/0.01"
+   ]
+  },
+  {
+   "id": 13,
+   "pick": "nvan",
+   "ms": 3547,
+   "split": true,
+   "usd": 0.001542458,
+   "slots": {
+    "use": "work",
+    "budget": "b4"
+   },
+   "top": [
+    "nvan 0.68/0.42",
+    "probox 0.85/0.43",
+    "hiace 0.78/0.04",
+    "corollatouring 0.47/0.01",
+    "nbox 0.36/0.01",
+    "roomy 0.33/0.01",
+    "delicamini 0.32/0.01",
+    "vezel 0.28/0.00"
+   ]
+  },
+  {
+   "id": 15,
+   "pick": "corollatouring",
+   "ms": 280,
+   "split": false,
+   "usd": 0.000305088,
+   "slots": {
+    "parking": "low",
+    "use": "kids",
+    "budget": "b4"
+   },
+   "top": [
+    "corollatouring 0.56/0.54",
+    "fit 0.52/0.14",
+    "probox 0.41/0.11",
+    "swift 0.33/0.06",
+    "miraes 0.23/0.05",
+    "none 0.27/0.01",
+    "yaris 0.11/0.04",
+    "roadster 0.00/0.05"
+   ]
+  },
+  {
+   "id": 17,
+   "pick": "nodraft",
+   "ms": 297,
+   "split": false,
+   "usd": 0.000304206,
+   "slots": {
+    "parking": "none",
+    "use": "rare"
+   },
+   "top": [
+    "fit 0.33/0.41",
+    "miraes 0.16/0.20",
+    "sakura 0.33/0.09",
+    "canbus 0.29/0.08",
+    "yaris 0.22/0.08",
+    "raize 0.24/0.01",
+    "roomy 0.23/0.01",
+    "sienta 0.24/0.00"
+   ]
+  },
+  {
+   "id": 19,
+   "pick": "freed",
+   "ms": 337,
+   "split": false,
+   "usd": 0.000304836,
+   "slots": {
+    "people": "six",
+    "use": "daily"
+   },
+   "top": [
+    "freed 0.50/0.66",
+    "noah 0.77/0.11",
+    "sienta 0.31/0.21",
+    "delicad5 0.40/0.01",
+    "alphard 0.24/0.00",
+    "hiace 0.14/0.00",
+    "lc250 0.03/0.00"
+   ]
+  },
+  {
+   "id": 21,
+   "pick": "fit",
+   "ms": 421,
+   "split": false,
+   "usd": 0.000304668,
+   "slots": {
+    "parking": "low",
+    "use": "rare",
+    "skill": "fear"
+   },
+   "top": [
+    "fit 0.73/0.65",
+    "yaris 0.60/0.10",
+    "corollatouring 0.57/0.06",
+    "probox 0.56/0.06",
+    "swift 0.51/0.01",
+    "none 0.50/0.02",
+    "levorg 0.46/0.02",
+    "miraes 0.44/0.03"
+   ]
+  },
+  {
+   "id": 23,
+   "pick": "civic",
+   "ms": 1796,
+   "split": true,
+   "usd": 0.001534584,
+   "slots": {
+    "parking": "low",
+    "cash": "lump"
+   },
+   "top": [
+    "civic 0.50/0.05",
+    "levorg 0.59/0.27",
+    "corollatouring 0.41/0.24",
+    "fit 0.52/0.08",
+    "prius 0.33/0.08",
+    "swift 0.43/0.02",
+    "none 0.42/0.02",
+    "probox 0.41/0.02"
+   ]
+  },
+  {
+   "id": 25,
+   "pick": "levorg",
+   "ms": 287,
+   "split": false,
+   "usd": 0.00030429000000000003,
+   "slots": {
+    "use": "rare",
+    "road": "highway"
+   },
+   "top": [
+    "levorg 0.71/0.63",
+    "corollatouring 0.63/0.19",
+    "prius 0.63/0.05",
+    "forester 0.69/0.01",
+    "fit 0.59/0.01",
+    "golf 0.53/0.02",
+    "probox 0.53/0.01",
+    "harrier 0.54/0.00"
+   ]
+  },
+  {
+   "id": 27,
+   "pick": "raize",
+   "ms": 1501,
+   "split": true,
+   "usd": 0.001488248,
+   "slots": {
+    "parking": "ok",
+    "road": "city",
+    "skill": "fear"
+   },
+   "top": [
+    "raize 0.80/0.30",
+    "fit 0.78/0.28",
+    "roomy 0.87/0.17",
+    "canbus 0.72/0.04",
+    "yariscross 0.75/0.01",
+    "yaris 0.64/0.04",
+    "swift 0.68/0.00",
+    "freed 0.67/0.00"
+   ]
+  },
+  {
+   "id": 29,
+   "pick": "nomade",
+   "ms": 1423,
+   "split": true,
+   "usd": 0.0015346259999999999,
+   "slots": {
+    "use": "outdoor",
+    "road": "snow",
+    "cash": "lump"
+   },
+   "top": [
+    "nomade 0.56/0.03",
+    "forester 0.93/0.44",
+    "lc250 0.80/0.17",
+    "delicad5 0.67/0.21",
+    "crosstrek 0.43/0.09",
+    "jimny 0.41/0.01",
+    "hiace 0.26/0.00",
+    "harrier 0.25/0.00"
+   ]
+  },
+  {
+   "id": 31,
+   "pick": "swift",
+   "ms": 3282,
+   "split": true,
+   "usd": 0.001478836,
+   "slots": {
+    "parking": "ok"
+   },
+   "top": [
+    "swift 0.58/0.15",
+    "raize 0.51/0.19",
+    "canbus 0.47/0.05",
+    "vezel 0.46/0.03",
+    "fit 0.48/0.02",
+    "hustler 0.36/0.08",
+    "sakura 0.44/0.03",
+    "none 0.46/0.01"
+   ]
+  },
+  {
+   "id": 33,
+   "pick": "nodraft",
+   "ms": 711,
+   "split": false,
+   "usd": 0.00030391200000000004,
+   "slots": {
+    "parking": "none",
+    "use": "rare",
+    "budget": "b2"
+   },
+   "top": [
+    "miraes 0.65/0.99",
+    "nvan 0.17/0.00",
+    "hijet 0.05/0.01"
+   ]
+  },
+  {
+   "id": 35,
+   "pick": "swift",
+   "ms": 314,
+   "split": false,
+   "usd": 0.000304668,
+   "slots": {
+    "use": "daily",
+    "budget": "b4",
+    "road": "snow",
+    "skill": "love",
+    "cash": "monthly"
+   },
+   "top": [
+    "swift 0.90/0.73",
+    "none 0.67/0.22",
+    "gr86 0.69/0.01",
+    "roadster 0.62/0.00",
+    "yaris 0.44/0.01",
+    "hustler 0.43/0.00",
+    "raize 0.40/0.00",
+    "corollatouring 0.31/0.00"
+   ]
+  },
+  {
+   "id": 37,
+   "pick": "levorg",
+   "ms": 292,
+   "split": false,
+   "usd": 0.00030424800000000007,
+   "slots": {
+    "people": "four",
+    "parking": "low",
+    "use": "kids",
+    "skill": "love"
+   },
+   "top": [
+    "levorg 0.67/0.84",
+    "civic 0.59/0.09",
+    "none 0.64/0.01",
+    "corollatouring 0.62/0.01",
+    "swift 0.59/0.02",
+    "fit 0.59/0.01",
+    "prius 0.27/0.02",
+    "model3 0.30/0.00"
+   ]
+  },
+  {
+   "id": 39,
+   "pick": "fit",
+   "ms": 1370,
+   "split": true,
+   "usd": 0.0015388780000000003,
+   "slots": {
+    "parking": "low"
+   },
+   "top": [
+    "fit 0.52/0.07",
+    "corollatouring 0.44/0.49",
+    "levorg 0.53/0.21",
+    "probox 0.57/0.03",
+    "none 0.51/0.01",
+    "civic 0.44/0.03",
+    "swift 0.36/0.02",
+    "golf 0.34/0.01"
+   ]
+  },
+  {
+   "id": 41,
+   "pick": "sienta",
+   "ms": 388,
+   "split": false,
+   "usd": 0.000304332,
+   "slots": {
+    "people": "six",
+    "use": "kids",
+    "budget": "b4"
+   },
+   "top": [
+    "sienta 0.20/0.97",
+    "hiace 0.27/0.03"
+   ]
+  },
+  {
+   "id": 43,
+   "pick": "spacia",
+   "ms": 1658,
+   "split": true,
+   "usd": 0.0015168780000000001,
+   "slots": {
+    "parking": "ok",
+    "use": "kids",
+    "budget": "b4"
+   },
+   "top": [
+    "spacia 0.86/0.11",
+    "sakura 0.52/0.50",
+    "nbox 0.80/0.23",
+    "roomy 0.86/0.09",
+    "fit 0.80/0.01",
+    "raize 0.64/0.01",
+    "canbus 0.63/0.00",
+    "delicamini 0.56/0.01"
+   ]
+  },
+  {
+   "id": 45,
+   "pick": "miraes",
+   "ms": 305,
+   "split": false,
+   "usd": 0.000304458,
+   "slots": {
+    "budget": "b2"
+   },
+   "top": [
+    "miraes 0.68/0.97",
+    "nvan 0.43/0.00",
+    "hijet 0.07/0.03"
+   ]
+  },
+  {
+   "id": 47,
+   "pick": "nodraft",
+   "ms": 291,
+   "split": false,
+   "usd": 0.000304206,
+   "slots": {
+    "use": "rare"
+   },
+   "top": [
+    "canbus 0.58/0.17",
+    "fit 0.62/0.11",
+    "nbox 0.56/0.09",
+    "raize 0.49/0.12",
+    "roomy 0.53/0.09",
+    "swift 0.50/0.01",
+    "yaris 0.24/0.14",
+    "vezel 0.41/0.04"
+   ]
+  },
+  {
+   "id": 49,
+   "pick": "freed",
+   "ms": 1610,
+   "split": true,
+   "usd": 0.001502752,
+   "slots": {
+    "people": "four",
+    "use": "daily",
+    "budget": "b7",
+    "skill": "love",
+    "cash": "lump"
+   },
+   "top": [
+    "freed 0.40/0.16",
+    "levorg 0.47/0.43",
+    "forester 0.42/0.09",
+    "roomy 0.31/0.10",
+    "noah 0.43/0.00",
+    "delicad5 0.35/0.01",
+    "sienta 0.29/0.03",
+    "vezel 0.33/0.01"
+   ]
+  },
+  {
+   "id": 51,
+   "pick": "freed",
+   "ms": 1411,
+   "split": true,
+   "usd": 0.0015247519999999999,
+   "slots": {
+    "road": "highway",
+    "skill": "fear",
+    "cash": "monthly"
+   },
+   "top": [
+    "freed 0.52/0.07",
+    "delicamini 0.62/0.05",
+    "forester 0.62/0.04",
+    "roomy 0.46/0.09",
+    "levorg 0.48/0.06",
+    "nbox 0.49/0.04",
+    "noah 0.56/0.00",
+    "yariscross 0.28/0.15"
+   ]
+  },
+  {
+   "id": 53,
+   "pick": "hiace",
+   "ms": 1890,
+   "split": true,
+   "usd": 0.0014780799999999999,
+   "slots": {
+    "parking": "ok",
+    "use": "outdoor"
+   },
+   "top": [
+    "hiace 0.51/0.05",
+    "harrier 0.54/0.32",
+    "forester 0.52/0.06",
+    "alphard 0.48/0.04",
+    "delicad5 0.48/0.03",
+    "noah 0.51/0.00",
+    "yariscross 0.24/0.08",
+    "roomy 0.34/0.02"
+   ]
+  },
+  {
+   "id": 55,
+   "pick": "vezel",
+   "ms": 2086,
+   "split": true,
+   "usd": 0.001426248,
+   "slots": {
+    "parking": "ok"
+   },
+   "top": [
+    "vezel 0.51/0.25",
+    "freed 0.55/0.19",
+    "harrier 0.40/0.22",
+    "forester 0.68/0.02",
+    "sienta 0.49/0.10",
+    "levorg 0.57/0.05",
+    "roomy 0.56/0.03",
+    "noah 0.58/0.00"
+   ]
+  },
+  {
+   "id": 57,
+   "pick": "sienta",
+   "ms": 1265,
+   "split": true,
+   "usd": 0.001488374,
+   "slots": {
+    "use": "kids",
+    "road": "city",
+    "span": "long"
+   },
+   "top": [
+    "sienta 0.47/0.15",
+    "roomy 0.54/0.21",
+    "freed 0.61/0.10",
+    "raize 0.36/0.23",
+    "probox 0.59/0.06",
+    "hiace 0.54/0.01",
+    "noah 0.51/0.00",
+    "forester 0.49/0.01"
+   ]
+  },
+  {
+   "id": 59,
+   "pick": "canbus",
+   "ms": 1687,
+   "split": true,
+   "usd": 0.001468038,
+   "slots": {
+    "people": "two",
+    "road": "suburb",
+    "cash": "lump"
+   },
+   "top": [
+    "canbus 0.50/0.06",
+    "roomy 0.49/0.22",
+    "fit 0.52/0.17",
+    "yariscross 0.56/0.09",
+    "harrier 0.59/0.02",
+    "yaris 0.37/0.12",
+    "raize 0.44/0.05",
+    "nbox 0.35/0.04"
+   ]
+  },
+  {
+   "id": 61,
+   "pick": "hiace",
+   "ms": 1543,
+   "split": true,
+   "usd": 0.001490962,
+   "slots": {
+    "budget": "b4",
+    "road": "snow",
+    "cash": "monthly"
+   },
+   "top": [
+    "hiace 0.13/0.06",
+    "delicamini 0.04/0.09",
+    "sienta 0.08/0.07",
+    "roomy 0.02/0.09",
+    "hustler 0.01/0.10",
+    "raize 0.02/0.06",
+    "nbox 0.02/0.05",
+    "vezel 0.02/0.05"
+   ]
+  },
+  {
+   "id": 63,
+   "pick": "swift",
+   "ms": 1530,
+   "split": true,
+   "usd": 0.0014747940000000002,
+   "slots": {
+    "road": "suburb",
+    "skill": "love"
+   },
+   "top": [
+    "swift 0.72/0.19",
+    "fit 0.67/0.08",
+    "yariscross 0.59/0.10",
+    "forester 0.64/0.05",
+    "hustler 0.62/0.06",
+    "yaris 0.49/0.13",
+    "civic 0.65/0.01",
+    "none 0.63/0.00"
+   ]
+  },
+  {
+   "id": 65,
+   "pick": "jimny",
+   "ms": 1484,
+   "split": true,
+   "usd": 0.0014870039999999999,
+   "slots": {
+    "use": "outdoor",
+    "road": "snow"
+   },
+   "top": [
+    "jimny 0.51/0.22",
+    "crosstrek 0.50/0.14",
+    "hustler 0.29/0.23",
+    "raize 0.28/0.21",
+    "forester 0.57/0.04",
+    "nomade 0.55/0.02",
+    "delicad5 0.40/0.01",
+    "hijet 0.35/0.01"
+   ]
+  },
+  {
+   "id": 67,
+   "pick": "freed",
+   "ms": 1509,
+   "split": true,
+   "usd": 0.001520962,
+   "slots": {
+    "people": "six",
+    "use": "kids"
+   },
+   "top": [
+    "freed 0.38/0.37",
+    "noah 0.87/0.31",
+    "sienta 0.15/0.28",
+    "delicad5 0.47/0.04",
+    "alphard 0.26/0.00",
+    "hiace 0.10/0.00",
+    "lc250 0.03/0.00"
+   ]
+  },
+  {
+   "id": 69,
+   "pick": "miraes",
+   "ms": 368,
+   "split": false,
+   "usd": 0.000304206,
+   "slots": {
+    "people": "two",
+    "use": "daily",
+    "budget": "b2",
+    "road": "suburb",
+    "skill": "fear",
+    "cash": "monthly"
+   },
+   "top": [
+    "miraes 0.49/0.71",
+    "hijet 0.12/0.25",
+    "nvan 0.28/0.04"
+   ]
+  },
+  {
+   "id": 71,
+   "pick": "forester",
+   "ms": 312,
+   "split": false,
+   "usd": 0.000304584,
+   "slots": {
+    "parking": "ok",
+    "use": "outdoor",
+    "road": "snow",
+    "skill": "fear"
+   },
+   "top": [
+    "forester 0.76/0.58",
+    "delicad5 0.62/0.24",
+    "noah 0.58/0.00",
+    "crosstrek 0.31/0.13",
+    "levorg 0.42/0.00",
+    "hiace 0.39/0.00",
+    "lc250 0.26/0.00",
+    "probox 0.26/0.00"
+   ]
+  },
+  {
+   "id": 73,
+   "pick": "spacia",
+   "ms": 1942,
+   "split": true,
+   "usd": 0.001456626,
+   "slots": {
+    "budget": "b4"
+   },
+   "top": [
+    "spacia 0.65/0.12",
+    "fit 0.82/0.17",
+    "nbox 0.65/0.24",
+    "roomy 0.68/0.10",
+    "raize 0.55/0.05",
+    "swift 0.59/0.01",
+    "delicamini 0.46/0.07",
+    "yariscross 0.52/0.03"
+   ]
+  },
+  {
+   "id": 75,
+   "pick": "civic",
+   "ms": 332,
+   "split": false,
+   "usd": 0.000304584,
+   "slots": {
+    "people": "four",
+    "use": "kids",
+    "road": "snow",
+    "skill": "love"
+   },
+   "top": [
+    "civic 0.88/0.55",
+    "levorg 0.65/0.30",
+    "swift 0.75/0.05",
+    "gr86 0.45/0.02",
+    "golf 0.41/0.00",
+    "forester 0.39/0.00",
+    "vezel 0.33/0.02",
+    "model3 0.33/0.00"
+   ]
+  },
+  {
+   "id": 77,
+   "pick": "nvan",
+   "ms": 1709,
+   "split": true,
+   "usd": 0.0015163319999999998,
+   "slots": {
+    "budget": "b4"
+   },
+   "top": [
+    "nvan 0.59/0.15",
+    "probox 0.82/0.10",
+    "hustler 0.50/0.13",
+    "hiace 0.62/0.02",
+    "delicamini 0.54/0.03",
+    "roomy 0.53/0.02",
+    "hijet 0.49/0.03",
+    "raize 0.40/0.07"
+   ]
+  },
+  {
+   "id": 79,
+   "pick": "miraes",
+   "ms": 351,
+   "split": false,
+   "usd": 0.000304752,
+   "slots": {
+    "budget": "b2",
+    "cash": "monthly"
+   },
+   "top": [
+    "miraes 0.25/0.78",
+    "hijet 0.01/0.19",
+    "nvan 0.15/0.03"
+   ]
+  },
+  {
+   "id": 81,
+   "pick": "delicamini",
+   "ms": 1700,
+   "split": true,
+   "usd": 0.001476248,
+   "slots": {
+    "use": "work",
+    "road": "city"
+   },
+   "top": [
+    "delicamini 0.66/0.20",
+    "nvan 0.66/0.22",
+    "raize 0.46/0.20",
+    "nbox 0.50/0.09",
+    "hustler 0.59/0.03",
+    "spacia 0.54/0.06",
+    "forester 0.64/0.00",
+    "hiace 0.54/0.03"
+   ]
+  },
+  {
+   "id": 83,
+   "pick": "sienta",
+   "ms": 297,
+   "split": false,
+   "usd": 0.000304332,
+   "slots": {
+    "people": "six",
+    "use": "kids",
+    "budget": "b4",
+    "span": "short"
+   },
+   "top": [
+    "sienta 0.41/1.00",
+    "hiace 0.33/0.00"
+   ]
+  },
+  {
+   "id": 85,
+   "pick": "prius",
+   "ms": 291,
+   "split": false,
+   "usd": 0.00030416400000000005,
+   "slots": {
+    "parking": "low",
+    "use": "work"
+   },
+   "top": [
+    "prius 0.89/0.72",
+    "yaris 0.70/0.19",
+    "corollatouring 0.81/0.05",
+    "fit 0.63/0.01",
+    "probox 0.51/0.01",
+    "miraes 0.36/0.00",
+    "swift 0.33/0.00",
+    "model3 0.22/0.00"
+   ]
+  },
+  {
+   "id": 87,
+   "pick": "nvan",
+   "ms": 286,
+   "split": false,
+   "usd": 0.00030534000000000003,
+   "slots": {
+    "parking": "ok",
+    "use": "outdoor",
+    "budget": "b2"
+   },
+   "top": [
+    "nvan 0.57/0.88",
+    "hijet 0.14/0.08",
+    "miraes 0.04/0.03"
+   ]
+  },
+  {
+   "id": 89,
+   "pick": "sienta",
+   "ms": 299,
+   "split": false,
+   "usd": 0.000304206,
+   "slots": {
+    "use": "kids",
+    "budget": "b4"
+   },
+   "top": [
+    "sienta 0.57/0.54",
+    "roomy 0.56/0.25",
+    "fit 0.41/0.02",
+    "vezel 0.38/0.02",
+    "delicamini 0.34/0.02",
+    "probox 0.35/0.00",
+    "raize 0.28/0.03",
+    "nbox 0.21/0.05"
+   ]
+  },
+  {
+   "id": 91,
+   "pick": "miraes",
+   "ms": 287,
+   "split": false,
+   "usd": 0.000305004,
+   "slots": {
+    "use": "daily",
+    "budget": "b2"
+   },
+   "top": [
+    "miraes 0.20/0.94",
+    "nvan 0.10/0.02",
+    "hijet 0.02/0.05"
+   ]
+  },
+  {
+   "id": 93,
+   "pick": "sienta",
+   "ms": 294,
+   "split": false,
+   "usd": 0.0003045,
+   "slots": {
+    "people": "six",
+    "use": "kids",
+    "budget": "b4",
+    "cash": "lump"
+   },
+   "top": [
+    "sienta 0.35/0.99",
+    "hiace 0.31/0.01"
+   ]
+  },
+  {
+   "id": 95,
+   "pick": "forester",
+   "ms": 1540,
+   "split": true,
+   "usd": 0.001554962,
+   "slots": {
+    "parking": "ok",
+    "use": "daily",
+    "road": "snow"
+   },
+   "top": [
+    "forester 0.92/0.30",
+    "crosstrek 0.51/0.31",
+    "delicad5 0.57/0.25",
+    "lc250 0.58/0.04",
+    "jimny 0.51/0.01",
+    "nomade 0.49/0.02",
+    "levorg 0.34/0.01",
+    "harrier 0.21/0.00"
+   ]
+  },
+  {
+   "id": 97,
+   "pick": "miraes",
+   "ms": 361,
+   "split": false,
+   "usd": 0.000304332,
+   "slots": {
+    "budget": "b2",
+    "span": "short"
+   },
+   "top": [
+    "miraes 0.43/0.77",
+    "hijet 0.11/0.21",
+    "nvan 0.28/0.01"
+   ]
+  },
+  {
+   "id": 99,
+   "pick": "fit",
+   "ms": 1768,
+   "split": true,
+   "usd": 0.001530836,
+   "slots": {
+    "use": "daily",
+    "road": "snow",
+    "cash": "lump"
+   },
+   "top": [
+    "fit 0.50/0.03",
+    "probox 0.78/0.46",
+    "forester 0.63/0.06",
+    "nvan 0.62/0.03",
+    "nomade 0.61/0.01",
+    "hiace 0.53/0.01",
+    "raize 0.39/0.05",
+    "spacia 0.43/0.02"
+   ]
+  },
+  {
+   "id": 101,
+   "pick": "hijet",
+   "ms": 302,
+   "split": false,
+   "usd": 0.000304836,
+   "slots": {
+    "use": "daily",
+    "budget": "b2",
+    "road": "snow",
+    "cash": "monthly"
+   },
+   "top": [
+    "hijet 0.01/0.50",
+    "miraes 0.05/0.44",
+    "nvan 0.16/0.05"
+   ]
+  },
+  {
+   "id": 103,
+   "pick": "freed",
+   "ms": 1498,
+   "split": true,
+   "usd": 0.0014865,
+   "slots": {
+    "road": "highway",
+    "skill": "fear",
+    "cash": "lump"
+   },
+   "top": [
+    "freed 0.60/0.09",
+    "roomy 0.58/0.50",
+    "fit 0.56/0.08",
+    "noah 0.58/0.00",
+    "forester 0.47/0.04",
+    "sienta 0.48/0.02",
+    "nbox 0.45/0.02",
+    "yariscross 0.37/0.04"
+   ]
+  },
+  {
+   "id": 105,
+   "pick": "nvan",
+   "ms": 1446,
+   "split": true,
+   "usd": 0.001496542,
+   "slots": {
+    "use": "work",
+    "road": "snow"
+   },
+   "top": [
+    "nvan 0.76/0.31",
+    "probox 0.66/0.17",
+    "forester 0.54/0.12",
+    "hijet 0.54/0.02",
+    "hiace 0.51/0.03",
+    "spacia 0.48/0.02",
+    "delicamini 0.47/0.03",
+    "nbox 0.43/0.03"
+   ]
+  },
+  {
+   "id": 107,
+   "pick": "crosstrek",
+   "ms": 285,
+   "split": false,
+   "usd": 0.000304374,
+   "slots": {},
+   "top": [
+    "crosstrek 0.61/0.58",
+    "forester 0.81/0.26",
+    "probox 0.74/0.01",
+    "nvan 0.55/0.00",
+    "hiace 0.54/0.00",
+    "hustler 0.51/0.01",
+    "levorg 0.48/0.02",
+    "nomade 0.50/0.00"
+   ]
+  },
+  {
+   "id": 109,
+   "pick": "hijet",
+   "ms": 288,
+   "split": false,
+   "usd": 0.000304374,
+   "slots": {
+    "use": "kids",
+    "budget": "b2",
+    "road": "snow",
+    "skill": "fear"
+   },
+   "top": [
+    "hijet 0.11/0.78",
+    "nvan 0.38/0.08",
+    "miraes 0.09/0.14"
+   ]
+  },
+  {
+   "id": 111,
+   "pick": "miraes",
+   "ms": 278,
+   "split": false,
+   "usd": 0.00030534000000000003,
+   "slots": {
+    "use": "daily",
+    "budget": "b2",
+    "road": "snow",
+    "skill": "fear"
+   },
+   "top": [
+    "miraes 0.57/0.93",
+    "nvan 0.21/0.00",
+    "hijet 0.06/0.06"
+   ]
+  },
+  {
+   "id": 113,
+   "pick": "hustler",
+   "ms": 1875,
+   "split": true,
+   "usd": 0.001500752,
+   "slots": {
+    "budget": "b4",
+    "span": "short"
+   },
+   "top": [
+    "hustler 0.48/0.09",
+    "delicamini 0.56/0.29",
+    "nbox 0.41/0.17",
+    "spacia 0.44/0.06",
+    "probox 0.51/0.02",
+    "hiace 0.48/0.03",
+    "raize 0.39/0.08",
+    "nvan 0.42/0.01"
+   ]
+  },
+  {
+   "id": 115,
+   "pick": "fit",
+   "ms": 299,
+   "split": false,
+   "usd": 0.000304416,
+   "slots": {
+    "use": "daily",
+    "road": "suburb",
+    "skill": "fear"
+   },
+   "top": [
+    "fit 0.60/0.60",
+    "yaris 0.68/0.09",
+    "miraes 0.63/0.10",
+    "raize 0.56/0.06",
+    "canbus 0.51/0.01",
+    "swift 0.51/0.00",
+    "roomy 0.44/0.03",
+    "sakura 0.39/0.01"
+   ]
+  },
+  {
+   "id": 117,
+   "pick": "delicamini",
+   "ms": 1858,
+   "split": true,
+   "usd": 0.0014565,
+   "slots": {
+    "people": "four",
+    "budget": "b4",
+    "road": "snow",
+    "skill": "love"
+   },
+   "top": [
+    "delicamini 0.51/0.11",
+    "nbox 0.58/0.07",
+    "swift 0.51/0.08",
+    "hustler 0.49/0.08",
+    "spacia 0.50/0.05",
+    "jimny 0.52/0.02",
+    "sienta 0.41/0.07",
+    "roomy 0.44/0.05"
+   ]
+  },
+  {
+   "id": 119,
+   "pick": "forester",
+   "ms": 1618,
+   "split": true,
+   "usd": 0.00151471,
+   "slots": {
+    "use": "daily",
+    "road": "snow"
+   },
+   "top": [
+    "forester 0.59/0.05",
+    "delicad5 0.28/0.34",
+    "crosstrek 0.32/0.19",
+    "lc250 0.33/0.08",
+    "harrier 0.21/0.11",
+    "nomade 0.38/0.01",
+    "levorg 0.21/0.02",
+    "vezel 0.20/0.02"
+   ]
+  }
+ ]
+}

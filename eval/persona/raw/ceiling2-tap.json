@@ -1,0 +1,953 @@
+[
+ {
+  "id": 1,
+  "ranked": [
+   "corollatouring",
+   "levorg",
+   "golf"
+  ]
+ },
+ {
+  "id": 2,
+  "ranked": [
+   "roomy",
+   "hustler",
+   "none"
+  ]
+ },
+ {
+  "id": 3,
+  "ranked": [
+   "nvan",
+   "nbox",
+   "spacia"
+  ]
+ },
+ {
+  "id": 4,
+  "ranked": [
+   "miraes",
+   "nvan",
+   "roomy"
+  ]
+ },
+ {
+  "id": 5,
+  "ranked": [
+   "nodraft",
+   "miraes"
+  ]
+ },
+ {
+  "id": 6,
+  "ranked": [
+   "corollatouring",
+   "probox",
+   "levorg"
+  ]
+ },
+ {
+  "id": 7,
+  "ranked": [
+   "corollatouring",
+   "swift",
+   "none"
+  ]
+ },
+ {
+  "id": 8,
+  "ranked": [
+   "roomy",
+   "nbox",
+   "fit"
+  ]
+ },
+ {
+  "id": 9,
+  "ranked": [
+   "nodraft",
+   "hustler",
+   "miraes"
+  ]
+ },
+ {
+  "id": 10,
+  "ranked": [
+   "levorg",
+   "golf",
+   "civic"
+  ]
+ },
+ {
+  "id": 11,
+  "ranked": [
+   "delicamini",
+   "nbox",
+   "roomy"
+  ]
+ },
+ {
+  "id": 12,
+  "ranked": [
+   "yariscross",
+   "vezel",
+   "nvan"
+  ]
+ },
+ {
+  "id": 13,
+  "ranked": [
+   "nvan",
+   "nbox",
+   "probox"
+  ]
+ },
+ {
+  "id": 14,
+  "ranked": [
+   "roomy",
+   "hustler",
+   "none"
+  ]
+ },
+ {
+  "id": 15,
+  "ranked": [
+   "fit",
+   "corollatouring",
+   "yaris"
+  ]
+ },
+ {
+  "id": 16,
+  "ranked": [
+   "levorg",
+   "corollatouring",
+   "golf"
+  ]
+ },
+ {
+  "id": 17,
+  "ranked": [
+   "nodraft",
+   "miraes"
+  ]
+ },
+ {
+  "id": 18,
+  "ranked": [
+   "hustler",
+   "nvan",
+   "nodraft"
+  ]
+ },
+ {
+  "id": 19,
+  "ranked": [
+   "sienta",
+   "freed",
+   "noah"
+  ]
+ },
+ {
+  "id": 20,
+  "ranked": [
+   "miraes",
+   "hustler",
+   "nvan"
+  ]
+ },
+ {
+  "id": 21,
+  "ranked": [
+   "fit",
+   "yaris",
+   "none"
+  ]
+ },
+ {
+  "id": 22,
+  "ranked": [
+   "yariscross",
+   "vezel",
+   "freed"
+  ]
+ },
+ {
+  "id": 23,
+  "ranked": [
+   "civic",
+   "golf",
+   "levorg"
+  ]
+ },
+ {
+  "id": 24,
+  "ranked": [
+   "roomy",
+   "fit",
+   "yaris"
+  ]
+ },
+ {
+  "id": 25,
+  "ranked": [
+   "nbox",
+   "spacia",
+   "roomy"
+  ]
+ },
+ {
+  "id": 26,
+  "ranked": [
+   "nodraft",
+   "miraes"
+  ]
+ },
+ {
+  "id": 27,
+  "ranked": [
+   "roomy",
+   "sienta",
+   "fit"
+  ]
+ },
+ {
+  "id": 28,
+  "ranked": [
+   "freed",
+   "sienta",
+   "noah"
+  ]
+ },
+ {
+  "id": 29,
+  "ranked": [
+   "yariscross",
+   "raize",
+   "corollatouring"
+  ]
+ },
+ {
+  "id": 30,
+  "ranked": [
+   "nvan",
+   "hijet",
+   "hustler"
+  ]
+ },
+ {
+  "id": 31,
+  "ranked": [
+   "miraes",
+   "nodraft",
+   "none"
+  ]
+ },
+ {
+  "id": 32,
+  "ranked": [
+   "hustler",
+   "none",
+   "yaris"
+  ]
+ },
+ {
+  "id": 33,
+  "ranked": [
+   "nodraft",
+   "miraes"
+  ]
+ },
+ {
+  "id": 34,
+  "ranked": [
+   "yaris",
+   "hustler",
+   "miraes"
+  ]
+ },
+ {
+  "id": 35,
+  "ranked": [
+   "roadster",
+   "gr86",
+   "swift"
+  ]
+ },
+ {
+  "id": 36,
+  "ranked": [
+   "fit",
+   "yaris",
+   "raize"
+  ]
+ },
+ {
+  "id": 37,
+  "ranked": [
+   "fit",
+   "corollatouring",
+   "yaris"
+  ]
+ },
+ {
+  "id": 38,
+  "ranked": [
+   "roomy",
+   "nvan",
+   "miraes"
+  ]
+ },
+ {
+  "id": 39,
+  "ranked": [
+   "fit",
+   "corollatouring",
+   "probox"
+  ]
+ },
+ {
+  "id": 40,
+  "ranked": [
+   "levorg",
+   "corollatouring",
+   "golf"
+  ]
+ },
+ {
+  "id": 41,
+  "ranked": [
+   "roomy",
+   "sienta",
+   "delicamini"
+  ]
+ },
+ {
+  "id": 42,
+  "ranked": [
+   "spacia",
+   "fit",
+   "roomy"
+  ]
+ },
+ {
+  "id": 43,
+  "ranked": [
+   "roomy",
+   "fit",
+   "nbox"
+  ]
+ },
+ {
+  "id": 44,
+  "ranked": [
+   "roomy",
+   "raize",
+   "yariscross"
+  ]
+ },
+ {
+  "id": 45,
+  "ranked": [
+   "miraes",
+   "hustler",
+   "nvan"
+  ]
+ },
+ {
+  "id": 46,
+  "ranked": [
+   "roomy",
+   "hustler",
+   "nvan"
+  ]
+ },
+ {
+  "id": 47,
+  "ranked": [
+   "nodraft",
+   "miraes"
+  ]
+ },
+ {
+  "id": 48,
+  "ranked": [
+   "yaris",
+   "fit",
+   "yariscross"
+  ]
+ },
+ {
+  "id": 49,
+  "ranked": [
+   "vezel",
+   "golf",
+   "harrier"
+  ]
+ },
+ {
+  "id": 50,
+  "ranked": [
+   "raize",
+   "roomy",
+   "yariscross"
+  ]
+ },
+ {
+  "id": 51,
+  "ranked": [
+   "hustler",
+   "roomy",
+   "nvan"
+  ]
+ },
+ {
+  "id": 52,
+  "ranked": [
+   "probox",
+   "corollatouring",
+   "fit"
+  ]
+ },
+ {
+  "id": 53,
+  "ranked": [
+   "levorg",
+   "corollatouring",
+   "vezel"
+  ]
+ },
+ {
+  "id": 54,
+  "ranked": [
+   "roomy",
+   "hustler",
+   "none"
+  ]
+ },
+ {
+  "id": 55,
+  "ranked": [
+   "corollatouring",
+   "yariscross",
+   "raize"
+  ]
+ },
+ {
+  "id": 56,
+  "ranked": [
+   "roomy",
+   "hustler",
+   "nodraft"
+  ]
+ },
+ {
+  "id": 57,
+  "ranked": [
+   "roomy",
+   "fit",
+   "yaris"
+  ]
+ },
+ {
+  "id": 58,
+  "ranked": [
+   "miraes",
+   "hijet"
+  ]
+ },
+ {
+  "id": 59,
+  "ranked": [
+   "yaris",
+   "fit",
+   "none"
+  ]
+ },
+ {
+  "id": 60,
+  "ranked": [
+   "hijet",
+   "miraes",
+   "nodraft"
+  ]
+ },
+ {
+  "id": 61,
+  "ranked": [
+   "sienta",
+   "yariscross",
+   "vezel"
+  ]
+ },
+ {
+  "id": 62,
+  "ranked": [
+   "miraes",
+   "hijet",
+   "hustler"
+  ]
+ },
+ {
+  "id": 63,
+  "ranked": [
+   "swift",
+   "none",
+   "yaris"
+  ]
+ },
+ {
+  "id": 64,
+  "ranked": [
+   "roomy",
+   "delicamini",
+   "sienta"
+  ]
+ },
+ {
+  "id": 65,
+  "ranked": [
+   "levorg",
+   "delicad5",
+   "yariscross"
+  ]
+ },
+ {
+  "id": 66,
+  "ranked": [
+   "miraes",
+   "hustler",
+   "none"
+  ]
+ },
+ {
+  "id": 67,
+  "ranked": [
+   "sienta",
+   "freed",
+   "roomy"
+  ]
+ },
+ {
+  "id": 68,
+  "ranked": [
+   "nodraft",
+   "miraes"
+  ]
+ },
+ {
+  "id": 69,
+  "ranked": [
+   "roomy",
+   "nvan",
+   "hustler"
+  ]
+ },
+ {
+  "id": 70,
+  "ranked": [
+   "fit",
+   "hustler",
+   "roomy"
+  ]
+ },
+ {
+  "id": 71,
+  "ranked": [
+   "yariscross",
+   "vezel",
+   "raize"
+  ]
+ },
+ {
+  "id": 72,
+  "ranked": [
+   "freed",
+   "vezel",
+   "yariscross"
+  ]
+ },
+ {
+  "id": 73,
+  "ranked": [
+   "yariscross",
+   "raize",
+   "roomy"
+  ]
+ },
+ {
+  "id": 74,
+  "ranked": [
+   "delicamini",
+   "nbox",
+   "spacia"
+  ]
+ },
+ {
+  "id": 75,
+  "ranked": [
+   "civic",
+   "golf",
+   "levorg"
+  ]
+ },
+ {
+  "id": 76,
+  "ranked": [
+   "hustler",
+   "none",
+   "miraes"
+  ]
+ },
+ {
+  "id": 77,
+  "ranked": [
+   "corollatouring",
+   "yariscross",
+   "fit"
+  ]
+ },
+ {
+  "id": 78,
+  "ranked": [
+   "nvan",
+   "hijet",
+   "roomy"
+  ]
+ },
+ {
+  "id": 79,
+  "ranked": [
+   "miraes",
+   "nvan",
+   "hustler"
+  ]
+ },
+ {
+  "id": 80,
+  "ranked": [
+   "roomy",
+   "hustler",
+   "fit"
+  ]
+ },
+ {
+  "id": 81,
+  "ranked": [
+   "delicamini",
+   "nvan",
+   "canbus"
+  ]
+ },
+ {
+  "id": 82,
+  "ranked": [
+   "roomy",
+   "hustler",
+   "nvan"
+  ]
+ },
+ {
+  "id": 83,
+  "ranked": [
+   "sienta",
+   "freed",
+   "roomy"
+  ]
+ },
+ {
+  "id": 84,
+  "ranked": [
+   "yaris",
+   "none",
+   "fit"
+  ]
+ },
+ {
+  "id": 85,
+  "ranked": [
+   "prius",
+   "corollatouring",
+   "fit"
+  ]
+ },
+ {
+  "id": 86,
+  "ranked": [
+   "nodraft",
+   "nbox"
+  ]
+ },
+ {
+  "id": 87,
+  "ranked": [
+   "hustler",
+   "nvan",
+   "roomy"
+  ]
+ },
+ {
+  "id": 88,
+  "ranked": [
+   "corollatouring",
+   "fit",
+   "probox"
+  ]
+ },
+ {
+  "id": 89,
+  "ranked": [
+   "roomy",
+   "sienta",
+   "spacia"
+  ]
+ },
+ {
+  "id": 90,
+  "ranked": [
+   "yaris",
+   "fit",
+   "roomy"
+  ]
+ },
+ {
+  "id": 91,
+  "ranked": [
+   "miraes",
+   "hustler",
+   "none"
+  ]
+ },
+ {
+  "id": 92,
+  "ranked": [
+   "miraes",
+   "nvan",
+   "hustler"
+  ]
+ },
+ {
+  "id": 93,
+  "ranked": [
+   "roomy",
+   "sienta",
+   "delicamini"
+  ]
+ },
+ {
+  "id": 94,
+  "ranked": [
+   "roomy",
+   "hustler",
+   "fit"
+  ]
+ },
+ {
+  "id": 95,
+  "ranked": [
+   "yariscross",
+   "raize",
+   "jimny"
+  ]
+ },
+ {
+  "id": 96,
+  "ranked": [
+   "yariscross",
+   "raize",
+   "swift"
+  ]
+ },
+ {
+  "id": 97,
+  "ranked": [
+   "miraes",
+   "yaris",
+   "none"
+  ]
+ },
+ {
+  "id": 98,
+  "ranked": [
+   "nvan",
+   "delicamini",
+   "roomy"
+  ]
+ },
+ {
+  "id": 99,
+  "ranked": [
+   "hijet",
+   "miraes",
+   "nvan"
+  ]
+ },
+ {
+  "id": 100,
+  "ranked": [
+   "miraes",
+   "hijet",
+   "nodraft"
+  ]
+ },
+ {
+  "id": 101,
+  "ranked": [
+   "roomy",
+   "hustler",
+   "nvan"
+  ]
+ },
+ {
+  "id": 102,
+  "ranked": [
+   "yariscross",
+   "raize",
+   "roomy"
+  ]
+ },
+ {
+  "id": 103,
+  "ranked": [
+   "roomy",
+   "nvan",
+   "hustler"
+  ]
+ },
+ {
+  "id": 104,
+  "ranked": [
+   "sienta",
+   "freed",
+   "roomy"
+  ]
+ },
+ {
+  "id": 105,
+  "ranked": [
+   "nvan",
+   "hustler",
+   "hijet"
+  ]
+ },
+ {
+  "id": 106,
+  "ranked": [
+   "hijet",
+   "nvan",
+   "nodraft"
+  ]
+ },
+ {
+  "id": 107,
+  "ranked": [
+   "levorg",
+   "vezel",
+   "yariscross"
+  ]
+ },
+ {
+  "id": 108,
+  "ranked": [
+   "yariscross",
+   "corollatouring",
+   "raize"
+  ]
+ },
+ {
+  "id": 109,
+  "ranked": [
+   "roomy",
+   "hustler",
+   "fit"
+  ]
+ },
+ {
+  "id": 110,
+  "ranked": [
+   "roomy",
+   "probox",
+   "sienta"
+  ]
+ },
+ {
+  "id": 111,
+  "ranked": [
+   "miraes",
+   "hustler",
+   "none"
+  ]
+ },
+ {
+  "id": 112,
+  "ranked": [
+   "delicamini",
+   "nvan",
+   "raize"
+  ]
+ },
+ {
+  "id": 113,
+  "ranked": [
+   "roomy",
+   "corollatouring",
+   "yariscross"
+  ]
+ },
+ {
+  "id": 114,
+  "ranked": [
+   "levorg",
+   "vezel",
+   "yariscross"
+  ]
+ },
+ {
+  "id": 115,
+  "ranked": [
+   "miraes",
+   "nodraft"
+  ]
+ },
+ {
+  "id": 116,
+  "ranked": [
+   "nodraft",
+   "hustler",
+   "miraes"
+  ]
+ },
+ {
+  "id": 117,
+  "ranked": [
+   "yariscross",
+   "corollatouring",
+   "sienta"
+  ]
+ },
+ {
+  "id": 118,
+  "ranked": [
+   "roomy",
+   "nbox",
+   "spacia"
+  ]
+ },
+ {
+  "id": 119,
+  "ranked": [
+   "sienta",
+   "vezel",
+   "delicamini"
+  ]
+ },
+ {
+  "id": 120,
+  "ranked": [
+   "delicamini",
+   "yariscross",
+   "hustler"
+  ]
+ }
+]

@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+.dev.vars*
+public/app.js
+worker-configuration.d.ts
+.env*
+eval/out/
+__pycache__/

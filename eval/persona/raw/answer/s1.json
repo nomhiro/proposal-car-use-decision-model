@@ -1,0 +1,1092 @@
+[
+ {
+  "id": 53,
+  "chips": [
+   "sedan",
+   "sports",
+   "pair",
+   "gone",
+   "load"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "daily",
+   "parking": "ok",
+   "budget": "b5",
+   "cash": "lump"
+  }
+ },
+ {
+  "id": 118,
+  "chips": [
+   "sedan",
+   "van",
+   "parent",
+   "club",
+   "gear",
+   "step",
+   "load"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "kids",
+   "parking": "ok",
+   "budget": "b3",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 46,
+  "chips": [
+   "sedan",
+   "kei",
+   "club",
+   "parent",
+   "shop",
+   "cheap",
+   "fuel",
+   "step",
+   "load"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "kids",
+   "parking": "ok",
+   "budget": "b2",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 18,
+  "chips": [
+   "first",
+   "solo",
+   "shop",
+   "station",
+   "load",
+   "cheap"
+  ],
+  "taps": {
+   "people": "two",
+   "use": "outdoor",
+   "parking": "none",
+   "budget": "b2",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 5,
+  "chips": [
+   "first",
+   "solo",
+   "shop",
+   "stay",
+   "station",
+   "enough",
+   "narrow",
+   "cheap"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "rare",
+   "parking": "none",
+   "budget": "b1",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 10,
+  "chips": [
+   "sedan",
+   "sports",
+   "suv",
+   "miss",
+   "baby",
+   "club",
+   "snow",
+   "run",
+   "load"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "drive",
+   "parking": "low",
+   "budget": "free",
+   "cash": "lump"
+  }
+ },
+ {
+  "id": 37,
+  "chips": [
+   "sedan",
+   "baby",
+   "shop",
+   "step",
+   "easy"
+  ],
+  "taps": {
+   "people": "five",
+   "use": "kids",
+   "parking": "low",
+   "budget": "b3",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 86,
+  "chips": [
+   "kei",
+   "solo",
+   "shop",
+   "station",
+   "enough",
+   "step"
+  ],
+  "taps": {
+   "use": "rare",
+   "parking": "none"
+  }
+ },
+ {
+  "id": 94,
+  "chips": [
+   "sedan",
+   "van",
+   "kei",
+   "club",
+   "parent",
+   "shop",
+   "white",
+   "farm",
+   "fuel",
+   "step"
+  ],
+  "taps": {
+   "people": "five",
+   "use": "kids",
+   "parking": "ok",
+   "budget": "b2",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 45,
+  "chips": [
+   "sedan",
+   "pair",
+   "parent",
+   "snow",
+   "step",
+   "cheap"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "kids",
+   "parking": "ok",
+   "budget": "b1",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 114,
+  "chips": [
+   "sports",
+   "sedan",
+   "pair",
+   "gone",
+   "snow",
+   "drive",
+   "permit",
+   "load"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "outdoor",
+   "parking": "ok",
+   "budget": "b4",
+   "cash": "lump"
+  }
+ },
+ {
+  "id": 50,
+  "chips": [
+   "sedan",
+   "van",
+   "suv",
+   "shop",
+   "narrow",
+   "farm",
+   "easy",
+   "load"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "daily",
+   "parking": "ok",
+   "budget": "b3",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 38,
+  "chips": [
+   "kei",
+   "baby",
+   "shop",
+   "narrow",
+   "cheap",
+   "step"
+  ],
+  "taps": {
+   "people": "six",
+   "use": "kids",
+   "parking": "ok",
+   "budget": "b2",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 21,
+  "chips": [
+   "first",
+   "pair",
+   "gone",
+   "parent",
+   "stay",
+   "narrow",
+   "station",
+   "permit",
+   "easy",
+   "step"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "kids",
+   "parking": "low",
+   "budget": "b4"
+  }
+ },
+ {
+  "id": 6,
+  "chips": [
+   "sports",
+   "stay",
+   "narrow",
+   "load"
+  ],
+  "taps": {
+   "people": "five",
+   "use": "work",
+   "parking": "ok",
+   "budget": "b4",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 22,
+  "chips": [
+   "suv",
+   "pair",
+   "dog",
+   "snow",
+   "trip",
+   "narrow",
+   "step",
+   "load"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "outdoor",
+   "parking": "ok",
+   "budget": "b5",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 58,
+  "chips": [
+   "kei",
+   "solo",
+   "shop",
+   "narrow",
+   "farm",
+   "cheap"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "daily",
+   "parking": "ok",
+   "budget": "b1",
+   "cash": "lump"
+  }
+ },
+ {
+  "id": 74,
+  "chips": [
+   "kei",
+   "pair",
+   "stay",
+   "narrow",
+   "white",
+   "farm",
+   "easy",
+   "step"
+  ],
+  "taps": {
+   "people": "two",
+   "use": "kids",
+   "parking": "ok",
+   "budget": "b3",
+   "cash": "lump"
+  }
+ },
+ {
+  "id": 30,
+  "chips": [
+   "kei",
+   "pair",
+   "narrow",
+   "farm",
+   "easy",
+   "load"
+  ],
+  "taps": {
+   "people": "four",
+   "parking": "ok",
+   "budget": "b2",
+   "cash": "lump"
+  }
+ },
+ {
+  "id": 70,
+  "chips": [
+   "first",
+   "sedan",
+   "solo",
+   "load",
+   "cheap"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "daily",
+   "parking": "ok",
+   "budget": "b2",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 105,
+  "chips": [
+   "sedan",
+   "suv",
+   "kei",
+   "pair",
+   "gone",
+   "stay",
+   "white",
+   "narrow",
+   "load"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "work",
+   "parking": "ok",
+   "budget": "b2",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 106,
+  "chips": [
+   "kei",
+   "solo",
+   "stay",
+   "farm",
+   "load"
+  ],
+  "taps": {
+   "people": "two",
+   "use": "work",
+   "parking": "ok",
+   "budget": "b1",
+   "cash": "lump"
+  }
+ },
+ {
+  "id": 81,
+  "chips": [
+   "sedan",
+   "kei",
+   "baby",
+   "narrow",
+   "load",
+   "look"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "work",
+   "parking": "ok",
+   "budget": "b3",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 90,
+  "chips": [
+   "sedan",
+   "baby",
+   "fuel"
+  ],
+  "taps": {
+   "people": "five",
+   "use": "daily",
+   "parking": "ok",
+   "budget": "b2",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 69,
+  "chips": [
+   "kei",
+   "pair",
+   "parent",
+   "farm",
+   "step",
+   "load",
+   "easy"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "kids",
+   "parking": "ok",
+   "budget": "b2",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 42,
+  "chips": [
+   "sedan",
+   "parent",
+   "shop",
+   "step",
+   "fuel",
+   "easy"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "daily",
+   "parking": "ok",
+   "budget": "b3",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 25,
+  "chips": [
+   "first",
+   "solo",
+   "parent",
+   "shop",
+   "station",
+   "narrow",
+   "easy"
+  ],
+  "taps": {
+   "people": "two",
+   "use": "kids",
+   "parking": "none",
+   "budget": "b3"
+  }
+ },
+ {
+  "id": 101,
+  "chips": [
+   "van",
+   "sedan",
+   "club",
+   "parent",
+   "white"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "daily",
+   "parking": "ok",
+   "budget": "b2",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 117,
+  "chips": [
+   "sports",
+   "van",
+   "miss",
+   "baby",
+   "club",
+   "snow",
+   "white",
+   "permit",
+   "run",
+   "load"
+  ],
+  "taps": {
+   "people": "six",
+   "use": "outdoor",
+   "parking": "ok",
+   "budget": "b3",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 66,
+  "chips": [
+   "first",
+   "shop",
+   "white",
+   "permit",
+   "look",
+   "easy"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "daily",
+   "parking": "ok",
+   "budget": "b1",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 78,
+  "chips": [
+   "sedan",
+   "pair",
+   "narrow",
+   "farm",
+   "load"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "work",
+   "parking": "ok",
+   "budget": "b2",
+   "cash": "lump"
+  }
+ },
+ {
+  "id": 65,
+  "chips": [
+   "sedan",
+   "suv",
+   "pair",
+   "gone",
+   "camp",
+   "snow",
+   "white",
+   "permit",
+   "load"
+  ],
+  "taps": {
+   "people": "five",
+   "use": "outdoor",
+   "parking": "ok",
+   "budget": "b5",
+   "cash": "lump"
+  }
+ },
+ {
+  "id": 85,
+  "chips": [
+   "sports",
+   "sedan",
+   "solo",
+   "shop",
+   "look",
+   "fuel"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "work",
+   "parking": "low",
+   "budget": "b4",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 41,
+  "chips": [
+   "van",
+   "club",
+   "dog",
+   "camp",
+   "load"
+  ],
+  "taps": {
+   "people": "six",
+   "use": "kids",
+   "parking": "ok",
+   "budget": "b3",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 89,
+  "chips": [
+   "sedan",
+   "club"
+  ],
+  "taps": {
+   "people": "six",
+   "use": "kids",
+   "parking": "ok",
+   "budget": "b3",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 29,
+  "chips": [
+   "sedan",
+   "suv",
+   "pair",
+   "gone",
+   "camp",
+   "snow",
+   "load"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "outdoor",
+   "parking": "ok",
+   "budget": "b3",
+   "cash": "lump"
+  }
+ },
+ {
+  "id": 34,
+  "chips": [
+   "first",
+   "pair",
+   "shop",
+   "drive",
+   "cheap",
+   "easy"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "daily",
+   "parking": "ok",
+   "budget": "b2",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 98,
+  "chips": [
+   "van",
+   "kei",
+   "dog",
+   "camp",
+   "narrow",
+   "farm",
+   "load"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "work",
+   "parking": "ok",
+   "budget": "b4",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 1,
+  "chips": [
+   "sedan",
+   "baby",
+   "camp",
+   "trip",
+   "step"
+  ],
+  "taps": {
+   "people": "six",
+   "use": "kids",
+   "parking": "low",
+   "budget": "b5",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 77,
+  "chips": [
+   "sports",
+   "van",
+   "camp",
+   "stay",
+   "load",
+   "fuel"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "daily",
+   "parking": "ok",
+   "budget": "b3",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 54,
+  "chips": [
+   "sedan",
+   "pair",
+   "farm",
+   "permit",
+   "easy",
+   "step"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "kids",
+   "parking": "ok",
+   "budget": "b2",
+   "cash": "lump"
+  }
+ },
+ {
+  "id": 93,
+  "chips": [
+   "suv",
+   "van",
+   "kei",
+   "baby",
+   "club",
+   "camp",
+   "load",
+   "easy"
+  ],
+  "taps": {
+   "people": "six",
+   "use": "kids",
+   "parking": "ok",
+   "budget": "b3"
+  }
+ },
+ {
+  "id": 2,
+  "chips": [
+   "first",
+   "solo",
+   "parent",
+   "stay",
+   "narrow",
+   "easy"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "kids",
+   "parking": "none",
+   "budget": "b2",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 113,
+  "chips": [
+   "sedan",
+   "van",
+   "baby",
+   "club",
+   "camp",
+   "load"
+  ],
+  "taps": {
+   "people": "five",
+   "use": "kids",
+   "parking": "ok",
+   "budget": "b3"
+  }
+ },
+ {
+  "id": 13,
+  "chips": [
+   "first",
+   "pair",
+   "narrow",
+   "load"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "work",
+   "parking": "none",
+   "budget": "b3",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 26,
+  "chips": [
+   "solo",
+   "trip",
+   "station",
+   "enough",
+   "cheap"
+  ],
+  "taps": {
+   "people": "one",
+   "use": "rare",
+   "parking": "none",
+   "budget": "b1"
+  }
+ },
+ {
+  "id": 49,
+  "chips": [
+   "sports",
+   "van",
+   "sedan",
+   "gone",
+   "parent",
+   "run",
+   "step"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "daily",
+   "parking": "ok",
+   "budget": "b5"
+  }
+ },
+ {
+  "id": 82,
+  "chips": [
+   "sedan",
+   "pair",
+   "parent",
+   "snow",
+   "drive",
+   "narrow",
+   "white",
+   "step"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "daily",
+   "parking": "ok",
+   "budget": "b2",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 61,
+  "chips": [
+   "van",
+   "club",
+   "parent",
+   "camp",
+   "snow",
+   "white",
+   "farm",
+   "load"
+  ],
+  "taps": {
+   "people": "five",
+   "use": "daily",
+   "parking": "ok",
+   "budget": "b4",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 57,
+  "chips": [
+   "sedan",
+   "van",
+   "pair",
+   "club",
+   "narrow",
+   "farm",
+   "load"
+  ],
+  "taps": {
+   "people": "five",
+   "use": "daily",
+   "parking": "ok",
+   "budget": "b2",
+   "cash": "lump"
+  }
+ },
+ {
+  "id": 110,
+  "chips": [
+   "van",
+   "pair",
+   "trip",
+   "narrow",
+   "load",
+   "look"
+  ],
+  "taps": {
+   "people": "six",
+   "use": "work",
+   "parking": "ok",
+   "budget": "b3"
+  }
+ },
+ {
+  "id": 62,
+  "chips": [
+   "kei",
+   "solo",
+   "narrow",
+   "white",
+   "farm",
+   "easy"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "daily",
+   "parking": "ok",
+   "budget": "b1",
+   "cash": "lump"
+  }
+ },
+ {
+  "id": 14,
+  "chips": [
+   "sedan",
+   "pair",
+   "shop",
+   "narrow",
+   "step"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "kids",
+   "parking": "ok",
+   "budget": "b2",
+   "cash": "lump"
+  }
+ },
+ {
+  "id": 33,
+  "chips": [
+   "first",
+   "solo",
+   "stay",
+   "shop",
+   "station",
+   "enough",
+   "cheap"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "rare",
+   "parking": "none",
+   "budget": "b1",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 9,
+  "chips": [
+   "first",
+   "permit",
+   "look",
+   "cheap"
+  ],
+  "taps": {
+   "people": "five",
+   "use": "outdoor",
+   "parking": "none",
+   "budget": "b1",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 97,
+  "chips": [
+   "sedan",
+   "solo",
+   "drive",
+   "easy"
+  ],
+  "taps": {
+   "people": "four",
+   "use": "daily",
+   "parking": "ok",
+   "budget": "b1",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 102,
+  "chips": [
+   "first",
+   "baby",
+   "dog",
+   "camp",
+   "snow",
+   "white",
+   "load",
+   "look"
+  ],
+  "taps": {
+   "people": "five",
+   "use": "kids",
+   "parking": "ok",
+   "budget": "b3",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 109,
+  "chips": [
+   "sedan",
+   "kei",
+   "baby",
+   "farm",
+   "step"
+  ],
+  "taps": {
+   "people": "five",
+   "use": "kids",
+   "parking": "ok",
+   "budget": "b2",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 73,
+  "chips": [
+   "sedan",
+   "baby",
+   "shop",
+   "white",
+   "easy"
+  ],
+  "taps": {
+   "people": "five",
+   "use": "daily",
+   "parking": "ok",
+   "budget": "b3",
+   "cash": "monthly"
+  }
+ },
+ {
+  "id": 17,
+  "chips": [
+   "sedan",
+   "solo",
+   "shop",
+   "station",
+   "enough",
+   "cheap"
+  ],
+  "taps": {
+   "use": "rare",
+   "parking": "none",
+   "budget": "b1"
+  }
+ }
+]

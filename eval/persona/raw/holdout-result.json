@@ -1,0 +1,2112 @@
+{
+ "押すだけ 改善前": [
+  {
+   "id": 121,
+   "pick": "fit",
+   "ms": 458,
+   "split": false,
+   "usd": 0.00028551600000000004
+  },
+  {
+   "id": 122,
+   "pick": "miraes",
+   "ms": 455,
+   "split": false,
+   "usd": 0.00028992600000000003
+  },
+  {
+   "id": 123,
+   "pick": "forester",
+   "ms": 1566,
+   "split": true,
+   "usd": 0.00145823
+  },
+  {
+   "id": 124,
+   "pick": "sienta",
+   "ms": 1506,
+   "split": true,
+   "usd": 0.001431154
+  },
+  {
+   "id": 125,
+   "pick": "miraes",
+   "ms": 1612,
+   "split": true,
+   "usd": 0.001253154
+  },
+  {
+   "id": 126,
+   "pick": "forester",
+   "ms": 406,
+   "split": false,
+   "usd": 0.00028753200000000007
+  },
+  {
+   "id": 127,
+   "pick": "delicamini",
+   "ms": 1639,
+   "split": true,
+   "usd": 0.0014146500000000002
+  },
+  {
+   "id": 128,
+   "pick": "fit",
+   "ms": 288,
+   "split": false,
+   "usd": 0.00028707
+  },
+  {
+   "id": 129,
+   "pick": "canbus",
+   "ms": 1412,
+   "split": true,
+   "usd": 0.001363884
+  },
+  {
+   "id": 130,
+   "pick": "levorg",
+   "ms": 1326,
+   "split": true,
+   "usd": 0.0015257
+  },
+  {
+   "id": 131,
+   "pick": "nvan",
+   "ms": 292,
+   "split": false,
+   "usd": 0.00028896000000000005
+  },
+  {
+   "id": 132,
+   "pick": "levorg",
+   "ms": 292,
+   "split": false,
+   "usd": 0.00028753200000000007
+  },
+  {
+   "id": 133,
+   "pick": "hijet",
+   "ms": 289,
+   "split": false,
+   "usd": 0.00028665000000000006
+  },
+  {
+   "id": 134,
+   "pick": "civic",
+   "ms": 1435,
+   "split": true,
+   "usd": 0.0014711120000000001
+  },
+  {
+   "id": 135,
+   "pick": "miraes",
+   "ms": 1491,
+   "split": true,
+   "usd": 0.00138201
+  },
+  {
+   "id": 136,
+   "pick": "sienta",
+   "ms": 1596,
+   "split": true,
+   "usd": 0.00148149
+  },
+  {
+   "id": 137,
+   "pick": "probox",
+   "ms": 1458,
+   "split": true,
+   "usd": 0.001432104
+  },
+  {
+   "id": 138,
+   "pick": "canbus",
+   "ms": 1362,
+   "split": true,
+   "usd": 0.0014003140000000002
+  },
+  {
+   "id": 139,
+   "pick": "fit",
+   "ms": 1401,
+   "split": true,
+   "usd": 0.0013218420000000002
+  },
+  {
+   "id": 140,
+   "pick": "nbox",
+   "ms": 1393,
+   "split": true,
+   "usd": 0.0015320779999999999
+  },
+  {
+   "id": 141,
+   "pick": "swift",
+   "ms": 283,
+   "split": false,
+   "usd": 0.000286944
+  },
+  {
+   "id": 142,
+   "pick": "yaris",
+   "ms": 279,
+   "split": false,
+   "usd": 0.000286692
+  },
+  {
+   "id": 143,
+   "pick": "miraes",
+   "ms": 268,
+   "split": false,
+   "usd": 0.000285642
+  },
+  {
+   "id": 144,
+   "pick": "forester",
+   "ms": 1581,
+   "split": true,
+   "usd": 0.0014441459999999999
+  },
+  {
+   "id": 145,
+   "pick": "fit",
+   "ms": 1580,
+   "split": true,
+   "usd": 0.001356304
+  },
+  {
+   "id": 146,
+   "pick": "hustler",
+   "ms": 1697,
+   "split": true,
+   "usd": 0.001402104
+  },
+  {
+   "id": 147,
+   "pick": "nvan",
+   "ms": 1393,
+   "split": true,
+   "usd": 0.001454934
+  },
+  {
+   "id": 148,
+   "pick": "fit",
+   "ms": 1737,
+   "split": true,
+   "usd": 0.0014333220000000001
+  },
+  {
+   "id": 149,
+   "pick": "nvan",
+   "ms": 289,
+   "split": false,
+   "usd": 0.00028639800000000005
+  },
+  {
+   "id": 150,
+   "pick": "fit",
+   "ms": 1421,
+   "split": true,
+   "usd": 0.001353968
+  },
+  {
+   "id": 151,
+   "pick": "yariscross",
+   "ms": 1623,
+   "split": true,
+   "usd": 0.001527532
+  },
+  {
+   "id": 152,
+   "pick": "hijet",
+   "ms": 283,
+   "split": false,
+   "usd": 0.000287658
+  },
+  {
+   "id": 153,
+   "pick": "nbox",
+   "ms": 1431,
+   "split": true,
+   "usd": 0.001494944
+  },
+  {
+   "id": 154,
+   "pick": "spacia",
+   "ms": 1477,
+   "split": true,
+   "usd": 0.001383936
+  },
+  {
+   "id": 155,
+   "pick": "probox",
+   "ms": 1680,
+   "split": true,
+   "usd": 0.0014418520000000002
+  },
+  {
+   "id": 156,
+   "pick": "swift",
+   "ms": 283,
+   "split": false,
+   "usd": 0.00028744800000000004
+  },
+  {
+   "id": 157,
+   "pick": "miraes",
+   "ms": 305,
+   "split": false,
+   "usd": 0.000286104
+  },
+  {
+   "id": 158,
+   "pick": "corollatouring",
+   "ms": 1411,
+   "split": true,
+   "usd": 0.001565826
+  },
+  {
+   "id": 159,
+   "pick": "miraes",
+   "ms": 283,
+   "split": false,
+   "usd": 0.00028623
+  },
+  {
+   "id": 160,
+   "pick": "nvan",
+   "ms": 290,
+   "split": false,
+   "usd": 0.00028992600000000003
+  },
+  {
+   "id": 161,
+   "pick": "miraes",
+   "ms": 275,
+   "split": false,
+   "usd": 0.000286062
+  },
+  {
+   "id": 162,
+   "pick": "nvan",
+   "ms": 1696,
+   "split": true,
+   "usd": 0.0011535900000000001
+  },
+  {
+   "id": 163,
+   "pick": "nvan",
+   "ms": 1588,
+   "split": true,
+   "usd": 0.001430304
+  },
+  {
+   "id": 164,
+   "pick": "fit",
+   "ms": 1629,
+   "split": true,
+   "usd": 0.0014795320000000002
+  },
+  {
+   "id": 165,
+   "pick": "yaris",
+   "ms": 279,
+   "split": false,
+   "usd": 0.00028602000000000006
+  },
+  {
+   "id": 166,
+   "pick": "hustler",
+   "ms": 1429,
+   "split": true,
+   "usd": 0.0013857680000000001
+  },
+  {
+   "id": 167,
+   "pick": "hijet",
+   "ms": 284,
+   "split": false,
+   "usd": 0.000287658
+  },
+  {
+   "id": 168,
+   "pick": "miraes",
+   "ms": 275,
+   "split": false,
+   "usd": 0.000287868
+  },
+  {
+   "id": 169,
+   "pick": "nvan",
+   "ms": 283,
+   "split": false,
+   "usd": 0.000286734
+  },
+  {
+   "id": 170,
+   "pick": "hustler",
+   "ms": 1849,
+   "split": true,
+   "usd": 0.00130076
+  },
+  {
+   "id": 171,
+   "pick": "nvan",
+   "ms": 1467,
+   "split": true,
+   "usd": 0.001453028
+  },
+  {
+   "id": 172,
+   "pick": "yariscross",
+   "ms": 278,
+   "split": false,
+   "usd": 0.000286986
+  },
+  {
+   "id": 173,
+   "pick": "nvan",
+   "ms": 279,
+   "split": false,
+   "usd": 0.000286062
+  },
+  {
+   "id": 174,
+   "pick": "nvan",
+   "ms": 1984,
+   "split": true,
+   "usd": 0.001356876
+  },
+  {
+   "id": 175,
+   "pick": "miraes",
+   "ms": 262,
+   "split": false,
+   "usd": 0.000285726
+  },
+  {
+   "id": 176,
+   "pick": "hijet",
+   "ms": 274,
+   "split": false,
+   "usd": 0.000289884
+  },
+  {
+   "id": 177,
+   "pick": "delicamini",
+   "ms": 1249,
+   "split": true,
+   "usd": 0.001495238
+  },
+  {
+   "id": 178,
+   "pick": "miraes",
+   "ms": 273,
+   "split": false,
+   "usd": 0.00028518
+  },
+  {
+   "id": 179,
+   "pick": "miraes",
+   "ms": 286,
+   "split": false,
+   "usd": 0.000285978
+  },
+  {
+   "id": 180,
+   "pick": "miraes",
+   "ms": 300,
+   "split": false,
+   "usd": 0.000286986
+  }
+ ],
+ "押すだけ 最終案": [
+  {
+   "id": 121,
+   "pick": "fit",
+   "ms": 425,
+   "split": false,
+   "usd": 0.00045297
+  },
+  {
+   "id": 122,
+   "pick": "nodraft",
+   "ms": 683,
+   "split": false,
+   "usd": 0.00045675
+  },
+  {
+   "id": 123,
+   "pick": "corollatouring",
+   "ms": 1716,
+   "split": true,
+   "usd": 0.0016488020000000002
+  },
+  {
+   "id": 124,
+   "pick": "roomy",
+   "ms": 382,
+   "split": false,
+   "usd": 0.00045410400000000004
+  },
+  {
+   "id": 125,
+   "pick": "nodraft",
+   "ms": 322,
+   "split": false,
+   "usd": 0.00045372600000000005
+  },
+  {
+   "id": 126,
+   "pick": "delicad5",
+   "ms": 2256,
+   "split": true,
+   "usd": 0.00172402
+  },
+  {
+   "id": 127,
+   "pick": "nbox",
+   "ms": 1637,
+   "split": true,
+   "usd": 0.001663768
+  },
+  {
+   "id": 128,
+   "pick": "fit",
+   "ms": 323,
+   "split": false,
+   "usd": 0.000453138
+  },
+  {
+   "id": 129,
+   "pick": "fit",
+   "ms": 1601,
+   "split": true,
+   "usd": 0.0015265979999999999
+  },
+  {
+   "id": 130,
+   "pick": "noah",
+   "ms": 1467,
+   "split": true,
+   "usd": 0.001700188
+  },
+  {
+   "id": 131,
+   "pick": "nvan",
+   "ms": 303,
+   "split": false,
+   "usd": 0.000456036
+  },
+  {
+   "id": 132,
+   "pick": "levorg",
+   "ms": 336,
+   "split": false,
+   "usd": 0.00045448200000000003
+  },
+  {
+   "id": 133,
+   "pick": "roomy",
+   "ms": 1549,
+   "split": true,
+   "usd": 0.001671978
+  },
+  {
+   "id": 134,
+   "pick": "levorg",
+   "ms": 1749,
+   "split": true,
+   "usd": 0.001685348
+  },
+  {
+   "id": 135,
+   "pick": "nodraft",
+   "ms": 310,
+   "split": false,
+   "usd": 0.00045381
+  },
+  {
+   "id": 136,
+   "pick": "sienta",
+   "ms": 329,
+   "split": false,
+   "usd": 0.000453516
+  },
+  {
+   "id": 137,
+   "pick": "yariscross",
+   "ms": 332,
+   "split": false,
+   "usd": 0.00045339
+  },
+  {
+   "id": 138,
+   "pick": "fit",
+   "ms": 324,
+   "split": false,
+   "usd": 0.000453264
+  },
+  {
+   "id": 139,
+   "pick": "nbox",
+   "ms": 2125,
+   "split": true,
+   "usd": 0.001581186
+  },
+  {
+   "id": 140,
+   "pick": "roomy",
+   "ms": 317,
+   "split": false,
+   "usd": 0.000454608
+  },
+  {
+   "id": 141,
+   "pick": "swift",
+   "ms": 326,
+   "split": false,
+   "usd": 0.000453516
+  },
+  {
+   "id": 142,
+   "pick": "roomy",
+   "ms": 300,
+   "split": false,
+   "usd": 0.000453768
+  },
+  {
+   "id": 143,
+   "pick": "miraes",
+   "ms": 331,
+   "split": false,
+   "usd": 0.00045234
+  },
+  {
+   "id": 144,
+   "pick": "sienta",
+   "ms": 1757,
+   "split": true,
+   "usd": 0.001637558
+  },
+  {
+   "id": 145,
+   "pick": "spacia",
+   "ms": 1468,
+   "split": true,
+   "usd": 0.001643942
+  },
+  {
+   "id": 146,
+   "pick": "raize",
+   "ms": 1539,
+   "split": true,
+   "usd": 0.001610886
+  },
+  {
+   "id": 147,
+   "pick": "probox",
+   "ms": 2029,
+   "split": true,
+   "usd": 0.0017023980000000001
+  },
+  {
+   "id": 148,
+   "pick": "spacia",
+   "ms": 1528,
+   "split": true,
+   "usd": 0.001667978
+  },
+  {
+   "id": 149,
+   "pick": "nodraft",
+   "ms": 424,
+   "split": false,
+   "usd": 0.00045364200000000003
+  },
+  {
+   "id": 150,
+   "pick": "sienta",
+   "ms": 1552,
+   "split": true,
+   "usd": 0.001609396
+  },
+  {
+   "id": 151,
+   "pick": "roomy",
+   "ms": 310,
+   "split": false,
+   "usd": 0.000453894
+  },
+  {
+   "id": 152,
+   "pick": "hustler",
+   "ms": 315,
+   "split": false,
+   "usd": 0.00045423
+  },
+  {
+   "id": 153,
+   "pick": "roomy",
+   "ms": 1925,
+   "split": true,
+   "usd": 0.0017241880000000002
+  },
+  {
+   "id": 154,
+   "pick": "roomy",
+   "ms": 320,
+   "split": false,
+   "usd": 0.00045297
+  },
+  {
+   "id": 155,
+   "pick": "corollatouring",
+   "ms": 1562,
+   "split": true,
+   "usd": 0.001662718
+  },
+  {
+   "id": 156,
+   "pick": "hustler",
+   "ms": 1774,
+   "split": true,
+   "usd": 0.00165402
+  },
+  {
+   "id": 157,
+   "pick": "miraes",
+   "ms": 324,
+   "split": false,
+   "usd": 0.00045284400000000004
+  },
+  {
+   "id": 158,
+   "pick": "sienta",
+   "ms": 409,
+   "split": false,
+   "usd": 0.00045418800000000006
+  },
+  {
+   "id": 159,
+   "pick": "miraes",
+   "ms": 328,
+   "split": false,
+   "usd": 0.00045292800000000007
+  },
+  {
+   "id": 160,
+   "pick": "nodraft",
+   "ms": 306,
+   "split": false,
+   "usd": 0.000453768
+  },
+  {
+   "id": 161,
+   "pick": "roomy",
+   "ms": 326,
+   "split": false,
+   "usd": 0.00045318
+  },
+  {
+   "id": 162,
+   "pick": "nvan",
+   "ms": 2062,
+   "split": true,
+   "usd": 0.001623002
+  },
+  {
+   "id": 163,
+   "pick": "nvan",
+   "ms": 1581,
+   "split": true,
+   "usd": 0.001657642
+  },
+  {
+   "id": 164,
+   "pick": "fit",
+   "ms": 2584,
+   "split": true,
+   "usd": 0.001655684
+  },
+  {
+   "id": 165,
+   "pick": "fit",
+   "ms": 1645,
+   "split": true,
+   "usd": 0.0015643400000000002
+  },
+  {
+   "id": 166,
+   "pick": "raize",
+   "ms": 1583,
+   "split": true,
+   "usd": 0.001584256
+  },
+  {
+   "id": 167,
+   "pick": "roomy",
+   "ms": 406,
+   "split": false,
+   "usd": 0.00045418800000000006
+  },
+  {
+   "id": 168,
+   "pick": "miraes",
+   "ms": 1651,
+   "split": true,
+   "usd": 0.00164981
+  },
+  {
+   "id": 169,
+   "pick": "hustler",
+   "ms": 418,
+   "split": false,
+   "usd": 0.00045368400000000004
+  },
+  {
+   "id": 170,
+   "pick": "roomy",
+   "ms": 1770,
+   "split": true,
+   "usd": 0.001519794
+  },
+  {
+   "id": 171,
+   "pick": "probox",
+   "ms": 320,
+   "split": false,
+   "usd": 0.00045431400000000004
+  },
+  {
+   "id": 172,
+   "pick": "yariscross",
+   "ms": 301,
+   "split": false,
+   "usd": 0.000453894
+  },
+  {
+   "id": 173,
+   "pick": "miraes",
+   "ms": 326,
+   "split": false,
+   "usd": 0.00045372600000000005
+  },
+  {
+   "id": 174,
+   "pick": "roomy",
+   "ms": 425,
+   "split": false,
+   "usd": 0.000453348
+  },
+  {
+   "id": 175,
+   "pick": "miraes",
+   "ms": 312,
+   "split": false,
+   "usd": 0.000452382
+  },
+  {
+   "id": 176,
+   "pick": "miraes",
+   "ms": 336,
+   "split": false,
+   "usd": 0.00045712800000000006
+  },
+  {
+   "id": 177,
+   "pick": "roomy",
+   "ms": 309,
+   "split": false,
+   "usd": 0.000453894
+  },
+  {
+   "id": 178,
+   "pick": "miraes",
+   "ms": 409,
+   "split": false,
+   "usd": 0.00045187800000000007
+  },
+  {
+   "id": 179,
+   "pick": "miraes",
+   "ms": 406,
+   "split": false,
+   "usd": 0.000453096
+  },
+  {
+   "id": 180,
+   "pick": "roomy",
+   "ms": 330,
+   "split": false,
+   "usd": 0.00045427200000000003
+  }
+ ],
+ "文章だけ 改善前": [
+  {
+   "id": 121,
+   "pick": "fit",
+   "ms": 1485,
+   "split": true,
+   "usd": 0.0014885419999999998
+  },
+  {
+   "id": 122,
+   "pick": "nodraft",
+   "ms": 282,
+   "split": false,
+   "usd": 0.000305004
+  },
+  {
+   "id": 123,
+   "pick": "harrier",
+   "ms": 384,
+   "split": false,
+   "usd": 0.00030471000000000003
+  },
+  {
+   "id": 124,
+   "pick": "sienta",
+   "ms": 1547,
+   "split": true,
+   "usd": 0.0014967519999999998
+  },
+  {
+   "id": 125,
+   "pick": "miraes",
+   "ms": 374,
+   "split": false,
+   "usd": 0.000304374
+  },
+  {
+   "id": 126,
+   "pick": "crosstrek",
+   "ms": 1596,
+   "split": true,
+   "usd": 0.001551004
+  },
+  {
+   "id": 127,
+   "pick": "roomy",
+   "ms": 269,
+   "split": false,
+   "usd": 0.000305046
+  },
+  {
+   "id": 128,
+   "pick": "fit",
+   "ms": 303,
+   "split": false,
+   "usd": 0.000304836
+  },
+  {
+   "id": 129,
+   "pick": "miraes",
+   "ms": 1542,
+   "split": true,
+   "usd": 0.001522668
+  },
+  {
+   "id": 130,
+   "pick": "freed",
+   "ms": 296,
+   "split": false,
+   "usd": 0.00030479400000000005
+  },
+  {
+   "id": 131,
+   "pick": "probox",
+   "ms": 274,
+   "split": false,
+   "usd": 0.000305004
+  },
+  {
+   "id": 132,
+   "pick": "levorg",
+   "ms": 341,
+   "split": false,
+   "usd": 0.000304752
+  },
+  {
+   "id": 133,
+   "pick": "miraes",
+   "ms": 3913,
+   "split": true,
+   "usd": 0.0013007519999999999
+  },
+  {
+   "id": 134,
+   "pick": "levorg",
+   "ms": 297,
+   "split": false,
+   "usd": 0.00030479400000000005
+  },
+  {
+   "id": 135,
+   "pick": "miraes",
+   "ms": 1455,
+   "split": true,
+   "usd": 0.001522584
+  },
+  {
+   "id": 136,
+   "pick": "sienta",
+   "ms": 318,
+   "split": false,
+   "usd": 0.000304668
+  },
+  {
+   "id": 137,
+   "pick": "probox",
+   "ms": 1433,
+   "split": true,
+   "usd": 0.0015732139999999999
+  },
+  {
+   "id": 138,
+   "pick": "fit",
+   "ms": 1390,
+   "split": true,
+   "usd": 0.001500458
+  },
+  {
+   "id": 139,
+   "pick": "roomy",
+   "ms": 292,
+   "split": false,
+   "usd": 0.00030496200000000004
+  },
+  {
+   "id": 140,
+   "pick": "raize",
+   "ms": 271,
+   "split": false,
+   "usd": 0.00030513
+  },
+  {
+   "id": 141,
+   "pick": "spacia",
+   "ms": 1246,
+   "split": true,
+   "usd": 0.0015005840000000001
+  },
+  {
+   "id": 142,
+   "pick": "roomy",
+   "ms": 319,
+   "split": false,
+   "usd": 0.00030496200000000004
+  },
+  {
+   "id": 143,
+   "pick": "miraes",
+   "ms": 289,
+   "split": false,
+   "usd": 0.000304752
+  },
+  {
+   "id": 144,
+   "pick": "freed",
+   "ms": 1518,
+   "split": true,
+   "usd": 0.001514962
+  },
+  {
+   "id": 145,
+   "pick": "roomy",
+   "ms": 360,
+   "split": false,
+   "usd": 0.000304584
+  },
+  {
+   "id": 146,
+   "pick": "hustler",
+   "ms": 1585,
+   "split": true,
+   "usd": 0.00154071
+  },
+  {
+   "id": 147,
+   "pick": "sienta",
+   "ms": 2136,
+   "split": true,
+   "usd": 0.001517298
+  },
+  {
+   "id": 148,
+   "pick": "fit",
+   "ms": 1431,
+   "split": true,
+   "usd": 0.001522752
+  },
+  {
+   "id": 149,
+   "pick": "miraes",
+   "ms": 1555,
+   "split": true,
+   "usd": 0.0012910460000000001
+  },
+  {
+   "id": 150,
+   "pick": "sienta",
+   "ms": 1594,
+   "split": true,
+   "usd": 0.0015088780000000002
+  },
+  {
+   "id": 151,
+   "pick": "sienta",
+   "ms": 284,
+   "split": false,
+   "usd": 0.000305256
+  },
+  {
+   "id": 152,
+   "pick": "miraes",
+   "ms": 386,
+   "split": false,
+   "usd": 0.000304668
+  },
+  {
+   "id": 153,
+   "pick": "roomy",
+   "ms": 335,
+   "split": false,
+   "usd": 0.000304626
+  },
+  {
+   "id": 154,
+   "pick": "spacia",
+   "ms": 1520,
+   "split": true,
+   "usd": 0.0014925
+  },
+  {
+   "id": 155,
+   "pick": "freed",
+   "ms": 1891,
+   "split": true,
+   "usd": 0.0015151300000000002
+  },
+  {
+   "id": 156,
+   "pick": "swift",
+   "ms": 1429,
+   "split": true,
+   "usd": 0.0014627519999999999
+  },
+  {
+   "id": 157,
+   "pick": "miraes",
+   "ms": 295,
+   "split": false,
+   "usd": 0.000304416
+  },
+  {
+   "id": 158,
+   "pick": "hiace",
+   "ms": 1821,
+   "split": true,
+   "usd": 0.001548794
+  },
+  {
+   "id": 159,
+   "pick": "miraes",
+   "ms": 1476,
+   "split": true,
+   "usd": 0.00153671
+  },
+  {
+   "id": 160,
+   "pick": "nodraft",
+   "ms": 330,
+   "split": false,
+   "usd": 0.000304458
+  },
+  {
+   "id": 161,
+   "pick": "nbox",
+   "ms": 1551,
+   "split": true,
+   "usd": 0.0014906680000000001
+  },
+  {
+   "id": 162,
+   "pick": "nvan",
+   "ms": 300,
+   "split": false,
+   "usd": 0.000304752
+  },
+  {
+   "id": 163,
+   "pick": "probox",
+   "ms": 1577,
+   "split": true,
+   "usd": 0.001549298
+  },
+  {
+   "id": 164,
+   "pick": "fit",
+   "ms": 304,
+   "split": false,
+   "usd": 0.000304626
+  },
+  {
+   "id": 165,
+   "pick": "sienta",
+   "ms": 270,
+   "split": false,
+   "usd": 0.000305046
+  },
+  {
+   "id": 166,
+   "pick": "forester",
+   "ms": 270,
+   "split": false,
+   "usd": 0.000305382
+  },
+  {
+   "id": 167,
+   "pick": "hustler",
+   "ms": 1527,
+   "split": true,
+   "usd": 0.0015149200000000001
+  },
+  {
+   "id": 168,
+   "pick": "jimny",
+   "ms": 1432,
+   "split": true,
+   "usd": 0.001521214
+  },
+  {
+   "id": 169,
+   "pick": "nvan",
+   "ms": 1413,
+   "split": true,
+   "usd": 0.00126092
+  },
+  {
+   "id": 170,
+   "pick": "lc250",
+   "ms": 328,
+   "split": false,
+   "usd": 0.000305844
+  },
+  {
+   "id": 171,
+   "pick": "roomy",
+   "ms": 1751,
+   "split": true,
+   "usd": 0.001532668
+  },
+  {
+   "id": 172,
+   "pick": "spacia",
+   "ms": 2191,
+   "split": true,
+   "usd": 0.001505088
+  },
+  {
+   "id": 173,
+   "pick": "roomy",
+   "ms": 279,
+   "split": false,
+   "usd": 0.000305298
+  },
+  {
+   "id": 174,
+   "pick": "fit",
+   "ms": 1593,
+   "split": true,
+   "usd": 0.001507004
+  },
+  {
+   "id": 175,
+   "pick": "miraes",
+   "ms": 277,
+   "split": false,
+   "usd": 0.000305088
+  },
+  {
+   "id": 176,
+   "pick": "miraes",
+   "ms": 298,
+   "split": false,
+   "usd": 0.000304668
+  },
+  {
+   "id": 177,
+   "pick": "sienta",
+   "ms": 1786,
+   "split": true,
+   "usd": 0.001516962
+  },
+  {
+   "id": 178,
+   "pick": "miraes",
+   "ms": 308,
+   "split": false,
+   "usd": 0.000304878
+  },
+  {
+   "id": 179,
+   "pick": "miraes",
+   "ms": 1644,
+   "split": true,
+   "usd": 0.00127471
+  },
+  {
+   "id": 180,
+   "pick": "blocked",
+   "ms": 272,
+   "split": false,
+   "usd": 0.00030513
+  }
+ ],
+ "文章だけ 最終案": [
+  {
+   "id": 121,
+   "pick": "fit",
+   "ms": 2415,
+   "split": true,
+   "usd": 0.0017042280000000001
+  },
+  {
+   "id": 122,
+   "pick": "nodraft",
+   "ms": 429,
+   "split": false,
+   "usd": 0.00048069000000000003
+  },
+  {
+   "id": 123,
+   "pick": "harrier",
+   "ms": 1723,
+   "split": true,
+   "usd": 0.001694396
+  },
+  {
+   "id": 124,
+   "pick": "roomy",
+   "ms": 539,
+   "split": false,
+   "usd": 0.000480438
+  },
+  {
+   "id": 125,
+   "pick": "nodraft",
+   "ms": 345,
+   "split": false,
+   "usd": 0.00048006
+  },
+  {
+   "id": 126,
+   "pick": "levorg",
+   "ms": 1742,
+   "split": true,
+   "usd": 0.00168069
+  },
+  {
+   "id": 127,
+   "pick": "nbox",
+   "ms": 1495,
+   "split": true,
+   "usd": 0.001704732
+  },
+  {
+   "id": 128,
+   "pick": "fit",
+   "ms": 341,
+   "split": false,
+   "usd": 0.00048052200000000005
+  },
+  {
+   "id": 129,
+   "pick": "miraes",
+   "ms": 1748,
+   "split": true,
+   "usd": 0.001698354
+  },
+  {
+   "id": 130,
+   "pick": "freed",
+   "ms": 425,
+   "split": false,
+   "usd": 0.00048048000000000003
+  },
+  {
+   "id": 131,
+   "pick": "probox",
+   "ms": 317,
+   "split": false,
+   "usd": 0.00048069000000000003
+  },
+  {
+   "id": 132,
+   "pick": "levorg",
+   "ms": 432,
+   "split": false,
+   "usd": 0.000480438
+  },
+  {
+   "id": 133,
+   "pick": "hustler",
+   "ms": 337,
+   "split": false,
+   "usd": 0.000480438
+  },
+  {
+   "id": 134,
+   "pick": "levorg",
+   "ms": 502,
+   "split": false,
+   "usd": 0.00048048000000000003
+  },
+  {
+   "id": 135,
+   "pick": "miraes",
+   "ms": 1472,
+   "split": true,
+   "usd": 0.00169827
+  },
+  {
+   "id": 136,
+   "pick": "sienta",
+   "ms": 330,
+   "split": false,
+   "usd": 0.00048035400000000006
+  },
+  {
+   "id": 137,
+   "pick": "probox",
+   "ms": 7035,
+   "split": true,
+   "usd": 0.0017469
+  },
+  {
+   "id": 138,
+   "pick": "fit",
+   "ms": 433,
+   "split": false,
+   "usd": 0.000480144
+  },
+  {
+   "id": 139,
+   "pick": "nbox",
+   "ms": 3792,
+   "split": true,
+   "usd": 0.001680648
+  },
+  {
+   "id": 140,
+   "pick": "fit",
+   "ms": 1630,
+   "split": true,
+   "usd": 0.001666816
+  },
+  {
+   "id": 141,
+   "pick": "nbox",
+   "ms": 1546,
+   "split": true,
+   "usd": 0.00168427
+  },
+  {
+   "id": 142,
+   "pick": "roomy",
+   "ms": 436,
+   "split": false,
+   "usd": 0.000480648
+  },
+  {
+   "id": 143,
+   "pick": "miraes",
+   "ms": 433,
+   "split": false,
+   "usd": 0.000480438
+  },
+  {
+   "id": 144,
+   "pick": "sienta",
+   "ms": 1890,
+   "split": true,
+   "usd": 0.0016846480000000002
+  },
+  {
+   "id": 145,
+   "pick": "nbox",
+   "ms": 1664,
+   "split": true,
+   "usd": 0.00166827
+  },
+  {
+   "id": 146,
+   "pick": "hustler",
+   "ms": 1458,
+   "split": true,
+   "usd": 0.001698396
+  },
+  {
+   "id": 147,
+   "pick": "sienta",
+   "ms": 1614,
+   "split": true,
+   "usd": 0.001714984
+  },
+  {
+   "id": 148,
+   "pick": "fit",
+   "ms": 2166,
+   "split": true,
+   "usd": 0.001698438
+  },
+  {
+   "id": 149,
+   "pick": "miraes",
+   "ms": 423,
+   "split": false,
+   "usd": 0.00048073200000000005
+  },
+  {
+   "id": 150,
+   "pick": "sienta",
+   "ms": 1711,
+   "split": true,
+   "usd": 0.001682564
+  },
+  {
+   "id": 151,
+   "pick": "roomy",
+   "ms": 415,
+   "split": false,
+   "usd": 0.000480942
+  },
+  {
+   "id": 152,
+   "pick": "miraes",
+   "ms": 1519,
+   "split": true,
+   "usd": 0.0016583540000000001
+  },
+  {
+   "id": 153,
+   "pick": "sienta",
+   "ms": 1821,
+   "split": true,
+   "usd": 0.001698312
+  },
+  {
+   "id": 154,
+   "pick": "spacia",
+   "ms": 1957,
+   "split": true,
+   "usd": 0.0016961860000000001
+  },
+  {
+   "id": 155,
+   "pick": "freed",
+   "ms": 1759,
+   "split": true,
+   "usd": 0.001660816
+  },
+  {
+   "id": 156,
+   "pick": "swift",
+   "ms": 3144,
+   "split": true,
+   "usd": 0.001638438
+  },
+  {
+   "id": 157,
+   "pick": "miraes",
+   "ms": 440,
+   "split": false,
+   "usd": 0.00048010200000000005
+  },
+  {
+   "id": 158,
+   "pick": "hiace",
+   "ms": 2277,
+   "split": true,
+   "usd": 0.00173248
+  },
+  {
+   "id": 159,
+   "pick": "miraes",
+   "ms": 1604,
+   "split": true,
+   "usd": 0.001694396
+  },
+  {
+   "id": 160,
+   "pick": "nodraft",
+   "ms": 441,
+   "split": false,
+   "usd": 0.000480144
+  },
+  {
+   "id": 161,
+   "pick": "nbox",
+   "ms": 2647,
+   "split": true,
+   "usd": 0.001666354
+  },
+  {
+   "id": 162,
+   "pick": "nvan",
+   "ms": 1867,
+   "split": true,
+   "usd": 0.0016664380000000001
+  },
+  {
+   "id": 163,
+   "pick": "nvan",
+   "ms": 1623,
+   "split": true,
+   "usd": 0.001724984
+  },
+  {
+   "id": 164,
+   "pick": "fit",
+   "ms": 338,
+   "split": false,
+   "usd": 0.000480312
+  },
+  {
+   "id": 165,
+   "pick": "corollatouring",
+   "ms": 1955,
+   "split": true,
+   "usd": 0.001732732
+  },
+  {
+   "id": 166,
+   "pick": "forester",
+   "ms": 1585,
+   "split": true,
+   "usd": 0.001717068
+  },
+  {
+   "id": 167,
+   "pick": "hustler",
+   "ms": 1901,
+   "split": true,
+   "usd": 0.001684606
+  },
+  {
+   "id": 168,
+   "pick": "jimny",
+   "ms": 1479,
+   "split": true,
+   "usd": 0.0017149
+  },
+  {
+   "id": 169,
+   "pick": "hustler",
+   "ms": 443,
+   "split": false,
+   "usd": 0.00048060600000000007
+  },
+  {
+   "id": 170,
+   "pick": "forester",
+   "ms": 1716,
+   "split": true,
+   "usd": 0.00177753
+  },
+  {
+   "id": 171,
+   "pick": "raize",
+   "ms": 1628,
+   "split": true,
+   "usd": 0.001688354
+  },
+  {
+   "id": 172,
+   "pick": "spacia",
+   "ms": 1675,
+   "split": true,
+   "usd": 0.0016807740000000001
+  },
+  {
+   "id": 173,
+   "pick": "nbox",
+   "ms": 1887,
+   "split": true,
+   "usd": 0.0016869839999999999
+  },
+  {
+   "id": 174,
+   "pick": "fit",
+   "ms": 1460,
+   "split": true,
+   "usd": 0.00172069
+  },
+  {
+   "id": 175,
+   "pick": "miraes",
+   "ms": 412,
+   "split": false,
+   "usd": 0.00048077400000000006
+  },
+  {
+   "id": 176,
+   "pick": "miraes",
+   "ms": 439,
+   "split": false,
+   "usd": 0.00048035400000000006
+  },
+  {
+   "id": 177,
+   "pick": "yariscross",
+   "ms": 2521,
+   "split": true,
+   "usd": 0.0017306480000000002
+  },
+  {
+   "id": 178,
+   "pick": "miraes",
+   "ms": 522,
+   "split": false,
+   "usd": 0.000480564
+  },
+  {
+   "id": 179,
+   "pick": "miraes",
+   "ms": 445,
+   "split": false,
+   "usd": 0.000480396
+  },
+  {
+   "id": 180,
+   "pick": "roomy",
+   "ms": 414,
+   "split": false,
+   "usd": 0.000480816
+  }
+ ],
+ "押す＋文章 最終案": [
+  {
+   "id": 121,
+   "pick": "fit",
+   "ms": 427,
+   "split": false,
+   "usd": 0.00045750600000000005
+  },
+  {
+   "id": 122,
+   "pick": "nodraft",
+   "ms": 350,
+   "split": false,
+   "usd": 0.00046174800000000005
+  },
+  {
+   "id": 123,
+   "pick": "harrier",
+   "ms": 1505,
+   "split": true,
+   "usd": 0.001909506
+  },
+  {
+   "id": 124,
+   "pick": "roomy",
+   "ms": 456,
+   "split": false,
+   "usd": 0.00045885
+  },
+  {
+   "id": 125,
+   "pick": "nodraft",
+   "ms": 416,
+   "split": false,
+   "usd": 0.00045809400000000004
+  },
+  {
+   "id": 126,
+   "pick": "levorg",
+   "ms": 1666,
+   "split": true,
+   "usd": 0.002025018
+  },
+  {
+   "id": 127,
+   "pick": "nbox",
+   "ms": 1743,
+   "split": true,
+   "usd": 0.001992808
+  },
+  {
+   "id": 128,
+   "pick": "fit",
+   "ms": 322,
+   "split": false,
+   "usd": 0.000457968
+  },
+  {
+   "id": 129,
+   "pick": "fit",
+   "ms": 316,
+   "split": false,
+   "usd": 0.00046326000000000006
+  },
+  {
+   "id": 130,
+   "pick": "noah",
+   "ms": 1677,
+   "split": true,
+   "usd": 0.0019949760000000003
+  },
+  {
+   "id": 131,
+   "pick": "nvan",
+   "ms": 315,
+   "split": false,
+   "usd": 0.00046103400000000003
+  },
+  {
+   "id": 132,
+   "pick": "levorg",
+   "ms": 308,
+   "split": false,
+   "usd": 0.000459228
+  },
+  {
+   "id": 133,
+   "pick": "hustler",
+   "ms": 378,
+   "split": false,
+   "usd": 0.00045872400000000003
+  },
+  {
+   "id": 134,
+   "pick": "levorg",
+   "ms": 327,
+   "split": false,
+   "usd": 0.00045813600000000005
+  },
+  {
+   "id": 135,
+   "pick": "nodraft",
+   "ms": 329,
+   "split": false,
+   "usd": 0.00045838800000000006
+  },
+  {
+   "id": 136,
+   "pick": "sienta",
+   "ms": 328,
+   "split": false,
+   "usd": 0.00045817800000000006
+  },
+  {
+   "id": 137,
+   "pick": "probox",
+   "ms": 1624,
+   "split": true,
+   "usd": 0.001998598
+  },
+  {
+   "id": 138,
+   "pick": "fit",
+   "ms": 326,
+   "split": false,
+   "usd": 0.000457716
+  },
+  {
+   "id": 139,
+   "pick": "nbox",
+   "ms": 1561,
+   "split": true,
+   "usd": 0.0018761420000000001
+  },
+  {
+   "id": 140,
+   "pick": "roomy",
+   "ms": 1396,
+   "split": true,
+   "usd": 0.002031732
+  },
+  {
+   "id": 141,
+   "pick": "swift",
+   "ms": 1745,
+   "split": true,
+   "usd": 0.001930094
+  },
+  {
+   "id": 142,
+   "pick": "roomy",
+   "ms": 425,
+   "split": false,
+   "usd": 0.00045872400000000003
+  },
+  {
+   "id": 143,
+   "pick": "miraes",
+   "ms": 407,
+   "split": false,
+   "usd": 0.000457086
+  },
+  {
+   "id": 144,
+   "pick": "sienta",
+   "ms": 1866,
+   "split": true,
+   "usd": 0.0019505140000000002
+  },
+  {
+   "id": 145,
+   "pick": "nbox",
+   "ms": 1593,
+   "split": true,
+   "usd": 0.00193452
+  },
+  {
+   "id": 146,
+   "pick": "hustler",
+   "ms": 1682,
+   "split": true,
+   "usd": 0.0018775900000000002
+  },
+  {
+   "id": 147,
+   "pick": "probox",
+   "ms": 1902,
+   "split": true,
+   "usd": 0.0019936900000000002
+  },
+  {
+   "id": 148,
+   "pick": "fit",
+   "ms": 1954,
+   "split": true,
+   "usd": 0.0019587240000000002
+  },
+  {
+   "id": 149,
+   "pick": "nodraft",
+   "ms": 424,
+   "split": false,
+   "usd": 0.000458682
+  },
+  {
+   "id": 150,
+   "pick": "sienta",
+   "ms": 1633,
+   "split": true,
+   "usd": 0.001918268
+  },
+  {
+   "id": 151,
+   "pick": "roomy",
+   "ms": 343,
+   "split": false,
+   "usd": 0.000459144
+  },
+  {
+   "id": 152,
+   "pick": "hustler",
+   "ms": 340,
+   "split": false,
+   "usd": 0.0004588920000000001
+  },
+  {
+   "id": 153,
+   "pick": "roomy",
+   "ms": 341,
+   "split": false,
+   "usd": 0.00045880800000000006
+  },
+  {
+   "id": 154,
+   "pick": "roomy",
+   "ms": 345,
+   "split": false,
+   "usd": 0.00045746400000000004
+  },
+  {
+   "id": 155,
+   "pick": "corollatouring",
+   "ms": 1501,
+   "split": true,
+   "usd": 0.001923842
+  },
+  {
+   "id": 156,
+   "pick": "swift",
+   "ms": 1572,
+   "split": true,
+   "usd": 0.001948766
+  },
+  {
+   "id": 157,
+   "pick": "miraes",
+   "ms": 428,
+   "split": false,
+   "usd": 0.00045725400000000004
+  },
+  {
+   "id": 158,
+   "pick": "sienta",
+   "ms": 354,
+   "split": false,
+   "usd": 0.00045897600000000005
+  },
+  {
+   "id": 159,
+   "pick": "miraes",
+   "ms": 316,
+   "split": false,
+   "usd": 0.000457632
+  },
+  {
+   "id": 160,
+   "pick": "nodraft",
+   "ms": 437,
+   "split": false,
+   "usd": 0.00045822
+  },
+  {
+   "id": 161,
+   "pick": "hustler",
+   "ms": 4468,
+   "split": true,
+   "usd": 0.001907842
+  },
+  {
+   "id": 162,
+   "pick": "nvan",
+   "ms": 1851,
+   "split": true,
+   "usd": 0.001905748
+  },
+  {
+   "id": 163,
+   "pick": "nvan",
+   "ms": 1728,
+   "split": true,
+   "usd": 0.001980934
+  },
+  {
+   "id": 164,
+   "pick": "fit",
+   "ms": 336,
+   "split": false,
+   "usd": 0.00045830400000000004
+  },
+  {
+   "id": 165,
+   "pick": "corollatouring",
+   "ms": 1567,
+   "split": true,
+   "usd": 0.00190938
+  },
+  {
+   "id": 166,
+   "pick": "levorg",
+   "ms": 1354,
+   "split": true,
+   "usd": 0.001883632
+  },
+  {
+   "id": 167,
+   "pick": "roomy",
+   "ms": 574,
+   "split": false,
+   "usd": 0.000459102
+  },
+  {
+   "id": 168,
+   "pick": "hustler",
+   "ms": 626,
+   "split": false,
+   "usd": 0.00045901800000000006
+  },
+  {
+   "id": 169,
+   "pick": "hustler",
+   "ms": 351,
+   "split": false,
+   "usd": 0.000458598
+  },
+  {
+   "id": 170,
+   "pick": "hustler",
+   "ms": 1519,
+   "split": true,
+   "usd": 0.001879632
+  },
+  {
+   "id": 171,
+   "pick": "raize",
+   "ms": 335,
+   "split": false,
+   "usd": 0.00045897600000000005
+  },
+  {
+   "id": 172,
+   "pick": "yariscross",
+   "ms": 552,
+   "split": false,
+   "usd": 0.00045897600000000005
+  },
+  {
+   "id": 173,
+   "pick": "miraes",
+   "ms": 326,
+   "split": false,
+   "usd": 0.00045901800000000006
+  },
+  {
+   "id": 174,
+   "pick": "roomy",
+   "ms": 321,
+   "split": false,
+   "usd": 0.000458346
+  },
+  {
+   "id": 175,
+   "pick": "miraes",
+   "ms": 414,
+   "split": false,
+   "usd": 0.00045746400000000004
+  },
+  {
+   "id": 176,
+   "pick": "miraes",
+   "ms": 326,
+   "split": false,
+   "usd": 0.00046179
+  },
+  {
+   "id": 177,
+   "pick": "roomy",
+   "ms": 432,
+   "split": false,
+   "usd": 0.00045885
+  },
+  {
+   "id": 178,
+   "pick": "miraes",
+   "ms": 409,
+   "split": false,
+   "usd": 0.00045675
+  },
+  {
+   "id": 179,
+   "pick": "miraes",
+   "ms": 373,
+   "split": false,
+   "usd": 0.0004578
+  },
+  {
+   "id": 180,
+   "pick": "roomy",
+   "ms": 829,
+   "split": false,
+   "usd": 0.000459396
+  }
+ ]
+}

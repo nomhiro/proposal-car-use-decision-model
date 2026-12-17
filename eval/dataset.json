@@ -1,0 +1,2283 @@
+[
+ {
+  "id": 0,
+  "split": "dev",
+  "slots": {
+   "people": "six",
+   "budget": "b7",
+   "road": "city",
+   "cash": "flat"
+  },
+  "flavor": "キャンプが趣味",
+  "text": "趣味はキャンプで、仲間と出かけるときは私も入れて６人、ときにはそれ以上で乗るよ。普段は商店街の細い道を通ることが多め。クルマ代は毎月５万円くらい、出せても７万円までかな。税金も車検代も毎月の支払いにまとめて、面倒な手続きはお店にお任せできると気がラク！",
+  "good": [
+   "sienta",
+   "freed",
+   "noah"
+  ],
+  "votes": {
+   "sienta": 3,
+   "freed": 3,
+   "noah": 3
+  }
+ },
+ {
+  "id": 1,
+  "split": "test",
+  "slots": {
+   "people": "four",
+   "road": "highway",
+   "span": "long",
+   "cash": "lump"
+  },
+  "flavor": "自転車レースに出る",
+  "text": "移動はだいたい自分を入れて３人、もうひとり加わると４人。高速に乗って、サービスエリアでひと息つきながら何時間も走ることが多いです。自転車のレースにも出てます！ クルマは何年も付き合える相棒にしたいし、買うときはお金を貯めて、その場で支払いを済ませるほうが気がラクです。",
+  "good": [
+   "sienta",
+   "freed",
+   "noah",
+   "corollatouring",
+   "levorg"
+  ],
+  "votes": {
+   "sienta": 3,
+   "freed": 3,
+   "noah": 3,
+   "corollatouring": 3,
+   "levorg": 3
+  }
+ },
+ {
+  "id": 2,
+  "split": "dev",
+  "slots": {
+   "people": "six",
+   "parking": "ok",
+   "use": "daily",
+   "road": "city",
+   "span": "short"
+  },
+  "flavor": "犬を飼っている",
+  "text": "平日は駅までの通勤やスーパーへの寄り道で、ほぼ毎日クルマに乗ってます。商店街の裏はすれ違うときに気をつかう細い路地ばかり。たまに親きょうだいも一緒で、車内に６人そろう日も。うちには犬もいて、週末は一緒に公園へ。家の前の駐車スペースは屋根なしで、高さは気にしなくて大丈夫。４年くらいしたら次の一台に替えたいな。",
+  "good": [
+   "sienta",
+   "freed",
+   "noah"
+  ],
+  "votes": {
+   "sienta": 3,
+   "freed": 3,
+   "noah": 2
+  }
+ },
+ {
+  "id": 3,
+  "split": "test",
+  "slots": {
+   "people": "two",
+   "parking": "none",
+   "road": "suburb",
+   "cash": "monthly"
+  },
+  "flavor": "新しい技術が好き",
+  "text": "クルマに乗るときは、助手席にいつもの相方がいて、だいたい二人。街なかより、郊外や地方の見通しがよくて走りやすい道を通ることが多いかな。駐車スペースは自前のもないし、月極も契約してない。貯金はなるべく崩さず、支払いは月ごとに分けたい派。新しい技術のニュースを見ると、つい試したくなるタイプです。",
+  "good": [
+   "prius",
+   "fit",
+   "yaris",
+   "yariscross",
+   "corollatouring"
+  ],
+  "votes": {
+   "prius": 3,
+   "fit": 3,
+   "yaris": 3,
+   "yariscross": 2,
+   "corollatouring": 3,
+   "swift": 1
+  }
+ },
+ {
+  "id": 4,
+  "split": "dev",
+  "slots": {
+   "people": "four",
+   "use": "rare",
+   "budget": "b7",
+   "road": "highway",
+   "span": "long"
+  },
+  "flavor": "新しい技術が好き",
+  "text": "クルマの出番は多い月でも2〜3回。遠出の日に自分を入れて3〜4人で乗り込んで、高速に乗ったら何時間も走る感じです。クルマにかけるお金は月5万〜7万円あたりが上限かな。せっかく選ぶなら、何年も乗り換えずに付き合いたい。新しい機能が出ると、つい仕組みまで調べちゃいます。",
+  "good": [
+   "levorg",
+   "vezel",
+   "corollatouring",
+   "civic"
+  ],
+  "votes": {
+   "levorg": 3,
+   "vezel": 3,
+   "crosstrek": 1,
+   "corollatouring": 3,
+   "golf": 1,
+   "freed": 1,
+   "civic": 2,
+   "fit": 1
+  }
+ },
+ {
+  "id": 5,
+  "split": "test",
+  "slots": {
+   "parking": "none",
+   "use": "daily",
+   "budget": "b7",
+   "span": "long"
+  },
+  "flavor": "車酔いする家族がいる",
+  "text": "クルマ選び、まずは置き場所探しから。うちには停めるスペースがないし、月極もまだ契約してません。出番が多いのは、仕事に行く朝やスーパーに寄る帰り道。クルマに回せるのはひと月５〜７万円が上限かな。買ったらそうそう乗り換えず、何年も付き合っていきたいです。家族に乗ってると気分が悪くなりやすい人がいるので、乗り心地も気になります。",
+  "good": [
+   "fit",
+   "swift",
+   "corollatouring",
+   "none"
+  ],
+  "votes": {
+   "fit": 3,
+   "swift": 3,
+   "corollatouring": 3,
+   "none": 2,
+   "yaris": 1
+  }
+ },
+ {
+  "id": 6,
+  "split": "dev",
+  "slots": {
+   "use": "work",
+   "budget": "b4",
+   "road": "snow",
+   "skill": "love",
+   "span": "long",
+   "cash": "monthly"
+  },
+  "flavor": "転勤が多い",
+  "text": "クルマの出番は、仕事で荷物を運んだり、畑に道具を持っていったりするときがいちばん多いです。雪の積もった峠や砂利道もよく通るけど、ハンドルを握る時間はけっこう好き。転勤で引っ越すことが多いぶん、貯金はなるべく崩さず、クルマ代は月々の支払いで３万〜４万円くらいに収めたいな。気に入った一台を、手入れしながらずっと乗りたいです。",
+  "good": [
+   "nvan",
+   "hijet",
+   "probox",
+   "jimny",
+   "hustler"
+  ],
+  "votes": {
+   "nvan": 3,
+   "hijet": 3,
+   "probox": 3,
+   "jimny": 3,
+   "hustler": 3
+  }
+ },
+ {
+  "id": 7,
+  "split": "test",
+  "slots": {
+   "road": "snow",
+   "skill": "love",
+   "span": "long"
+  },
+  "flavor": "キャンプが趣味",
+  "text": "テントを張って焚き火を眺めるのが休日の楽しみ。普段から、雪が積もった道や峠のくねくね道、砂利や土がむき出しの道をよく通ります。ハンドルを握るのが好きで、カーブが続くと移動そのものが楽しいんですよね。気に入った相棒は、手入れしながら何年も付き合っていきたい派です。",
+  "good": [
+   "crosstrek",
+   "forester",
+   "jimny",
+   "nomade"
+  ],
+  "votes": {
+   "crosstrek": 3,
+   "forester": 3,
+   "jimny": 3,
+   "nomade": 2,
+   "levorg": 1
+  }
+ },
+ {
+  "id": 8,
+  "split": "dev",
+  "slots": {
+   "people": "six",
+   "skill": "love",
+   "span": "short",
+   "cash": "flat"
+  },
+  "flavor": "畑を手伝っている",
+  "text": "親戚も一緒だと、ひとり、ふたり…って数えて６人を超えることも。畑の手伝いもしてます。ハンドルを握るのが好きで、車がすっと曲がってくれるとついニヤけます。４年くらいしたら次の相棒に替えたいな。税金も車検も毎月同じ支払いにまとめて、面倒な書類はお任せできると助かります。",
+  "good": [
+   "delicad5",
+   "noah",
+   "freed",
+   "sienta"
+  ],
+  "votes": {
+   "delicad5": 3,
+   "noah": 3,
+   "freed": 3,
+   "sienta": 3
+  }
+ },
+ {
+  "id": 9,
+  "split": "test",
+  "slots": {
+   "parking": "ok",
+   "budget": "b7",
+   "road": "snow",
+   "span": "long",
+   "cash": "flat"
+  },
+  "flavor": "見た目のかわいさ重視",
+  "text": "うちの駐車スペースは屋根なしで、背の高いクルマでも気にせず置けます。冬は雪の積もった峠道も通るし、砂利道もよく走ります。税金や車検まで込みで毎月の引き落としが同じ額だと安心。月５〜７万円くらいに収めて、面倒な手続きはお任せしたいな。見た瞬間に「かわいい！」って思える一台を、買い替えずに長く大事にしたいです。",
+  "good": [
+   "jimny",
+   "hustler",
+   "delicamini",
+   "nomade"
+  ],
+  "votes": {
+   "jimny": 3,
+   "hustler": 3,
+   "delicamini": 3,
+   "nomade": 3
+  }
+ },
+ {
+  "id": 10,
+  "split": "dev",
+  "slots": {
+   "people": "four",
+   "parking": "low",
+   "use": "outdoor",
+   "skill": "normal"
+  },
+  "flavor": "犬を飼っている",
+  "text": "クルマに乗るときは、だいたい3人か4人。犬も飼ってます。出番が多いのは、テントや釣り竿、スキー板を積んだり、旅行の荷物を載せたりして遠出するときかな。停めるのはパレットに載せるタイプの立駐で、背の高さは1.55mくらいまで。ハンドルを握ること自体より、着いてから何するかのほうが楽しみです。",
+  "good": [
+   "levorg",
+   "corollatouring",
+   "probox"
+  ],
+  "votes": {
+   "levorg": 3,
+   "corollatouring": 3,
+   "probox": 2,
+   "fit": 1,
+   "civic": 1
+  }
+ },
+ {
+  "id": 11,
+  "split": "test",
+  "slots": {
+   "parking": "low",
+   "use": "outdoor",
+   "road": "suburb",
+   "skill": "love",
+   "span": "long",
+   "cash": "lump"
+  },
+  "flavor": "昔スポーツカーに憧れた",
+  "text": "駐車場が機械式で、高さは1,550mmあたりが上限。出番はキャンプや釣り、スキー、旅行で遠くへ行くときがほとんど。郊外や地方の流れのいい道だと、着くまでの運転そのものが楽しい。昔はスポーツカーに憧れてたなあ。買うならローンは組まずに一括で払って、何年も大事に乗りたい。",
+  "good": [
+   "levorg",
+   "civic",
+   "corollatouring",
+   "golf"
+  ],
+  "votes": {
+   "levorg": 3,
+   "civic": 3,
+   "corollatouring": 3,
+   "golf": 3,
+   "gr86": 1,
+   "prius": 1
+  }
+ },
+ {
+  "id": 12,
+  "split": "dev",
+  "slots": {
+   "span": "short"
+  },
+  "flavor": "初めての車",
+  "text": "自分のクルマを持つのは今回が初めて。納車の日に鍵を受け取るところを想像するだけで、ちょっとそわそわしてる。今から４年くらい経って、その日の写真を見返す頃には、次の相棒を探し始めてたいな。",
+  "good": [
+   "nbox",
+   "hustler",
+   "raize",
+   "yariscross"
+  ],
+  "votes": {
+   "nbox": 3,
+   "hustler": 2,
+   "raize": 3,
+   "yariscross": 3,
+   "yaris": 1,
+   "jimny": 1
+  }
+ },
+ {
+  "id": 13,
+  "split": "test",
+  "slots": {
+   "people": "two",
+   "parking": "none",
+   "cash": "flat"
+  },
+  "flavor": "新しい技術が好き",
+  "text": "クルマに乗るときはいつもふたり。うちにはクルマを置くスペースがないし、近所にも置き場所は借りてないんだ。税金も車検代も毎月の引き落としにまとめて、書類や予約はお店におまかせできたらラクだな。目新しい機能を見つけると、つい「これどう動くの？」って試したくなるタイプです。",
+  "good": [
+   "yaris",
+   "canbus"
+  ],
+  "votes": {
+   "yaris": 2,
+   "canbus": 2,
+   "fit": 1,
+   "roadster": 1,
+   "none": 1
+  }
+ },
+ {
+  "id": 14,
+  "split": "dev",
+  "slots": {
+   "people": "two",
+   "parking": "low",
+   "road": "snow"
+  },
+  "flavor": "車酔いする家族がいる",
+  "text": "クルマに乗るときは、いつもふたりです。停めるのはパレットに載せるタイプやビルの中の駐車場で、入口の「車高1.55mまで」の表示は要チェック。雪が積もった道や峠のカーブ、砂利道もよく通ります。家族に揺れで気分が悪くなりやすい人がいるので、そこも気になってます。",
+  "good": [
+   "levorg",
+   "corollatouring",
+   "prius",
+   "fit",
+   "yaris"
+  ],
+  "votes": {
+   "levorg": 3,
+   "corollatouring": 3,
+   "prius": 3,
+   "fit": 3,
+   "yaris": 2
+  }
+ },
+ {
+  "id": 15,
+  "split": "test",
+  "slots": {
+   "people": "five",
+   "skill": "fear",
+   "span": "long"
+  },
+  "flavor": "楽器を運ぶ",
+  "text": "うちはクルマに乗るときはいつも5人。楽器もケースごと積むから、みんなが座ったあとにちゃんと載るかは気になるな。ハンドルを握ると今でも肩に力が入っちゃうけど、せっかく迎えるなら、何度も車検を通して同じ相棒と付き合っていきたい。",
+  "good": [
+   "sienta",
+   "freed",
+   "noah",
+   "forester"
+  ],
+  "votes": {
+   "sienta": 3,
+   "freed": 3,
+   "noah": 3,
+   "forester": 3,
+   "fit": 1
+  }
+ },
+ {
+  "id": 16,
+  "split": "dev",
+  "slots": {
+   "people": "one",
+   "budget": "b7",
+   "skill": "fear",
+   "cash": "monthly"
+  },
+  "flavor": "子どもが独立した",
+  "text": "子どもが独立して、車に乗るときは助手席が空いてることがほとんど。ハンドルを握るたびにちょっと身構えちゃうくらい、運転には自信ないです。車に回せるのは月5〜7万円くらい。一度に貯金を減らすより、手元にお金を置いて月々払うほうが気がラクかな。",
+  "good": [
+   "fit",
+   "canbus",
+   "nbox",
+   "yaris",
+   "miraes"
+  ],
+  "votes": {
+   "fit": 3,
+   "canbus": 3,
+   "nbox": 3,
+   "yaris": 2,
+   "miraes": 2,
+   "none": 1,
+   "swift": 1
+  }
+ },
+ {
+  "id": 17,
+  "split": "test",
+  "slots": {
+   "parking": "none",
+   "budget": "free",
+   "road": "snow",
+   "skill": "fear"
+  },
+  "flavor": "転勤が多い",
+  "text": "転勤がちょくちょくあって、今の家には車を置くスペースがないし、近所に月極も借りてません。雪が積もった峠道や舗装されてない山道をよく通るんだけど、ハンドルを握ると毎回ちょっと緊張します。車に毎月いくらかかるかは、家計に余裕があるので特に気にしてません。",
+  "good": [
+   "forester",
+   "crosstrek",
+   "jimny",
+   "nomade"
+  ],
+  "votes": {
+   "forester": 3,
+   "crosstrek": 3,
+   "jimny": 2,
+   "nomade": 2
+  }
+ },
+ {
+  "id": 18,
+  "split": "dev",
+  "slots": {
+   "people": "four",
+   "use": "daily",
+   "budget": "b7",
+   "road": "snow",
+   "skill": "fear",
+   "span": "long",
+   "cash": "lump"
+  },
+  "flavor": "昔スポーツカーに憧れた",
+  "text": "乗るときはだいたい私を入れて3〜4人。出番はほぼ毎日の仕事の行き帰りやスーパー。雪の積もった坂や山のカーブ、砂利道もよく通るけど、ハンドル握ると今でも緊張するんだよね。クルマ代はひと月5万、かかっても7万円まで。借りずに貯めたお金で一括で買って、何年も相棒にしたい。昔はスポーツカーの雑誌ばっかり眺めてたなあ。",
+  "good": [
+   "crosstrek",
+   "yariscross",
+   "forester",
+   "raize",
+   "delicamini",
+   "vezel"
+  ],
+  "votes": {
+   "crosstrek": 3,
+   "yariscross": 3,
+   "forester": 3,
+   "raize": 2,
+   "delicamini": 2,
+   "vezel": 2
+  }
+ },
+ {
+  "id": 19,
+  "split": "test",
+  "slots": {
+   "use": "daily",
+   "span": "long"
+  },
+  "flavor": "転勤が多い",
+  "text": "クルマの出番は、朝の出勤と仕事帰りにスーパーへ寄るときがほとんど。転勤がちょくちょくあって、引っ越すたびに新しい街でいつものお店を見つけるところからスタート。クルマは一度迎えたら、手入れしながら何年も付き合っていきたいな。",
+  "good": [
+   "yaris",
+   "fit",
+   "miraes",
+   "swift",
+   "none"
+  ],
+  "votes": {
+   "yaris": 3,
+   "fit": 3,
+   "miraes": 3,
+   "swift": 2,
+   "none": 2,
+   "canbus": 1,
+   "nbox": 1
+  }
+ },
+ {
+  "id": 20,
+  "split": "dev",
+  "slots": {
+   "budget": "b4",
+   "skill": "normal"
+  },
+  "flavor": "新しい技術が好き",
+  "text": "家計簿を見ながら考えると、クルマに回せるのは月にざっくり3〜4万円が上限かな。ハンドルを握ること自体に思い入れはなくて、行きたいところに着ければ十分。その一方で、スマホに新機能が来るとついその日のうちに試しちゃうタイプです。",
+  "good": [
+   "miraes",
+   "yaris",
+   "spacia",
+   "sakura"
+  ],
+  "votes": {
+   "miraes": 3,
+   "yaris": 3,
+   "spacia": 2,
+   "sakura": 3
+  }
+ },
+ {
+  "id": 21,
+  "split": "test",
+  "slots": {
+   "people": "five",
+   "budget": "b4",
+   "road": "highway",
+   "span": "long",
+   "cash": "monthly"
+  },
+  "flavor": "見た目のかわいさ重視",
+  "text": "クルマ選び中🚗 乗るときはいつも5人そろって、高速に乗ったら何時間も走るよ。クルマ代は月に3万円台、かかっても4万円までかな。貯金はなるべく崩さず月々払って、気に入った一台を何年も大事にしたい。見た瞬間「かわいい！」ってなる顔は譲れない♡",
+  "good": [
+   "sienta",
+   "freed",
+   "fit"
+  ],
+  "votes": {
+   "sienta": 3,
+   "freed": 3,
+   "fit": 2
+  }
+ },
+ {
+  "id": 22,
+  "split": "dev",
+  "slots": {
+   "people": "four",
+   "parking": "low",
+   "budget": "free",
+   "cash": "lump"
+  },
+  "flavor": "釣りが趣味",
+  "text": "クルマに乗るときは、私を入れてだいたい3〜4人。停めるのは機械式とか立体で、車高は1.55mあたりが上限なんだよね。月々いくらかかるかは、家計に余裕があるから気にしてない。借りて月々返すより、買うときに全額払ってすっきりしたい派。趣味は釣りで、仕掛けをいじってるだけでも楽しい。",
+  "good": [
+   "levorg",
+   "corollatouring",
+   "fit",
+   "civic",
+   "golf"
+  ],
+  "votes": {
+   "levorg": 3,
+   "corollatouring": 3,
+   "fit": 3,
+   "civic": 3,
+   "golf": 2
+  }
+ },
+ {
+  "id": 23,
+  "split": "test",
+  "slots": {
+   "parking": "none",
+   "use": "kids",
+   "road": "highway",
+   "skill": "fear",
+   "span": "long",
+   "cash": "flat"
+  },
+  "flavor": "車酔いする家族がいる",
+  "text": "車を置く場所は自前のも借りてるとこもなし。出番は子どもの送り迎えや家族でのお出かけがメインで、高速で遠くまで行くことが多いです。合流は毎回ドキドキだし、家族には車で気分が悪くなる人も。買い替えずに同じ相棒と長く付き合いたいな。税金も車検代もまとめて毎月同じ額にして、面倒な手続きはお任せできると助かります。",
+  "good": [
+   "levorg",
+   "corollatouring",
+   "freed",
+   "noah"
+  ],
+  "votes": {
+   "levorg": 3,
+   "corollatouring": 3,
+   "freed": 3,
+   "noah": 3,
+   "sienta": 1
+  }
+ },
+ {
+  "id": 24,
+  "split": "dev",
+  "slots": {
+   "cash": "monthly"
+  },
+  "flavor": "新しい技術が好き",
+  "text": "クルマ選び中です！ まとまった額を一度に出すより、急な出費に備えて貯金はキープしつつ、毎月少しずつ払うほうが気がラク。スマホに新機能が来るとすぐ試すタイプなので、クルマの新しい機能の話を聞くとついワクワクします。",
+  "good": [
+   "model3",
+   "sakura",
+   "prius",
+   "leaf"
+  ],
+  "votes": {
+   "model3": 3,
+   "sakura": 3,
+   "prius": 3,
+   "spacia": 1,
+   "leaf": 2
+  }
+ },
+ {
+  "id": 25,
+  "split": "test",
+  "slots": {
+   "parking": "none",
+   "road": "suburb",
+   "skill": "love",
+   "span": "short"
+  },
+  "flavor": "初めての車",
+  "text": "初のマイカー選び、そろそろ始めます！ 家に車を置けるスペースはなくて、近所の月極もまだ契約してません。ハンドルを握るのが好きで、よく走るのは街を抜けた先の、信号が少なくて見通しのいい道。気持ちよく走れる一台に出会いたいな。４年くらい乗ったら、次はまた新しいクルマに替えたいです。",
+  "good": [
+   "roadster",
+   "gr86",
+   "swift",
+   "none",
+   "civic"
+  ],
+  "votes": {
+   "roadster": 3,
+   "gr86": 3,
+   "swift": 3,
+   "none": 3,
+   "civic": 3
+  }
+ },
+ {
+  "id": 26,
+  "split": "dev",
+  "slots": {
+   "people": "six",
+   "use": "outdoor",
+   "budget": "free",
+   "skill": "love",
+   "span": "short",
+   "cash": "flat"
+  },
+  "flavor": "新しい技術が好き",
+  "text": "クルマの出番はキャンプやスキーの遠征がほとんど。仲間と7人で出かける日もあるし、ハンドルは自分が握りたい派。加速や曲がるときの感覚も楽しみたい！月々の予算にはかなり余裕あり。税金も車検も月々の引き落としにまとめて、手続きはお任せしたいな。新しい運転支援とかはすぐ試したくなるし、4年くらいで次の相棒に替えるつもり。",
+  "good": [
+   "delicad5",
+   "lc250",
+   "alphard",
+   "noah"
+  ],
+  "votes": {
+   "delicad5": 3,
+   "lc250": 3,
+   "alphard": 3,
+   "noah": 3
+  }
+ },
+ {
+  "id": 27,
+  "split": "test",
+  "slots": {
+   "parking": "none",
+   "budget": "b4",
+   "road": "highway",
+   "span": "short",
+   "cash": "monthly"
+  },
+  "flavor": "新しい技術が好き",
+  "text": "うちには車を置く場所がなくて、近所の月極もまだ契約してない。車に回せるのは月3万、頑張っても4万円かな。高速に乗ると何時間も走ることが多いし、3〜5年たったら次の一台に替えたい。貯金は手元に置いときたいから、まとまった額を出すより月々払うほうが気楽。新しい運転支援が出ると、つい動画でチェックしちゃう。",
+  "good": [
+   "yaris",
+   "fit",
+   "swift"
+  ],
+  "votes": {
+   "yaris": 3,
+   "fit": 3,
+   "swift": 3,
+   "corollatouring": 1
+  }
+ },
+ {
+  "id": 28,
+  "split": "dev",
+  "slots": {
+   "parking": "ok",
+   "use": "work",
+   "road": "snow",
+   "cash": "lump"
+  },
+  "flavor": "楽器を運ぶ",
+  "text": "うちは一軒家で、車は庭先の屋根なしスペースへ。上に何もないから背の高さは気にしなくていいんだよね。出番は畑仕事がいちばん多くて、肥料や収穫かごを積んで、雪の残る峠や砂利の農道をしょっちゅう通る。練習の日はギターも積むよ。買うならお金は借りず、貯めた分でその場で払い切るほうが気楽かな。",
+  "good": [
+   "hijet",
+   "nvan",
+   "jimny",
+   "delicamini",
+   "hustler"
+  ],
+  "votes": {
+   "hijet": 3,
+   "nvan": 3,
+   "jimny": 3,
+   "delicamini": 2,
+   "hustler": 3,
+   "forester": 1
+  }
+ },
+ {
+  "id": 29,
+  "split": "test",
+  "slots": {
+   "parking": "none",
+   "use": "kids",
+   "road": "city",
+   "span": "short"
+  },
+  "flavor": "燃費を気にする",
+  "text": "うちには車を置くスペースがなくて、月極もまだ契約してません。車の出番は、子どもの習い事や家族の送り迎え、休みの日に家族で出かけるときが中心。駅前や、すれ違うのに気をつかう路地をよく通るし、ガソリンがどれくらい減るかも気になります。4年くらい乗ったら、次は新しい車に替えたいな。",
+  "good": [
+   "spacia",
+   "nbox",
+   "sienta",
+   "fit",
+   "freed"
+  ],
+  "votes": {
+   "spacia": 3,
+   "nbox": 3,
+   "sienta": 3,
+   "fit": 3,
+   "freed": 2,
+   "roomy": 1
+  }
+ },
+ {
+  "id": 30,
+  "split": "dev",
+  "slots": {
+   "road": "suburb",
+   "skill": "fear",
+   "cash": "monthly"
+  },
+  "flavor": "転勤が多い",
+  "text": "ハンドルを握るのはどうも得意じゃなくて、街なかの車線変更はいまだにドキドキ。走るのは街を抜けた先の、信号が少なくて道幅に余裕のある道が多いです。仕事で赴任先がよく変わるし、貯金を一気に減らすより、月ごとに少しずつ払うほうが気がラクかな。",
+  "good": [
+   "fit",
+   "yaris",
+   "swift",
+   "raize",
+   "yariscross"
+  ],
+  "votes": {
+   "fit": 3,
+   "yaris": 3,
+   "swift": 3,
+   "raize": 3,
+   "yariscross": 2
+  }
+ },
+ {
+  "id": 31,
+  "split": "test",
+  "slots": {
+   "people": "four",
+   "skill": "love"
+  },
+  "flavor": "昔シビックに乗っていた",
+  "text": "クルマに乗るときは、自分のほかに2人か3人いるのがいつもの感じ。誰がハンドル握る？ってなったら、つい「自分が！」って言っちゃいます。昔はシビックに乗ってて、今もアクセルを踏んだときのクルマの反応を味わうのが好きです。",
+  "good": [
+   "civic",
+   "levorg",
+   "golf",
+   "swift",
+   "model3"
+  ],
+  "votes": {
+   "civic": 3,
+   "levorg": 3,
+   "golf": 3,
+   "swift": 3,
+   "model3": 3
+  }
+ },
+ {
+  "id": 32,
+  "split": "dev",
+  "slots": {
+   "people": "four",
+   "parking": "low",
+   "road": "highway",
+   "span": "long"
+  },
+  "flavor": "転勤が多い",
+  "text": "転勤のたびに引っ越し先で駐車場探し。今も立駐の昇降パレットに停めてて、入るのは背丈1m55くらいまで。出かけるときはだいたい3人、もうひとり加わって4人のことも。高速に乗って何時間も走ることが多いし、買ったら引っ越しを何度か挟んでも、手入れしながら同じ一台に乗っていたいな。",
+  "good": [
+   "corollatouring",
+   "levorg",
+   "fit",
+   "civic",
+   "golf"
+  ],
+  "votes": {
+   "corollatouring": 3,
+   "levorg": 3,
+   "fit": 3,
+   "civic": 3,
+   "golf": 2,
+   "prius": 1
+  }
+ },
+ {
+  "id": 33,
+  "split": "test",
+  "slots": {
+   "use": "kids",
+   "road": "suburb",
+   "skill": "love",
+   "cash": "lump"
+  },
+  "flavor": "親の通院に付き添う",
+  "text": "クルマの出番は、子どもの習い事や家族の送り迎え、休みの日のお出かけがメイン。親の通院に付き添う日にも使います。街を抜けた先の流れのいい道を走ることが多くて、ハンドルを握る時間そのものが楽しみ。買うなら、あとに支払いを残さず、その場でぜんぶ済ませるほうが気がラクです。",
+  "good": [
+   "freed",
+   "sienta",
+   "fit",
+   "civic"
+  ],
+  "votes": {
+   "freed": 3,
+   "sienta": 3,
+   "fit": 3,
+   "civic": 3,
+   "swift": 1,
+   "vezel": 1,
+   "corollatouring": 1
+  }
+ },
+ {
+  "id": 34,
+  "split": "dev",
+  "slots": {
+   "span": "long"
+  },
+  "flavor": "車酔いする家族がいる",
+  "text": "クルマを選ぶなら、次に迎える一台とは、何度も車検を通しながら付き合っていきたいな。家族に、揺れが続くと窓の外を見ながら「ちょっと気持ち悪くなってきた」って言う人がいるので、乗り心地は気にしてます。",
+  "good": [
+   "corollatouring",
+   "crosstrek",
+   "fit",
+   "harrier",
+   "levorg",
+   "alphard"
+  ],
+  "votes": {
+   "corollatouring": 3,
+   "crosstrek": 3,
+   "fit": 2,
+   "harrier": 2,
+   "levorg": 2,
+   "forester": 1,
+   "alphard": 2
+  }
+ },
+ {
+  "id": 35,
+  "split": "test",
+  "slots": {
+   "people": "five",
+   "use": "kids",
+   "skill": "love",
+   "cash": "lump"
+  },
+  "flavor": "燃費を気にする",
+  "text": "うちはいつも家族5人そろって乗ります。出番が多いのは子どもの習い事や家族の送り迎え、あとはみんなでお出かけするとき。ハンドルを握るのが好きで、移動そのものも楽しみたい派です。買うなら分割じゃなく、手元のお金でスパッと一括。給油のたびに、1リットルでどれだけ走れたかもつい見ちゃいます。",
+  "good": [
+   "sienta",
+   "freed",
+   "noah",
+   "civic",
+   "fit"
+  ],
+  "votes": {
+   "sienta": 3,
+   "freed": 3,
+   "noah": 3,
+   "civic": 3,
+   "fit": 2
+  }
+ },
+ {
+  "id": 36,
+  "split": "dev",
+  "slots": {
+   "parking": "low",
+   "use": "rare",
+   "skill": "fear",
+   "span": "short",
+   "cash": "flat"
+  },
+  "flavor": "DIYが好き",
+  "text": "うちの立体駐車場、車高はだいたい1,550mmまで。鍵を手に取るのも月にせいぜい数回で、いざハンドルを握るとまだ緊張するんだよね。４年くらいで次の新車に替えたいし、税金も車検代も毎月の引き落としにまとめて、書類まわりはお任せできたら楽。休みの日に棚を作ったり、ちょっとしたものを直したりするのは好き！",
+  "good": [
+   "fit",
+   "miraes",
+   "yaris",
+   "swift"
+  ],
+  "votes": {
+   "fit": 3,
+   "miraes": 3,
+   "yaris": 3,
+   "swift": 3
+  }
+ },
+ {
+  "id": 37,
+  "split": "test",
+  "slots": {
+   "people": "six",
+   "parking": "ok",
+   "road": "snow",
+   "span": "short",
+   "cash": "monthly"
+  },
+  "flavor": "見た目のかわいさ重視",
+  "text": "親やきょうだいも一緒だと、車に乗るのは7人になることも。うちの駐車スペースは屋根なしで、背の高さは気にしなくてOK。雪が積もる峠や砂利道もよく通るよ。4年くらいで次の相棒に替えたいし、貯金を崩すより月々払うほうが気楽。見た瞬間に「かわいい！」って思えるかはかなり大事♡",
+  "good": [
+   "delicad5",
+   "sienta",
+   "lc250",
+   "noah"
+  ],
+  "votes": {
+   "delicad5": 3,
+   "sienta": 3,
+   "lc250": 3,
+   "noah": 3
+  }
+ },
+ {
+  "id": 38,
+  "split": "dev",
+  "slots": {
+   "people": "six",
+   "road": "highway",
+   "span": "short"
+  },
+  "flavor": "車酔いする家族がいる",
+  "text": "家族に祖父母も加わると、車内が7人でにぎやかになることも。遠出は高速に乗って片道3時間くらい走ることが多いです。うちには揺れで気分が悪くなる子がいるので、途中のサービスエリアでひと休み。次の一台も、4年くらいしたらその頃の暮らしに合わせて選び直したいな。",
+  "good": [
+   "noah",
+   "alphard",
+   "freed"
+  ],
+  "votes": {
+   "noah": 3,
+   "alphard": 3,
+   "freed": 3,
+   "delicad5": 1,
+   "sienta": 1
+  }
+ },
+ {
+  "id": 39,
+  "split": "test",
+  "slots": {
+   "parking": "none",
+   "use": "rare",
+   "budget": "free",
+   "road": "highway",
+   "skill": "normal"
+  },
+  "flavor": "子どもが独立した",
+  "text": "子どもが独立してから、クルマの出番は多くてもひと月に数えるほど。出かけるときは高速に乗って県をいくつかまたぐことが多いです。うちにクルマを置く場所はないし、月極も契約してません。クルマ代で毎月の家計が窮屈になる心配はないかな。ハンドルを握ること自体より、目的地に着ければそれで十分って感じです。",
+  "good": [
+   "corollatouring",
+   "prius"
+  ],
+  "votes": {
+   "corollatouring": 3,
+   "prius": 3,
+   "golf": 1
+  }
+ },
+ {
+  "id": 40,
+  "split": "dev",
+  "slots": {
+   "people": "four",
+   "budget": "b7",
+   "span": "short",
+   "cash": "monthly"
+  },
+  "flavor": "楽器を運ぶ",
+  "text": "車選び中です！ 乗るときは私を入れてだいたい3人、多いと4人。楽器もケースごと積めると助かるな。車に回せるのはひと月5万〜7万円が上限かな。貯金はなるべく崩さず、月ごとに払うほうが気がラク。3年、長くても5年くらいで次の車に替えるつもりです。",
+  "good": [
+   "sienta",
+   "roomy",
+   "freed",
+   "fit",
+   "nbox"
+  ],
+  "votes": {
+   "sienta": 3,
+   "roomy": 3,
+   "freed": 3,
+   "fit": 3,
+   "nbox": 2,
+   "corollatouring": 1
+  }
+ },
+ {
+  "id": 41,
+  "split": "test",
+  "slots": {
+   "use": "drive",
+   "span": "long",
+   "cash": "monthly"
+  },
+  "flavor": "転勤が多い",
+  "text": "休みの日は、用事がなくても「ちょっとひとっ走りしてこようかな」って出かけるのがいちばん多いです。仕事で引っ越しがちだけど、クルマは引っ越し先にも連れていって、何年も付き合っていきたい派。買うときは貯金を一気に減らすより、毎月少しずつ払うほうが気がラクかな。",
+  "good": [
+   "roadster",
+   "swift",
+   "none",
+   "gr86",
+   "civic"
+  ],
+  "votes": {
+   "roadster": 3,
+   "swift": 3,
+   "none": 3,
+   "gr86": 3,
+   "civic": 2
+  }
+ },
+ {
+  "id": 42,
+  "split": "dev",
+  "slots": {
+   "parking": "low",
+   "road": "highway",
+   "skill": "fear",
+   "span": "long"
+  },
+  "flavor": "昔シビックに乗っていた",
+  "text": "昔はシビックに乗ってました。駐車先は機械式や立体が多くて、「車高1,550mmまで」の表示はつい確認しちゃいます。高速に乗ると何時間も走ることが多いけど、合流のたびにまだ肩に力が入るんですよね。次に迎える一台も、しっかり手入れしながら何年も付き合っていきたいです。",
+  "good": [
+   "civic",
+   "levorg",
+   "corollatouring",
+   "prius",
+   "golf"
+  ],
+  "votes": {
+   "civic": 3,
+   "levorg": 3,
+   "corollatouring": 3,
+   "prius": 3,
+   "golf": 3
+  }
+ },
+ {
+  "id": 43,
+  "split": "test",
+  "slots": {
+   "use": "daily",
+   "skill": "fear"
+  },
+  "flavor": "車酔いする家族がいる",
+  "text": "クルマの出番は、仕事に行く朝や夕飯の食材を買いに行くときがほとんど。ハンドルを握ると今でもちょっと肩に力が入っちゃうし、家族にクルマに乗ると気分が悪くなりやすい人もいるので、そのあたりも考えながら選びたいな。",
+  "good": [
+   "fit",
+   "swift",
+   "none",
+   "canbus",
+   "nbox"
+  ],
+  "votes": {
+   "fit": 3,
+   "swift": 3,
+   "none": 2,
+   "canbus": 2,
+   "nbox": 2
+  }
+ },
+ {
+  "id": 44,
+  "split": "dev",
+  "slots": {
+   "use": "rare",
+   "road": "highway",
+   "skill": "love",
+   "cash": "lump"
+  },
+  "flavor": "子どもが独立した",
+  "text": "子どもが独立してから、ハンドルを握るのはひと月にせいぜい２、３回。出かけるとなると、だいたい高速に乗って遠くまで足を延ばします。目的地も楽しみだけど、実は自分で走らせてる時間がいちばん好き。買うなら、あとに支払いを残さず、その場で全部済ませたい派です。",
+  "good": [
+   "roadster",
+   "gr86",
+   "levorg",
+   "civic"
+  ],
+  "votes": {
+   "roadster": 3,
+   "gr86": 3,
+   "levorg": 3,
+   "civic": 3,
+   "swift": 1,
+   "golf": 1
+  }
+ },
+ {
+  "id": 45,
+  "split": "test",
+  "slots": {
+   "parking": "none",
+   "use": "work"
+  },
+  "flavor": "自転車レースに出る",
+  "text": "クルマの出番は、仕事の道具を積んだり、畑で使う資材や採れた野菜を運んだりするときがほとんど。趣味は自転車で、大会にも選手として出てます。停める場所は、うちにはクルマを置けるスペースがなくて、月極なんかも契約してないです。",
+  "good": [
+   "nvan",
+   "hijet",
+   "probox"
+  ],
+  "votes": {
+   "nvan": 3,
+   "hijet": 3,
+   "probox": 3,
+   "hiace": 1
+  }
+ },
+ {
+  "id": 46,
+  "split": "dev",
+  "slots": {
+   "people": "two",
+   "use": "work",
+   "budget": "b4",
+   "skill": "normal",
+   "cash": "flat"
+  },
+  "flavor": "新しい技術が好き",
+  "text": "クルマはいつもふたりで乗ってます。出番は仕事に行くときや畑の作業、荷物を運ぶときがほとんど。走りは気にしないし、目的地に着ければ十分だけど、新しい機能はつい試したくなります。月の出費は3〜4万円くらいまで。税金も車検代もまとめて毎月同じ額にして、手続きはおまかせできると気がラクです。",
+  "good": [
+   "hijet",
+   "nvan",
+   "probox",
+   "hustler"
+  ],
+  "votes": {
+   "hijet": 3,
+   "nvan": 3,
+   "probox": 3,
+   "spacia": 1,
+   "nbox": 1,
+   "hustler": 2
+  }
+ },
+ {
+  "id": 47,
+  "split": "test",
+  "slots": {
+   "people": "six",
+   "parking": "ok",
+   "use": "outdoor",
+   "road": "city",
+   "skill": "love",
+   "cash": "monthly"
+  },
+  "flavor": "見た目のかわいさ重視",
+  "text": "友だちや家族で出かけると、私も入れて６人を超えることがあるよ。出番は釣りやキャンプで県外まで足を延ばす日がいちばん多め。普段よく通るのは商店街の細い路地。家の駐車スペースは屋根なしで、ハンドルを握って曲がる感覚も好き。貯金は崩さず月々引き落としが気楽かな。見た目は、目が合うたびに「かわいい！」って思えるのが大事。",
+  "good": [
+   "sienta",
+   "freed",
+   "noah",
+   "delicad5"
+  ],
+  "votes": {
+   "sienta": 3,
+   "freed": 3,
+   "noah": 3,
+   "delicad5": 2
+  }
+ },
+ {
+  "id": 48,
+  "split": "dev",
+  "slots": {
+   "parking": "low",
+   "use": "work",
+   "budget": "free",
+   "road": "suburb",
+   "skill": "love",
+   "span": "long",
+   "cash": "monthly"
+  },
+  "flavor": "昔シビックに乗っていた",
+  "text": "駐車場が機械式で、背は1550mmくらいまで。普段は仕事や畑の作業で、道具や荷物を積むことが多いです。郊外や田舎の流れのいい道を走るのが好きで、昔乗ってたシビックを思い出すなあ。月々の予算には余裕があるし、手元の貯金は残して分割にするつもり。次も気に入った一台を長く大事に乗りたいです。",
+  "good": [
+   "civic",
+   "levorg",
+   "corollatouring",
+   "probox",
+   "fit"
+  ],
+  "votes": {
+   "civic": 3,
+   "levorg": 3,
+   "corollatouring": 3,
+   "probox": 3,
+   "fit": 3
+  }
+ },
+ {
+  "id": 49,
+  "split": "test",
+  "slots": {
+   "people": "one",
+   "use": "drive",
+   "budget": "free"
+  },
+  "flavor": "犬を飼っている",
+  "text": "助手席はだいたい空席。クルマを出すのは、用事を済ませるときより、ハンドルを握ること自体がその日のメインってときが多いです。月々のクルマ代は家計に余裕があるので、選ぶときには気にしてません。うちには犬が一匹います🐶",
+  "good": [
+   "roadster",
+   "gr86",
+   "civic",
+   "fairladyz",
+   "levorg"
+  ],
+  "votes": {
+   "roadster": 3,
+   "gr86": 3,
+   "civic": 3,
+   "fairladyz": 3,
+   "levorg": 3
+  }
+ },
+ {
+  "id": 50,
+  "split": "dev",
+  "slots": {
+   "parking": "low",
+   "use": "outdoor"
+  },
+  "flavor": "見た目のかわいさ重視",
+  "text": "駐車場はパレットが上下する立体タイプで、全高1550mmくらいまでしか入らないんだよね。クルマの出番は、テントや釣り竿、スキー板を積んで遠出したり、ちょっと足を延ばして温泉に泊まりに行ったりするときがほとんど。見た目は、停めたあとについ振り返って「やっぱかわいいな〜」って思えるのがいちばん大事。",
+  "good": [
+   "none",
+   "fit",
+   "levorg",
+   "corollatouring"
+  ],
+  "votes": {
+   "none": 3,
+   "fit": 3,
+   "levorg": 3,
+   "corollatouring": 3,
+   "golf": 1
+  }
+ },
+ {
+  "id": 51,
+  "split": "test",
+  "slots": {
+   "parking": "low",
+   "road": "highway",
+   "skill": "fear",
+   "span": "short"
+  },
+  "flavor": "犬を飼っている",
+  "text": "駐車場は機械式で、全高1,550mmくらいまでしか入らないんだよね。走るときは高速で何時間も移動することが多いけど、合流のたびに肩に力が入るくらい運転は得意じゃなくて。うちには犬もいます。次のクルマは4年くらい乗ったら買い替えるつもりです。",
+  "good": [
+   "corollatouring",
+   "levorg",
+   "fit",
+   "prius",
+   "golf"
+  ],
+  "votes": {
+   "corollatouring": 3,
+   "levorg": 3,
+   "fit": 3,
+   "prius": 2,
+   "golf": 2,
+   "civic": 1
+  }
+ },
+ {
+  "id": 52,
+  "split": "dev",
+  "slots": {
+   "people": "one",
+   "use": "daily",
+   "road": "snow",
+   "skill": "love",
+   "span": "short"
+  },
+  "flavor": "車酔いする家族がいる",
+  "text": "平日はひとりで職場へ、帰りにスーパーへ寄るのがいつものパターン。助手席はだいたい空いてます。雪が積もった朝も峠を越えるし、砂利道もしょっちゅう。ハンドルを握るのが好きで、つい遠回りしたくなる派です。たまに乗せる家族はカーブが続くと気分が悪くなりがち。次は4年くらいで新しい相棒にバトンタッチかな。",
+  "good": [
+   "crosstrek",
+   "yariscross",
+   "forester",
+   "levorg"
+  ],
+  "votes": {
+   "crosstrek": 3,
+   "yariscross": 3,
+   "forester": 3,
+   "levorg": 2,
+   "vezel": 1
+  }
+ },
+ {
+  "id": 53,
+  "split": "test",
+  "slots": {
+   "parking": "none",
+   "skill": "love",
+   "span": "short"
+  },
+  "flavor": "子どもが独立した",
+  "text": "子どもが巣立ってひと段落。うちには車を置けるスペースがなくて、よそに停める場所も契約してないんだよね。でもハンドルを握るとやっぱり気分が上がるし、次も運転そのものを楽しみたいな。次に迎える一台は、４年くらい経ったらまた別の新車にバトンタッチするつもり。",
+  "good": [
+   "roadster",
+   "gr86",
+   "swift",
+   "none"
+  ],
+  "votes": {
+   "roadster": 3,
+   "gr86": 3,
+   "swift": 3,
+   "none": 3,
+   "civic": 1
+  }
+ },
+ {
+  "id": 54,
+  "split": "dev",
+  "slots": {
+   "parking": "low",
+   "road": "highway",
+   "span": "short",
+   "cash": "lump"
+  },
+  "flavor": "昔スポーツカーに憧れた",
+  "text": "うちの駐車場、パレットに載せるタイプで、全高は1,550mmくらいが上限。走るときは高速に乗って、途中でサービスエリアに寄りながら何百キロか走ることが多いです。クルマは3〜5年くらいで次に替えたいし、支払いは後に残さず納車のときに一度で済ませたい派。昔はスポーツカーの雑誌を眺めては、いつか乗れたらなあって思ってました。",
+  "good": [
+   "levorg",
+   "civic",
+   "gr86",
+   "prius",
+   "fairladyz"
+  ],
+  "votes": {
+   "levorg": 3,
+   "civic": 3,
+   "gr86": 3,
+   "prius": 3,
+   "fairladyz": 3
+  }
+ },
+ {
+  "id": 55,
+  "split": "test",
+  "slots": {
+   "people": "one",
+   "parking": "none",
+   "budget": "free",
+   "road": "highway",
+   "span": "long"
+  },
+  "flavor": "昔スポーツカーに憧れた",
+  "text": "助手席はだいたい空っぽで、高速に乗ると県をいくつもまたぐくらい距離を走る。家にクルマを置く場所はなくて、月極も契約してない。毎月のクルマ代は家計に余裕があるし、上限を決めずに考えてる。選んだ一台は何度も車検を通して付き合いたいな。昔はスポーツカーのポスターを部屋に貼ってたっけ。",
+  "good": [
+   "fairladyz",
+   "gr86",
+   "levorg",
+   "civic",
+   "roadster"
+  ],
+  "votes": {
+   "fairladyz": 3,
+   "gr86": 3,
+   "levorg": 2,
+   "civic": 3,
+   "roadster": 3,
+   "prius": 1
+  }
+ },
+ {
+  "id": 56,
+  "split": "dev",
+  "slots": {
+   "people": "six",
+   "use": "daily",
+   "budget": "b7",
+   "skill": "normal",
+   "span": "short"
+  },
+  "flavor": "楽器を運ぶ",
+  "text": "車はほぼ毎日、仕事に行ったり帰りにスーパーに寄ったりするのに使ってます。たまに楽器を積んで練習に行くし、私も入れて6人以上で出かける日も。走りを楽しむより、用事が済めばそれで満足かな。車にかけるお金は月5万〜7万円に収めたいし、今度も4年くらいしたら次の車に替えたいです。",
+  "good": [
+   "sienta",
+   "freed",
+   "noah"
+  ],
+  "votes": {
+   "sienta": 3,
+   "freed": 3,
+   "noah": 3
+  }
+ },
+ {
+  "id": 57,
+  "split": "test",
+  "slots": {
+   "people": "two",
+   "skill": "love",
+   "span": "long"
+  },
+  "flavor": "昔シビックに乗っていた",
+  "text": "クルマに乗るときは、いつもふたり。ハンドルを握るのは私の楽しみで、思いどおりにスッと動いてくれると、それだけでうれしくなります。昔はシビックに乗ってました。次の相棒も、何度も車検を迎えるくらい長く付き合っていけたらいいな。",
+  "good": [
+   "roadster",
+   "civic",
+   "gr86",
+   "swift",
+   "none"
+  ],
+  "votes": {
+   "roadster": 3,
+   "civic": 3,
+   "gr86": 3,
+   "swift": 3,
+   "none": 3
+  }
+ },
+ {
+  "id": 58,
+  "split": "dev",
+  "slots": {
+   "people": "four",
+   "budget": "b7",
+   "road": "city",
+   "cash": "monthly"
+  },
+  "flavor": "昔シビックに乗っていた",
+  "text": "昔はシビックに乗ってました。今は私を入れてだいたい3人、もうひとり加わって4人って感じ。街の中を走ることが多くて、すれ違うときにちょっと気をつかう細い道もよく通ります。貯金はなるべく崩さず、クルマ代は毎月5万円前後、上がっても7万円に収まると気がラクかな。",
+  "good": [
+   "nbox",
+   "spacia",
+   "roomy",
+   "fit"
+  ],
+  "votes": {
+   "nbox": 3,
+   "spacia": 3,
+   "roomy": 3,
+   "fit": 3,
+   "canbus": 1,
+   "swift": 1,
+   "raize": 1
+  }
+ },
+ {
+  "id": 59,
+  "split": "test",
+  "slots": {
+   "parking": "low",
+   "road": "snow",
+   "skill": "normal"
+  },
+  "flavor": "DIYが好き",
+  "text": "駐車場はパレットに載せて入れるタイプで、高さは1550mmくらいまで。雪が積もった道や峠のカーブ、舗装が途切れて砂利になる道をよく通ります。ハンドルを握ること自体にこだわりはなくて、目的地に着ければそれで十分。休みの日に棚を作ったり、家のちょっとした不具合を自分で直したりするのは好きです。",
+  "good": [
+   "probox",
+   "levorg",
+   "fit",
+   "corollatouring"
+  ],
+  "votes": {
+   "probox": 3,
+   "levorg": 3,
+   "fit": 3,
+   "corollatouring": 2,
+   "yaris": 1
+  }
+ },
+ {
+  "id": 60,
+  "split": "dev",
+  "slots": {
+   "parking": "none",
+   "use": "rare",
+   "budget": "free",
+   "road": "suburb",
+   "skill": "fear",
+   "span": "short",
+   "cash": "monthly"
+  },
+  "flavor": "新しい技術が好き",
+  "text": "うちには車を置く場所がなくて、月極も契約してません。乗るとしても月にせいぜい2、3回。郊外の広くて走りやすい道がメインだけど、ハンドルを握るとやっぱり緊張します。毎月の車代で家計が窮屈になる心配はないけど、貯金は崩さず月払いにしたいな。新しい機能が出るとつい試したくなるし、4年くらいで次のクルマに乗り換えたいです。",
+  "good": [
+   "fit",
+   "yaris",
+   "raize"
+  ],
+  "votes": {
+   "fit": 3,
+   "yaris": 3,
+   "nbox": 1,
+   "swift": 1,
+   "raize": 2
+  }
+ },
+ {
+  "id": 61,
+  "split": "test",
+  "slots": {
+   "budget": "b4",
+   "road": "snow",
+   "skill": "fear",
+   "span": "long",
+   "cash": "monthly"
+  },
+  "flavor": "見た目のかわいさ重視",
+  "text": "雪の積もった道や山のくねくね道、砂利道を走ることがよくあります。ハンドルを握るとまだ肩に力が入っちゃうけど、見た瞬間「かわいい！」って思える一台を、手入れしながら何年も大事に乗りたいな。貯金はなるべく崩さず、月々払う形で。クルマに回せるのはひと月３〜４万円くらいが上限です。",
+  "good": [
+   "hustler",
+   "delicamini",
+   "jimny"
+  ],
+  "votes": {
+   "hustler": 3,
+   "delicamini": 3,
+   "jimny": 3,
+   "raize": 1,
+   "canbus": 1
+  }
+ },
+ {
+  "id": 62,
+  "split": "dev",
+  "slots": {
+   "budget": "b7",
+   "road": "suburb",
+   "skill": "normal",
+   "span": "long",
+   "cash": "lump"
+  },
+  "flavor": "スノーボードに通う",
+  "text": "街なかより、郊外や地方の流れのいい道を走ることが多め。冬はスノボに通ってます。ハンドルを握ること自体に思い入れはなくて、行きたいところに行ければ満足。車に回せるのはひと月5〜7万円が上限かな。買うなら分割じゃなく手元のお金で一度に払って、買い替えずに何年も付き合いたいです。",
+  "good": [
+   "yariscross",
+   "crosstrek",
+   "raize",
+   "corollatouring",
+   "fit"
+  ],
+  "votes": {
+   "yariscross": 3,
+   "crosstrek": 3,
+   "raize": 3,
+   "hustler": 1,
+   "corollatouring": 3,
+   "fit": 2
+  }
+ },
+ {
+  "id": 63,
+  "split": "test",
+  "slots": {
+   "people": "four",
+   "parking": "ok",
+   "budget": "b7",
+   "span": "long"
+  },
+  "flavor": "昔スポーツカーに憧れた",
+  "text": "うちはクルマに乗るとき、だいたい3人で、全員そろうと4人。家の駐車スペースは屋根がないから、背の高さは気にしなくてよさそう。クルマに回せるのは月5万〜7万円くらいかな。買ったら何年も付き合っていきたい派。昔はスポーツカーの写真を眺めては「いつかは」って思ってたな〜。",
+  "good": [
+   "swift",
+   "civic",
+   "fit",
+   "corollatouring",
+   "levorg"
+  ],
+  "votes": {
+   "swift": 3,
+   "civic": 3,
+   "fit": 3,
+   "corollatouring": 2,
+   "levorg": 2,
+   "vezel": 1,
+   "prius": 1
+  }
+ },
+ {
+  "id": 64,
+  "split": "dev",
+  "slots": {
+   "people": "two",
+   "parking": "ok",
+   "use": "daily",
+   "skill": "love",
+   "span": "long",
+   "cash": "flat"
+  },
+  "flavor": "楽器を運ぶ",
+  "text": "クルマはいつも相方とふたり。ほぼ毎日、仕事に行ったりスーパーに寄ったり、練習の日は楽器も積みます。家の駐車スペースは屋根なしで、背の高さは気にしなくてOK。移動だけじゃなくハンドル握る時間も好きだし、迎えた一台とは長い付き合いにしたいな。税金も車検も毎回同じ引き落としにまとめて、手続きごとお任せできると気がラク。",
+  "good": [
+   "civic",
+   "swift",
+   "corollatouring",
+   "levorg",
+   "fit"
+  ],
+  "votes": {
+   "civic": 3,
+   "swift": 3,
+   "corollatouring": 3,
+   "levorg": 2,
+   "fit": 3,
+   "none": 1
+  }
+ },
+ {
+  "id": 65,
+  "split": "test",
+  "slots": {
+   "people": "five",
+   "parking": "low",
+   "budget": "b7",
+   "road": "city",
+   "skill": "fear",
+   "cash": "lump"
+  },
+  "flavor": "燃費を気にする",
+  "text": "乗るときはいつも5人。停めるのは機械式か立体で、高さはだいたい1,550mmまで。街なかの細い道をよく通るんだけど、すれ違うたびに肩に力が入っちゃう。クルマ代は月5〜7万円くらいに収めたいし、買うときは借りずに一括で済ませたい派。ガソリン1Lで何キロ走れるかもつい見ちゃう。",
+  "good": [
+   "fit",
+   "swift",
+   "corollatouring"
+  ],
+  "votes": {
+   "fit": 3,
+   "swift": 3,
+   "corollatouring": 3,
+   "probox": 1,
+   "prius": 1
+  }
+ },
+ {
+  "id": 66,
+  "split": "dev",
+  "slots": {
+   "parking": "none",
+   "budget": "free",
+   "span": "short"
+  },
+  "flavor": "犬を飼っている",
+  "text": "うちにはクルマを置けるスペースがなくて、近所の月極もまだ契約してません。毎月のクルマ代は家計に余裕があるし、上限を決めずに考えてます。買ったら次は3〜5年くらいでまた新しい一台を探すつもり。家では犬を飼っていて、今日もソファを占領されてます笑",
+  "good": [
+   "forester",
+   "sienta",
+   "levorg",
+   "fit",
+   "corollatouring"
+  ],
+  "votes": {
+   "forester": 3,
+   "sienta": 2,
+   "levorg": 2,
+   "freed": 1,
+   "fit": 3,
+   "corollatouring": 2,
+   "vezel": 1
+  }
+ },
+ {
+  "id": 67,
+  "split": "test",
+  "slots": {
+   "people": "six",
+   "parking": "ok",
+   "budget": "b7",
+   "road": "suburb",
+   "span": "short",
+   "cash": "flat"
+  },
+  "flavor": "新しい技術が好き",
+  "text": "たまに6人、集まると7人で乗ることも。家の前に屋根なしの駐車スペースがあるから、背の高さは気にしなくてOK。街を抜けた先の、信号が少なくて道幅に余裕のある道をよく通るよ。税金も車検もまとめて毎月5〜7万に収めて、手続きもお任せできたら楽だな。3〜5年くらいで次のクルマに替えたいし、新しい機能が出るとつい試したくなる！",
+  "good": [
+   "noah",
+   "freed",
+   "sienta"
+  ],
+  "votes": {
+   "noah": 3,
+   "freed": 3,
+   "sienta": 3
+  }
+ },
+ {
+  "id": 68,
+  "split": "dev",
+  "slots": {
+   "people": "five",
+   "parking": "ok",
+   "use": "kids",
+   "skill": "fear"
+  },
+  "flavor": "初めての車",
+  "text": "わが家の初マイカー選び、始めました！ 出番が多そうなのは子どもの習い事の送り迎えと、休日に家族５人そろって出かけるとき。停めるのは家の敷地内で、屋根もないから高さは気にしなくてよさそう。免許はあるけど、いざ自分がハンドルを握ると思うと今からちょっとドキドキです。",
+  "good": [
+   "sienta",
+   "freed",
+   "roomy",
+   "noah",
+   "fit"
+  ],
+  "votes": {
+   "sienta": 3,
+   "freed": 3,
+   "roomy": 3,
+   "noah": 3,
+   "fit": 3
+  }
+ },
+ {
+  "id": 69,
+  "split": "test",
+  "slots": {
+   "parking": "none",
+   "use": "daily",
+   "road": "suburb",
+   "cash": "lump"
+  },
+  "flavor": "スノーボードに通う",
+  "text": "家に車を置けるスペースがなくて、近所にもまだ月極は契約してません。出番が多いのは、平日の職場への行き帰りやスーパーへの寄り道。普段は街の中心より、郊外や田んぼの間の流れがスムーズな道をよく通ります。冬は板を積んでゲレンデ通い。買うなら分割にはせず、貯めたお金で一度に済ませたい派です。",
+  "good": [
+   "corollatouring",
+   "yariscross",
+   "fit",
+   "hustler",
+   "crosstrek"
+  ],
+  "votes": {
+   "corollatouring": 3,
+   "yariscross": 3,
+   "fit": 2,
+   "levorg": 1,
+   "swift": 1,
+   "hustler": 2,
+   "crosstrek": 2,
+   "probox": 1
+  }
+ },
+ {
+  "id": 70,
+  "split": "dev",
+  "slots": {
+   "people": "six",
+   "use": "daily",
+   "budget": "b7",
+   "skill": "normal"
+  },
+  "flavor": "キャンプが趣味",
+  "text": "平日は仕事に行ったり、帰りにスーパーに寄ったり。クルマの出番は普段の用事がほとんどで、走りの楽しさより、さっと用事を済ませられるほうがありがたい派です。休みはテントを張ってのんびりするのが好きで、仲間と６人、それ以上で乗ることも。クルマに回せるのは月５〜７万くらいまでかな。",
+  "good": [
+   "noah",
+   "freed",
+   "sienta"
+  ],
+  "votes": {
+   "noah": 3,
+   "freed": 3,
+   "sienta": 3
+  }
+ },
+ {
+  "id": 71,
+  "split": "test",
+  "slots": {
+   "road": "snow"
+  },
+  "flavor": "畑を手伝っている",
+  "text": "いまクルマ選び中です。冬は雪が積もった道をよく走るし、カーブが続く峠越えや、タイヤの下で砂利がジャリジャリ鳴るような道もよく通ります。畑の手伝いもしていて、この前は草取りをしてきました。",
+  "good": [
+   "crosstrek",
+   "forester",
+   "jimny"
+  ],
+  "votes": {
+   "crosstrek": 3,
+   "forester": 3,
+   "jimny": 3,
+   "nomade": 1,
+   "yariscross": 1,
+   "hustler": 1,
+   "hijet": 1
+  }
+ },
+ {
+  "id": 72,
+  "split": "dev",
+  "slots": {
+   "people": "four",
+   "parking": "ok",
+   "use": "kids",
+   "road": "highway",
+   "skill": "normal",
+   "span": "long"
+  },
+  "flavor": "昔スポーツカーに憧れた",
+  "text": "普段は子どもの習い事の送り迎えや家族のお出かけがメインで、乗るのはだいたい3人か4人。家の駐車スペースは屋根なしで、車の背の高さは気にしなくて大丈夫。高速に乗って遠くまで行くことも多いです。昔はスポーツカーに憧れたけど、今は目的地に着ければ満足。次の一台も、できるだけ長く付き合っていきたいな。",
+  "good": [
+   "freed",
+   "noah",
+   "sienta",
+   "vezel",
+   "corollatouring"
+  ],
+  "votes": {
+   "freed": 3,
+   "noah": 3,
+   "sienta": 3,
+   "vezel": 3,
+   "corollatouring": 2
+  }
+ },
+ {
+  "id": 73,
+  "split": "test",
+  "slots": {
+   "parking": "none",
+   "use": "daily",
+   "road": "highway",
+   "skill": "fear"
+  },
+  "flavor": "犬を飼っている",
+  "text": "クルマの出番は、なんだかんだ仕事に行く朝と、帰りにスーパーへ寄るときがいちばん多そう。うちには車を置ける場所がなくて、月極も契約してません。走るとなると高速に乗って何時間も移動することが多いのに、合流はいまだに手に汗かきます。家に帰ると、うちのワンコがしっぽ振って待ってます🐶",
+  "good": [
+   "corollatouring",
+   "fit",
+   "levorg",
+   "golf"
+  ],
+  "votes": {
+   "corollatouring": 3,
+   "fit": 3,
+   "levorg": 2,
+   "prius": 1,
+   "golf": 2,
+   "yariscross": 1
+  }
+ },
+ {
+  "id": 74,
+  "split": "dev",
+  "slots": {
+   "people": "six",
+   "parking": "none",
+   "use": "drive",
+   "span": "long",
+   "cash": "monthly"
+  },
+  "flavor": "犬を飼っている",
+  "text": "たまに家族や友だちが集まると、私も入れて６人を超えることも。犬も飼ってます。自宅に車を置くスペースはなくて、月極も契約してません。いちばん多い出番は、用事じゃなくて走る時間そのものを味わいに出るとき。迎えた一台は何度も車検を通して付き合いたいし、貯金は手元に置いて、代金は月々に分けるほうが気楽かな。",
+  "good": [
+   "freed",
+   "sienta",
+   "noah"
+  ],
+  "votes": {
+   "freed": 3,
+   "sienta": 3,
+   "noah": 3
+  }
+ },
+ {
+  "id": 75,
+  "split": "test",
+  "slots": {
+   "people": "two",
+   "parking": "low",
+   "use": "work",
+   "road": "snow",
+   "cash": "lump"
+  },
+  "flavor": "初めての車",
+  "text": "今度、人生初のマイカーを買う予定！乗るときはいつもふたり。出番は仕事と畑がほとんどで、道具や荷物を積んで、雪の積もった峠道や砂利道をよく通る。停めるのはパレットに載せるタイプやビルの駐車場で、背はだいたい1.55mまで。月々の返済は抱えず、買うときに一括で済ませたいな。",
+  "good": [
+   "probox",
+   "levorg",
+   "corollatouring",
+   "fit"
+  ],
+  "votes": {
+   "probox": 3,
+   "levorg": 3,
+   "corollatouring": 3,
+   "fit": 3,
+   "yaris": 1
+  }
+ },
+ {
+  "id": 76,
+  "split": "dev",
+  "slots": {
+   "use": "drive",
+   "budget": "free",
+   "skill": "love",
+   "cash": "flat"
+  },
+  "flavor": "スノーボードに通う",
+  "text": "特に用事がなくても、ハンドル握りたいなってクルマを出す日がいちばん多い。走ってる時間そのものが好きなんだよね。冬はスノボにもよく行くよ。クルマ代は月々いくらかで悩まなくていいくらい余裕あり。税金も車検も毎月同じ引き落としにまとまって、面倒な手続きまでお任せできたらラクだな。",
+  "good": [
+   "levorg",
+   "crosstrek",
+   "civic",
+   "forester"
+  ],
+  "votes": {
+   "levorg": 3,
+   "crosstrek": 3,
+   "civic": 3,
+   "forester": 3,
+   "golf": 1
+  }
+ },
+ {
+  "id": 77,
+  "split": "test",
+  "slots": {
+   "people": "six",
+   "cash": "flat"
+  },
+  "flavor": "車酔いする家族がいる",
+  "text": "家族みんなで出かけるときは、私を入れて6人、親も一緒だと7人になることも。家族に揺れですぐ気分が悪くなる子がいるから、乗り心地は気になるな。税金の納付書が届いたり車検の時期が来たりしても、引き落としは毎月同じ額で、書類や予約もお任せできたら気が楽かも。",
+  "good": [
+   "noah",
+   "alphard",
+   "freed",
+   "sienta"
+  ],
+  "votes": {
+   "noah": 3,
+   "alphard": 3,
+   "freed": 3,
+   "sienta": 3
+  }
+ },
+ {
+  "id": 78,
+  "split": "dev",
+  "slots": {
+   "people": "one",
+   "use": "kids",
+   "budget": "b4",
+   "cash": "monthly"
+  },
+  "flavor": "キャンプが趣味",
+  "text": "ふだんは助手席が空いてることがほとんど。出番が多いのは、子どもの習い事のお迎えや家族の送り迎え、みんなでのお出かけかな。休みにはテントを張って焚き火をするのが楽しみ！ クルマ代はひと月３万台、かかっても４万円まで。貯金は崩さず、月ごとに払える形だと安心です。",
+  "good": [
+   "delicamini",
+   "sienta",
+   "spacia",
+   "roomy",
+   "nbox"
+  ],
+  "votes": {
+   "delicamini": 3,
+   "sienta": 3,
+   "spacia": 3,
+   "roomy": 3,
+   "nbox": 3
+  }
+ },
+ {
+  "id": 79,
+  "split": "test",
+  "slots": {
+   "people": "two",
+   "parking": "low",
+   "use": "rare",
+   "skill": "normal",
+   "span": "short",
+   "cash": "flat"
+  },
+  "flavor": "転勤が多い",
+  "text": "クルマに乗るときはいつもふたり。出番は月に何度か、全然乗らない月もあるし、運転は目的地に着ければそれでいい派。停めるのは立体のパレット式で、背丈はだいたい1.55mまで。転勤が多いから、4年くらいで次のクルマに替えられると身軽かな。税金も車検も毎回同じ引き落としにまとめて、書類まわりもお任せできたらラク！",
+  "good": [
+   "miraes",
+   "yaris",
+   "fit",
+   "swift"
+  ],
+  "votes": {
+   "miraes": 3,
+   "yaris": 3,
+   "fit": 3,
+   "swift": 2,
+   "none": 1
+  }
+ },
+ {
+  "id": 80,
+  "split": "dev",
+  "slots": {
+   "people": "five",
+   "parking": "low",
+   "use": "kids",
+   "budget": "b7",
+   "road": "suburb",
+   "span": "long",
+   "cash": "lump"
+  },
+  "flavor": "昔スポーツカーに憧れた",
+  "text": "うちはいつも5人で乗って、出番は子どもの習い事の送り迎えや家族でのお出かけがメイン。郊外や地方の流れのいい道が多いかな。機械式や立体に入れるから、背は1550mmくらいまで。クルマ代は月5〜7万円が上限で、買うなら貯めたお金で一括払いして、同じ一台を長く使いたい。昔はスポーツカーに憧れてたなあ。",
+  "good": [
+   "levorg",
+   "corollatouring",
+   "civic",
+   "fit"
+  ],
+  "votes": {
+   "levorg": 3,
+   "corollatouring": 3,
+   "civic": 3,
+   "fit": 3,
+   "golf": 1
+  }
+ },
+ {
+  "id": 81,
+  "split": "test",
+  "slots": {
+   "span": "long"
+  },
+  "flavor": "昔シビックに乗っていた",
+  "text": "昔はシビックに乗ってました。納車の日の写真を見返すと、今でもちょっと懐かしくなります。次に迎えるクルマも、車検のシールを何度も貼り替えて、気づけばすっかり付き合いの長い相棒になってる、そんな一台だといいな。",
+  "good": [
+   "civic",
+   "lc250"
+  ],
+  "votes": {
+   "civic": 3,
+   "lc250": 3,
+   "corollatouring": 1,
+   "fit": 1
+  }
+ },
+ {
+  "id": 82,
+  "split": "dev",
+  "slots": {},
+  "flavor": "昔シビックに乗っていた",
+  "text": "昔はシビックに乗ってました。クルマを見に行くと、ついエアコンのつまみを回しちゃいます。あのカチッとした感触、地味に気になるんですよね。内装の色も写真と実物じゃけっこう印象が違うし、最後は実物を見て決めたい派です。",
+  "good": [
+   "civic",
+   "vezel",
+   "fit",
+   "none"
+  ],
+  "votes": {
+   "civic": 3,
+   "vezel": 3,
+   "fit": 3,
+   "none": 3
+  }
+ },
+ {
+  "id": 83,
+  "split": "test",
+  "slots": {
+   "parking": "none",
+   "use": "work",
+   "budget": "b7",
+   "span": "long",
+   "cash": "lump"
+  },
+  "flavor": "昔スポーツカーに憧れた",
+  "text": "クルマを置く場所は自前のも月極もなくて、まずはそこから。出番が多いのは仕事や畑の用事で、道具や荷物を運ぶときかな。維持費も含めて月に出せるのは5〜7万円が上限。買うなら分割じゃなく貯めたお金で一括、手に入れた一台を何年も大事に使いたい。昔はスポーツカーの雑誌を眺めては憧れてたなあ。",
+  "good": [
+   "hijet",
+   "nvan",
+   "probox"
+  ],
+  "votes": {
+   "hijet": 3,
+   "nvan": 3,
+   "probox": 3
+  }
+ },
+ {
+  "id": 84,
+  "split": "dev",
+  "slots": {
+   "parking": "ok",
+   "road": "suburb",
+   "skill": "fear"
+  },
+  "flavor": "昔スポーツカーに憧れた",
+  "text": "うちは玄関のすぐ横がクルマを置くスペースで、道路と同じ高さ、上には屋根も何もなし。走るのは街なかより、田んぼの間を抜ける見通しのいい道が多いです。広い道でも合流の前はちょっとドキドキ。昔は雑誌で見た、地面に張りつくみたいに低くて速いクルマに目を輝かせてたんだけどね。",
+  "good": [
+   "model3",
+   "civic",
+   "gr86",
+   "levorg",
+   "fairladyz"
+  ],
+  "votes": {
+   "model3": 3,
+   "civic": 3,
+   "gr86": 3,
+   "levorg": 3,
+   "fairladyz": 2,
+   "prius": 1
+  }
+ },
+ {
+  "id": 85,
+  "split": "test",
+  "slots": {
+   "people": "four",
+   "budget": "b7",
+   "road": "highway",
+   "skill": "normal",
+   "cash": "flat"
+  },
+  "flavor": "釣りが趣味",
+  "text": "だいたい3〜4人で乗って、高速に乗るときは何時間か走ることが多いです。趣味は釣り🎣 クルマは目的地まで行ければ十分で、走りにこだわりはないかな。月々の支払いは5〜7万円くらいに収めたい。税金も車検代もまとめて毎月同じ額にして、書類まわりもお任せできると気が楽です。",
+  "good": [
+   "corollatouring",
+   "freed",
+   "sienta",
+   "vezel",
+   "noah"
+  ],
+  "votes": {
+   "corollatouring": 3,
+   "freed": 3,
+   "sienta": 3,
+   "vezel": 3,
+   "noah": 3
+  }
+ },
+ {
+  "id": 86,
+  "split": "dev",
+  "slots": {
+   "parking": "none",
+   "use": "rare",
+   "road": "suburb",
+   "skill": "love",
+   "cash": "flat"
+  },
+  "flavor": "自転車レースに出る",
+  "text": "自転車レースに出てます！ クルマの出番は多くても月に数えるほどで、家に停める場所はないし、月極も契約してません。街を抜けて、信号の少ないのどかな道を自分でハンドル握って走るのが好き。税金も車検代も月々の支払いにまとめて額が変わらず、書類の手続きまでお任せできると気がラクです。",
+  "good": [
+   "nvan",
+   "roadster",
+   "swift"
+  ],
+  "votes": {
+   "nvan": 3,
+   "roadster": 3,
+   "swift": 2,
+   "none": 1
+  }
+ },
+ {
+  "id": 87,
+  "split": "test",
+  "slots": {
+   "use": "kids",
+   "budget": "b7",
+   "road": "snow",
+   "skill": "love",
+   "cash": "flat"
+  },
+  "flavor": "自転車レースに出る",
+  "text": "クルマの出番は、子どもの送り迎えや家族で遊びに行くときがいちばん多いかな。自転車のレースにも出てて、雪の積もった道や峠、砂利道もよく通ります。ハンドルを握るのが好きで、移動そのものも楽しみたい派。月々は5〜7万円くらいまでで、税金も車検代も込みで毎月同じ額だとラク。面倒な手続きもお任せできたらうれしい！",
+  "good": [
+   "forester",
+   "crosstrek",
+   "delicad5",
+   "levorg"
+  ],
+  "votes": {
+   "forester": 3,
+   "crosstrek": 3,
+   "delicad5": 3,
+   "levorg": 3,
+   "delicamini": 1,
+   "vezel": 1
+  }
+ },
+ {
+  "id": 88,
+  "split": "dev",
+  "slots": {
+   "parking": "ok",
+   "budget": "b4",
+   "road": "highway",
+   "skill": "fear",
+   "span": "short"
+  },
+  "flavor": "楽器を運ぶ",
+  "text": "うちの駐車スペースは庭先で、屋根もないから背の高さは気にしなくてOK。クルマに回せるのは毎月3〜4万が上限かな。高速で何時間も走ることが多いけど、合流はいまだに緊張する…。楽器はケースごと積みたいし、4年くらいしたら次のクルマに替えたいな。",
+  "good": [
+   "fit",
+   "corollatouring",
+   "yariscross",
+   "swift"
+  ],
+  "votes": {
+   "fit": 3,
+   "corollatouring": 3,
+   "yariscross": 3,
+   "raize": 1,
+   "swift": 3,
+   "sienta": 1
+  }
+ },
+ {
+  "id": 89,
+  "split": "test",
+  "slots": {
+   "people": "five",
+   "parking": "ok",
+   "use": "kids",
+   "road": "snow",
+   "span": "long",
+   "cash": "flat"
+  },
+  "flavor": "子どもが独立した",
+  "text": "子どもは家を出たけど、クルマの出番は今も家族の送り迎えとお出かけがメイン。乗るときはだいたい家族5人。うちの駐車場は屋根なしで、背の高さは気にしなくてOK。雪が積もる峠や砂利道もよく通るよ。買い替えずに長く付き合いたいし、税金も車検代も込みで毎月同じ額、手続きもお任せできるとラクだな。",
+  "good": [
+   "delicad5",
+   "forester",
+   "lc250",
+   "crosstrek"
+  ],
+  "votes": {
+   "delicad5": 3,
+   "forester": 3,
+   "lc250": 3,
+   "crosstrek": 3,
+   "noah": 1
+  }
+ }
+]

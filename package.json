@@ -1,0 +1,21 @@
+{
+  "name": "kuruma-draft",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild web/main.ts --bundle --minify --format=esm --target=es2022 --outfile=public/app.js",
+    "dev": "npm run build && wrangler dev",
+    "check": "tsc --noEmit && vitest run",
+    "types": "wrangler types",
+    "deploy": "npm run check && npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.172.1"
+  }
+}
