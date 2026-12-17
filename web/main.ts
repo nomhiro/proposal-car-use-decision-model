@@ -23,6 +23,8 @@ const about = $<HTMLTextAreaElement>("about"), words = $<HTMLDetailsElement>("wo
 
 /** グループ版の部屋に答えを出すとき（/?room=部屋の番号） */
 const joinRoom = /^[a-z2-9]{10}$/.test(new URLSearchParams(location.search).get("room") ?? "") ? new URLSearchParams(location.search).get("room")! : null;
+/** 部屋を作るとき（/?room=new）。先に自分が答えてから部屋を作る */
+const makeRoom = new URLSearchParams(location.search).get("room") === "new";
 /** 押した札と、自分の言葉を合わせた自己紹介 */
 const told = () => [chipText(on), about.value.trim()].filter(Boolean).join("\n");
 const silent = () => !told() && !Object.keys(taps).length;
@@ -115,7 +117,7 @@ function refresh() {
   const n = rest().length, quiet = silent();
   $("left").textContent = n ? `あと${n}問` : "";
   $("road").style.setProperty("--p", String(1 - n / ORDER.length)); $("bubble").style.setProperty("--p", String(1 - n / ORDER.length));
-  go.disabled = quiet; go.textContent = quiet ? "1つ答えると始められます" : joinRoom ? "部屋に答えを出す" : "ドラフトを始める";
+  go.disabled = quiet; go.textContent = quiet ? "1つ答えると始められます" : joinRoom ? "部屋に答えを出す" : makeRoom ? "答えて部屋を作る" : "ドラフトを始める";
   for (const b of $("ask").querySelectorAll<HTMLElement>("[data-chip]")) b.setAttribute("aria-pressed", String(on.has(b.dataset.chip!)));
   for (const b of $("ask").querySelectorAll<HTMLElement>("[data-opt]")) b.setAttribute("aria-pressed", String((taps[now!] ?? read[now!]) === b.dataset.opt));
   const next = $("ask").querySelector<HTMLElement>(".next");
@@ -227,7 +229,7 @@ const yen = (q: Quote) => (q.buy === "cash" ? `一括 ${Math.round(q.total / 10_
 const BY = { decision: "Decision-1.1", code: "プログラム", llm: "LLM" };
 
 go.addEventListener("click", async () => {
-  if (joinRoom) return nameForm(joinRoom);
+  if (joinRoom || makeRoom) return nameForm(joinRoom);
   stageIn.innerHTML = `<div class="call"><div class="sign" id="call">第1巡選択希望オーナー<b>あなた</b></div><div class="lamps" role="status" aria-label="会議中"><i></i><i></i><i></i></div></div>`;
   stage.showModal(); stage.scrollTop = 0; document.body.style.overflow = "hidden";
   const opened = Date.now(); let result: Result | null = null;
@@ -335,6 +337,12 @@ function nameForm(room: string | null) {
       location.href = `/g/${j.room}`;
     } catch (x) { $("nick-err").textContent = (x as Error).message || "通信が切れました。もう一度どうぞ。"; btn.disabled = false; btn.textContent = room ? "部屋に答えを出す" : "部屋を作る"; }
   });
+}
+if (joinRoom || makeRoom) $("host").hidden = true;
+if (makeRoom) {
+  $("friend").hidden = false;
+  $("friend").textContent = "友だちと遊ぶ部屋を作ります。まず自分が答えてください。答え終わったら「答えて部屋を作る」を押すと、友だちを呼ぶリンクができます。";
+  document.querySelector(".privacy")!.textContent = "選んだ内容と書いた内容は、Microsoft Azure上のAIに送って判定に使います。部屋には名前、選んだ答え、相性を保存し、7日で消します。書いた文章は保存しません。";
 }
 if (joinRoom) {
   const old = JSON.parse(localStorage.getItem(`kd:room:${joinRoom}`) ?? "null");

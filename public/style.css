@@ -158,3 +158,8 @@ summary{min-height:2.75rem;padding-block:.6rem}
 .naming label{display:block;margin-top:1rem;font-size:.92rem}
 .naming .small{margin-top:.9rem}
 .naming input{width:100%;margin-top:.4rem;padding:.7rem .9rem;border:2px solid var(--ink);border-radius:8px;background:#fff;font:700 1.2rem/1.4 var(--body)}
+.host{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .6rem;margin-top:.7rem;padding:.6rem 1rem;min-height:2.9rem;border:2px solid var(--sign);border-radius:10px;background:#fff;color:var(--sign);font:800 1.05rem/1.5 var(--round);text-decoration:none}
+.host small{font:700 .82rem/1.5 var(--body);color:var(--ink)}
+.host:hover{background:#e6eefa}
+.host[hidden]{display:none}
+.going .host{display:none}
