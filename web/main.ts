@@ -261,7 +261,7 @@ go.addEventListener("click", async () => {
   } catch { oops("通信が切れました。電波のよい場所でもう一度お試しください。"); }
 });
 const close = () => { stage.close(); };
-stage.addEventListener("close", () => { document.body.style.overflow = ""; if (d3s()) { stage.classList.remove("d3s"); hall?.apply(hallState(), true); } if (!editing && !words.contains(document.activeElement)) go.focus(); });
+stage.addEventListener("close", () => { document.body.style.overflow = ""; stage.classList.remove("d3s"); hall?.grab(null); hall?.apply(hallState(), true); if (!editing && !words.contains(document.activeElement)) go.focus(); });
 stageIn.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("[data-room]")) return nameForm("new"); const b = (e.target as HTMLElement).closest<HTMLElement>("[data-close]"); if (!b) return; editing = null; close(); if (b.dataset.close) edit(b.dataset.close); });
 function oops(message: string) { stageIn.innerHTML = `<div class="call"><p id="call" tabindex="-1">${esc(message)}</p><button class="btn" data-close>もどる</button></div>`; $("call").focus({ preventScroll: true }); }
 
@@ -330,7 +330,7 @@ const roomSaved = (room: string) => { try { return JSON.parse(localStorage.getIt
 function nameForm(room: string | "new" | "empty") {
   const join = room !== "new" && room !== "empty", saved = join ? roomSaved(room) : null, withAnswers = room !== "empty";
   if (!stage.open) { stage.showModal(); document.body.style.overflow = "hidden"; }
-  stage.classList.remove("d3s"); stage.scrollTop = 0;
+  stage.classList.remove("d3s"); hall?.grab(null); stage.scrollTop = 0;
   const send = async (nick: string, fail: (m: string) => void) => {
     try {
       const r = await fetch(join ? `/api/rooms/${room}/answer` : "/api/rooms", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: nick, token: saved?.token, ...(withAnswers ? { taps, text: told() } : {}) }) });
@@ -391,7 +391,7 @@ function hallState(): import("./stage3d").StageState {
 }
 /** 1人版の指名会議も、3Dのときは会場で見せる。結果の画面は透かし、上の空き（#gap3s）を会場の窓にする */
 const d3s = () => stage.classList.contains("d3s");
-const gap = () => (d3s() ? `<div class="gap3s" id="gap3s" aria-hidden="true"></div>` : "");
+const gap = () => (d3s() ? `<div class="gap3s" id="gap3s" aria-hidden="true"></div>` : ""); // 指でなぞると、会場を見回せる
 const lineupPool = () => [...new Set([...ranked, ...idle])].slice(0, 6);
 function hallRound() {
   if (!hall) return;
@@ -404,6 +404,7 @@ function hallVerdict(m: Result) {
   const cue: import("./stage3d").StageCue = car
     ? { kind: "won", title: `${m.split ? "決選投票の末、" : ""}第1巡 交渉権獲得`, big: car.name, sub: `${car.maker}　買い方は「${BUY_LABEL[m.buy]}」`, note: "", lines: [], hero: car.id, pic: car.id, who: [] }
     : { kind: "lineup", title: "協議の結果", big: m.offtopic ? "全車、首をかしげています" : m.blocked ? "条件に合うクルマなし" : "全車、指名見送り", sub: "", note: "", lines: [], hero: null, pic: null, who: [] };
+  hall.grab(document.getElementById("gap3s"));
   hall.apply({ parked: {}, waiting: {}, pool: car ? m.others.map((o) => o.id).filter((id) => id !== car.id) : lineupPool(), passed: [], cue }, true);
 }
 function toHall(top: string[], none = false) { ranked = top; allOut = none; hall?.apply(hallState(), true); }

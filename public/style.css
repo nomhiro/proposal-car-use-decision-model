@@ -199,6 +199,14 @@ body:has(.stage.d3s[open]) :is(.top,.layout,.how,.bar){visibility:hidden}
 .d3s .call .sign b{display:inline;margin-left:.4rem;font-size:1.4rem}
 .d3s .call>p{padding:.9rem 1rem;border-radius:10px;background:#fff}
 .d3s .lamps i{background:#5d6b80}
-.gap3s{height:clamp(13rem,50dvh,30rem)}
+/* 結果：上（PCでは左）を会場の窓に固定し、結果だけを中でスクロールする */
+.stage.d3s:has(.gap3s){overflow:hidden}
+.d3s #stage-in:has(>.gap3s){display:grid;grid-template-rows:minmax(12rem,44dvh) 1fr;max-width:none;height:100dvh;min-height:0;padding:0}
+.gap3s{touch-action:none;cursor:grab}
+.gap3s:active{cursor:grabbing}
 .d3s .drive{display:none}
-.d3s .res{margin:0 -1rem;padding:1.3rem 1rem 3rem;border-radius:16px 16px 0 0;background:var(--ground);box-shadow:0 -12px 40px rgb(0 0 0/.55)}
+.d3s #stage-in>.res{overflow-y:auto;overscroll-behavior:contain;padding:1.3rem max(1rem,calc(50% - 19rem)) 3rem;border-radius:16px 16px 0 0;background:var(--ground);box-shadow:0 -12px 40px rgb(0 0 0/.55)}
+@media(min-width:60rem){
+  .d3s #stage-in:has(>.gap3s){grid-template-rows:none;grid-template-columns:1fr min(32rem,40%)}
+  .d3s #stage-in>.res{padding:1.6rem 1.4rem 3rem;border-radius:16px 0 0 16px;box-shadow:-12px 0 40px rgb(0 0 0/.55)}
+}

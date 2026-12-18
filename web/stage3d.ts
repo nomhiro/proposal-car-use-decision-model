@@ -20,7 +20,8 @@ export type CueKind = "intro" | "round" | "nominate" | "lottery" | "opened" | "s
 export interface StageCue { kind: CueKind; title: string; big: string; sub: string; note: string; lines: [string, string][]; hero: string | null; pic: string | null; who: string[] }
 /** parked: 交渉権が決まった車、waiting: その人を指名して来ている車、pool: この回にまだ指名していない車 */
 export interface StageState { parked: Record<string, string>; waiting: Record<string, string[]>; pool: string[]; passed: string[]; cue: StageCue }
-export interface Stage { apply(s: StageState, animate: boolean): void; pause(on: boolean): void; suspend(on: boolean): void; dispose(): void }
+/** grab: キャンバスの上に重なった要素（窓）でも、指で会場を見回せるようにする */
+export interface Stage { apply(s: StageState, animate: boolean): void; pause(on: boolean): void; suspend(on: boolean): void; grab(el: HTMLElement | null): void; dispose(): void }
 /** window: 回転台を、この要素の真ん中に見せる。maxFps: 背景として使うときは描く回数を減らす */
 export interface StageOptions { window?: () => HTMLElement | null; maxFps?: number }
 
@@ -522,14 +523,29 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
   // 指でまわりを見回せる。離して4秒たつと、決まった画へ戻る
   let yawOff = 0, pitchOff = 0, touched = -1e9, drag: { x: number; y: number } | null = null;
   const el = renderer.domElement;
-  const down = (e: PointerEvent) => { drag = { x: e.clientX, y: e.clientY }; el.setPointerCapture(e.pointerId); };
+  const down = (e: PointerEvent) => { drag = { x: e.clientX, y: e.clientY }; (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); };
   const move = (e: PointerEvent) => {
     if (!drag) return;
     yawOff = clamp(yawOff - (e.clientX - drag.x) * 0.005, -1, 1); pitchOff = clamp(pitchOff + (e.clientY - drag.y) * 0.004, -0.45, 0.45);
     drag = { x: e.clientX, y: e.clientY }; touched = performance.now();
   };
   const up = () => { drag = null; touched = performance.now(); };
-  el.addEventListener("pointerdown", down); el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+  const hook = (t: HTMLElement, on: boolean) => {
+    const f = on ? t.addEventListener.bind(t) : t.removeEventListener.bind(t);
+    f("pointerdown", down as EventListener); f("pointermove", move as EventListener); f("pointerup", up); f("pointercancel", up);
+  };
+  let grabbed: HTMLElement | null = null;
+  hook(el, true);
+  /* 窓の場面の画。大型画面と回転台の車が両方、窓に収まるまで引く（向きごとに、要所の点が窓の内側に入る距離を二分探索で探す） */
+  const KEY = [v(T.x - TT_R, TT_H, T.z), v(T.x + TT_R, TT_H, T.z), v(T.x, TT_H, T.z + TT_R), v(T.x, 2, T.z), v(-6, 2.9, SCREEN_Z), v(6, 2.9, SCREEN_Z), v(0, 14.3, SCREEN_Z), v(-6.5, 13.4, SCREEN_Z), v(6.5, 13.4, SCREEN_Z)];
+  const AT = v(0, 4.4, -12.5), fw = new THREE.Vector3(), rt = new THREE.Vector3(), upv = new THREE.Vector3(), q3 = new THREE.Vector3(), dir3 = new THREE.Vector3();
+  function fitDist(dir: V3, tw: number, th: number) {
+    fw.copy(dir).negate(); rt.crossVectors(fw, UP).normalize(); upv.crossVectors(rt, fw);
+    const ok = (d: number) => KEY.every((p) => { q3.copy(p).sub(AT).addScaledVector(dir, -d); const z = q3.dot(fw); return z > 0.5 && Math.abs(q3.dot(rt) / z) <= tw && Math.abs(q3.dot(upv) / z) <= th; });
+    let lo = 4, hi = 34; if (ok(lo)) return lo;
+    for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2; if (ok(m)) hi = m; else lo = m; }
+    return hi;
+  }
 
   /* 毎フレーム */
   let paused = false, suspended = false, offset = false, raf = 0, last = performance.now(), frames = 0, slow = 0;
@@ -583,9 +599,11 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
       // 窓の幅に回転台（約7m）が、窓の高さに車（約3m）が収まる距離から、ゆっくり左右に揺れて見る。窓の真ん中に回転台が来るよう、画面をずらす
       const r = win.getBoundingClientRect(), W = host.clientWidth || 1, H = host.clientHeight || 1;
       const vf = THREE.MathUtils.degToRad(camera.fov), hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
-      const d = Math.min(24, Math.max((8.6 * W) / Math.max(1, r.width) / (2 * Math.tan(hf / 2)), (3.8 * H) / Math.max(1, r.height) / (2 * Math.tan(vf / 2)))); // 会場の壁を越えない
-      const a = calm ? 0.4 : 0.4 + Math.sin(time * 0.12) * 0.32, e = 0.2;
-      wantAt.set(T.x, 0.75, T.z); want.set(T.x + Math.sin(a) * Math.cos(e) * d, 0.75 + Math.sin(e) * d, T.z + Math.cos(a) * Math.cos(e) * d);
+      // 正面やや上から、ゆっくり左右に揺れて見る。指で動かすと、まわりを回る
+      const a = (calm ? 0 : Math.sin(time * 0.12) * 0.16) + yawOff * 2.4, e = clamp(0.1 + pitchOff * 1.3, 0.02, 0.85);
+      dir3.set(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e));
+      const d = fitDist(dir3, Math.tan(hf / 2) * (r.width / W) * 0.94, Math.tan(vf / 2) * (r.height / H) * 0.94);
+      wantAt.copy(AT); want.copy(AT).addScaledVector(dir3, d); want.set(clamp(want.x, -21.5, 21.5), clamp(want.y, 0.6, 15), clamp(want.z, -22, 19));
       camera.setViewOffset(W, H, W / 2 - (r.left + r.width / 2), H / 2 - (r.top + r.height / 2), W, H); offset = true;
     } else {
       if (offset) { camera.clearViewOffset(); offset = false; }
@@ -596,7 +614,8 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
     if (snap) { camPos.copy(want); camAt.copy(wantAt); snap = false; }
     else { const f = 1 - Math.exp(-dt * 1.7); camPos.lerp(want, f); camAt.lerp(wantAt, f); }
     if (!drag && now - touched > 4000) { const f = Math.exp(-dt * 1.5); yawOff *= f; pitchOff *= f; }
-    look3.copy(camAt).sub(camPos).applyAxisAngle(UP, yawOff); side3.crossVectors(look3, UP).normalize(); look3.applyAxisAngle(side3, -pitchOff);
+    const lookYaw = win ? 0 : yawOff, lookPitch = win ? 0 : pitchOff; // 窓の場面では、指の動きはカメラを回すほうに使う
+    look3.copy(camAt).sub(camPos).applyAxisAngle(UP, lookYaw); side3.crossVectors(look3, UP).normalize(); look3.applyAxisAngle(side3, -lookPitch);
     camera.position.copy(camPos); camera.lookAt(look3.add(camPos));
     if (bloom.enabled) composer.render(dt); else renderer.render(scene, camera);
     // 重い端末では、映り込み→解像度→光のにじみの順に落とす
@@ -611,10 +630,11 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
   return {
     apply,
     pause(on) { paused = on; }, // カメラのゆっくりした動きだけ止める。走っている車は止めない
-    suspend(on) { suspended = on; vis(); }, // 描くのをやめる（上に結果の画面を重ねているあいだなど）
+    suspend(on) { suspended = on; vis(); },
+    grab(t) { if (grabbed) hook(grabbed, false); grabbed = t; if (t) hook(t, true); }, // 描くのをやめる（上に結果の画面を重ねているあいだなど）
     dispose() {
       cancelAnimationFrame(raf); document.removeEventListener("visibilitychange", vis); ro.disconnect();
-      el.removeEventListener("pointerdown", down); el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up);
+      hook(el, false); if (grabbed) hook(grabbed, false);
       for (const m of [...mobs.values()]) drop(m);
       useMirror(false);
       scene.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); });
