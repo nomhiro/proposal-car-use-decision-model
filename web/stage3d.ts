@@ -10,8 +10,9 @@ import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { Reflector } from "three/examples/jsm/objects/Reflector.js";
 import { CAR_BY_ID, type Car } from "../src/shared/cars";
-import { look } from "../src/shared/look";
-import { ROOF, WINDOW, silhouette, type P } from "../src/shared/silhouette";
+import { silhouette } from "../src/shared/silhouette";
+import { makeKit, buildCar, type Built } from "./car/car3d";
+import { studioEnv } from "./car/studio";
 
 export interface StageSeat { id: string; name: string; pos: string; me: boolean }
 /** lineup は1人版の質問画面。いまの1位を回転台に載せ、窓（opts.window）の奥に見せ続ける。won は1人版の指名の発表（窓の奥で、紙吹雪つき） */
@@ -51,122 +52,6 @@ function fit(x: CanvasRenderingContext2D, text: string, cx: number, y: number, m
   x.fillText(text, cx, y); return s;
 }
 
-/* ---- クルマ。2Dのシルエットと同じ輪郭を、車幅のぶん押し出す。前後の顔だけ部品を足す ---- */
-/** 輪郭を水平線で切る（Sutherland-Hodgman）。keepAbove: 線より上を残すか */
-function cut(poly: P[], y: number, keepAbove: boolean): P[] {
-  const out: P[] = [], inside = (p: P) => (keepAbove ? p[1] >= y : p[1] <= y);
-  poly.forEach((b, i) => {
-    const a = poly[(i + poly.length - 1) % poly.length]!;
-    if (inside(b)) { if (!inside(a)) out.push([a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]), y]); out.push(b); }
-    else if (inside(a)) out.push([a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]), y]);
-  });
-  return out;
-}
-function extrude(poly: P[], depth: number, mat: THREE.Material, bevel = 0.06): THREE.Mesh {
-  const s = new THREE.Shape(poly.map(([x, y]) => new THREE.Vector2(x, y)));
-  const g = new THREE.ExtrudeGeometry(s, { depth: depth - bevel * 2, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel * 0.8, bevelSegments: 3, curveSegments: 8 });
-  g.translate(0, 0, -(depth - bevel * 2) / 2);
-  const m = new THREE.Mesh(g, mat); m.castShadow = true; return m;
-}
-interface Kit {
-  paint(c: string): THREE.Material; glass: THREE.Material; rubber: THREE.Material; rim: THREE.Material; trim: THREE.Material; chrome: THREE.Material;
-  head: THREE.Material; tail: THREE.Material; shadow: THREE.Material; glow: THREE.Material; disposables: { dispose(): void }[];
-}
-function makeKit(): Kit {
-  const paints = new Map<string, THREE.Material>(), disposables: { dispose(): void }[] = [];
-  const keep = <M extends { dispose(): void }>(m: M) => { disposables.push(m); return m; };
-  const blob = (() => {
-    const [c, x] = canvas(128, 128), g = x.createRadialGradient(64, 64, 6, 64, 64, 64);
-    g.addColorStop(0, "rgba(0,0,0,.85)"); g.addColorStop(0.55, "rgba(0,0,0,.5)"); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return keep(new THREE.CanvasTexture(c));
-  })();
-  const beam = (() => { // ヘッドライトが床を照らす形。車の側（左）が明るく、先へ行くほど広がって消える
-    const [c, x] = canvas(256, 128), img = x.createImageData(256, 128);
-    for (let py = 0; py < 128; py++) for (let px = 0; px < 256; px++) {
-      const u = px / 255, w = (py - 63.5) / 63.5, spread = 0.3 + 0.7 * u, a = Math.max(0, 1 - (w / spread) ** 2) * (1 - u) ** 1.4 * Math.min(1, u * 8);
-      const o = (py * 256 + px) * 4; img.data[o] = 255; img.data[o + 1] = 238; img.data[o + 2] = 205; img.data[o + 3] = Math.round(a * 255);
-    }
-    x.putImageData(img, 0, 0); return keep(new THREE.CanvasTexture(c));
-  })();
-  return {
-    paint(c) {
-      if (!paints.has(c)) {
-        const col = new THREE.Color(c), hsl = { h: 0, s: 0, l: 0 }; col.getHSL(hsl); if (hsl.l > 0.78) col.setHSL(hsl.h, hsl.s, 0.78); // 白い車がスポットで飛ばないように
-        paints.set(c, keep(new THREE.MeshPhysicalMaterial({ color: col, metalness: 0.5, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.05 })));
-      }
-      return paints.get(c)!;
-    },
-    glass: keep(new THREE.MeshPhysicalMaterial({ color: 0x0b1118, metalness: 0.4, roughness: 0.04, clearcoat: 1 })),
-    rubber: keep(new THREE.MeshStandardMaterial({ color: 0x141619, roughness: 0.85 })),
-    rim: keep(new THREE.MeshStandardMaterial({ color: 0x23282e, metalness: 0.8, roughness: 0.35 })),
-    trim: keep(new THREE.MeshStandardMaterial({ color: 0x15181c, metalness: 0.3, roughness: 0.5 })),
-    chrome: keep(new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: 0.14 })),
-    head: keep(new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff1d0, emissiveIntensity: 1.05 })),
-    tail: keep(new THREE.MeshStandardMaterial({ color: 0x300000, emissive: 0xff1428, emissiveIntensity: 1.6 })),
-    shadow: keep(new THREE.MeshBasicMaterial({ map: blob, transparent: true, depthWrite: false })),
-    glow: keep(new THREE.MeshBasicMaterial({ map: beam, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.38 })),
-    disposables,
-  };
-}
-function plateTexture(car: Car) {
-  const [c, x] = canvas(256, 80);
-  x.fillStyle = car.kei ? "#f1cd35" : "#f3f5f0"; x.beginPath(); x.roundRect(3, 3, 250, 74, 10); x.fill();
-  x.strokeStyle = car.kei ? "#2a2a1e" : "#2c6a40"; x.lineWidth = 5; x.stroke();
-  x.fillStyle = car.kei ? "#1f2318" : "#1f6a3c"; x.textAlign = "center"; x.textBaseline = "middle"; fit(x, car.name, 128, 44, 224, 40);
-  return texOf(c);
-}
-interface Built { g: THREE.Group; wheels: THREE.Object3D[]; wheel: number; plate: THREE.Texture; plateMat: THREE.Material }
-/** 前が -x を向いた車を組む。単位はm */
-function buildCar(car: Car, kit: Kit): Built {
-  const k = look(car), shape = k.shape ?? car.body, big = shape === "suv" || shape === "jeep";
-  const L = car.length / 1000, H = car.height / 1000, W = car.kei ? 1.475 : car.length > 4800 ? 1.85 : car.body === "minivan" || car.body === "suv" ? 1.78 : 1.72;
-  const wheel = big ? 0.37 : 0.33, clear = big ? 0.26 : 0.18, arch = wheel + 0.07;
-  const X = (u: number) => u * L - L / 2, f = X(0.185), r = X(car.body === "truck" ? 0.74 : 0.81);
-  const roof = ROOF[shape], win = WINDOW[shape], belt = (win[0]![0]![1] - 0.015) * H;
-  const arc = (cx: number): P[] => Array.from({ length: 11 }, (_, i) => { const a = (i / 10) * Math.PI; return [cx + arch * Math.cos(a), clear + arch * Math.sin(a)] as P; });
-  // 前の下から屋根をなぞって後ろへ、下の線を後ろから前へ戻る（ホイールアーチを抜く）
-  const outline: P[] = [[X(0), clear], ...roof.map(([u, h]) => [X(u), h * H] as P), [X(1), clear], ...arc(r), ...arc(f)];
-  const paint = k.paint ?? car.color, g = new THREE.Group();
-  g.add(extrude(cut(outline, belt, false), W, kit.paint(paint), 0.07));
-  if (shape !== "open") {
-    const top = Math.max(...roof.map((p) => p[1])) * H;
-    // 窓から上は、屋根に向かって細くする（横から押し出しただけの箱に見えないように）
-    const taper = (m: THREE.Mesh) => { const a = m.geometry.attributes.position!; for (let i = 0; i < a.count; i++) a.setZ(i, a.getZ(i) * (1 - 0.17 * clamp((a.getY(i) - belt) / (top - belt), 0, 1))); m.geometry.computeVertexNormals(); return m; };
-    g.add(taper(extrude(cut(outline, belt, true), W * 0.9, kit.glass, 0.04)));
-    g.add(taper(extrude(cut(outline, top - 0.07, true), W * 0.93, kit.paint(k.roof ?? paint), 0.035)));
-  } else g.add(extrude(cut(outline, belt, true), W * 0.2, kit.glass, 0.015)); // オープンカーは風よけだけ
-  const box = (w: number, h: number, d: number, m: THREE.Material, x: number, y: number, z = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); g.add(o); return o; };
-  // 顔：前は -x、後ろは +x。鼻先の高さは屋根の線の最初と最後の点
-  const fx = X(0), rx = X(1), nose = roof[0]![1] * H, tailH = roof.at(-1)![1] * H;
-  box(0.18, 0.16, W * 0.98, kit.trim, fx + 0.07, clear + 0.08); box(0.18, 0.16, W * 0.98, kit.trim, rx - 0.07, clear + 0.08);
-  box(0.05, (nose - clear) * 0.34, W * 0.46, kit.trim, fx - 0.012, clear + (nose - clear) * 0.55);
-  box(0.03, 0.025, W * 0.46, kit.chrome, fx - 0.03, clear + (nose - clear) * 0.72);
-  for (const z of [-1, 1]) {
-    if (k.round) { const o = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.06, 20), kit.head); o.rotation.z = Math.PI / 2; o.position.set(fx + 0.01, nose - 0.06, z * W * 0.33); g.add(o); }
-    else box(0.07, 0.09, W * 0.24, kit.head, fx + 0.015, nose - 0.07, z * W * 0.32);
-    box(0.06, 0.15, W * 0.2, kit.tail, rx - 0.015, tailH - 0.12, z * W * 0.36);
-    const mx = X(win[0]![0]![0]) + 0.08; box(0.16, 0.1, 0.12, kit.paint(paint), mx, belt + 0.06, z * (W / 2 + 0.06));
-  }
-  box(0.03, 0.04, W * 0.6, kit.tail, rx - 0.01, tailH - 0.2);
-  // 窓の下のめっきの線と、ドアの下の黒いステップ
-  const w0 = X(win[0]![0]![0]), w1 = X(Math.max(...win.flat().map((p) => p[0])));
-  for (const z of [-1, 1]) { box(w1 - w0, 0.025, 0.02, kit.chrome, (w0 + w1) / 2, belt + 0.01, z * (W / 2 - 0.01)); box(r - f - arch * 2 - 0.1, 0.1, 0.03, kit.trim, (f + r) / 2, clear + 0.06, z * (W / 2 - 0.02)); }
-  const plate = plateTexture(car), plateMat = new THREE.MeshBasicMaterial({ map: plate }), pg = new THREE.PlaneGeometry(0.52, 0.16);
-  for (const [x, ry] of [[fx - 0.035, -Math.PI / 2], [rx + 0.035, Math.PI / 2]] as const) { const p = new THREE.Mesh(pg, plateMat); p.position.set(x, clear + 0.26, 0); p.rotation.y = ry; g.add(p); }
-  // ホイール。回すのは spin の中身だけ
-  const wheels: THREE.Object3D[] = [], tire = new THREE.CylinderGeometry(wheel, wheel, 0.26, 28), disk = new THREE.CylinderGeometry(wheel * 0.66, wheel * 0.66, 0.27, 28);
-  const spoke = new THREE.BoxGeometry(wheel * 1.25, 0.275, 0.075), hub = new THREE.CylinderGeometry(wheel * 0.18, wheel * 0.18, 0.285, 14);
-  for (const x of [f, r]) for (const z of [-1, 1]) {
-    const axle = new THREE.Group(), spin = new THREE.Group(); axle.rotation.x = Math.PI / 2; axle.position.set(x, wheel, z * (W / 2 - 0.14)); axle.add(spin);
-    spin.add(new THREE.Mesh(tire, kit.rubber), new THREE.Mesh(disk, kit.rim), new THREE.Mesh(hub, kit.chrome));
-    for (let s = 0; s < 5; s++) { const o = new THREE.Mesh(spoke, kit.chrome); o.rotation.y = (s / 5) * Math.PI; spin.add(o); }
-    g.add(axle); wheels.push(spin);
-  }
-  if (k.spare) { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.22, 20), kit.rubber); s.rotation.z = Math.PI / 2; s.position.set(rx + 0.13, H * 0.55, 0); g.add(s); }
-  const sh = new THREE.Mesh(new THREE.PlaneGeometry(L * 1.18, W * 1.45), kit.shadow); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.012; g.add(sh);
-  const glow = new THREE.Mesh(new THREE.PlaneGeometry(4, W * 1.9), kit.glow); glow.rotation.set(-Math.PI / 2, 0, Math.PI); glow.position.set(fx - 1.95, 0.015, 0); g.add(glow);
-  return { g, wheels, wheel, plate, plateMat };
-}
-
 /* ---- 光の柱。円すいを足し算で重ねるだけの、軽いにせもの ---- */
 const BEAM_VS = `varying float vH; varying vec3 vN; varying vec3 vV;
 void main(){ vH = uv.y; vec4 w = modelMatrix * vec4(position, 1.0); vN = normalize(mat3(modelMatrix) * normal); vV = normalize(cameraPosition - w.xyz); gl_Position = projectionMatrix * viewMatrix * w; }`;
@@ -193,7 +78,7 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
   const scene = new THREE.Scene(); scene.background = new THREE.Color(BG); scene.fog = new THREE.FogExp2(BG, 0.011);
   const pmrem = new THREE.PMREMGenerator(renderer), room = new RoomEnvironment(), env = pmrem.fromScene(room, 0.04).texture;
   room.dispose(); scene.environment = env; scene.environmentIntensity = 0.5;
-  const kit = makeKit(), keep = <M extends { dispose(): void }>(m: M) => { kit.disposables.push(m); return m; };
+  const carEnv = studioEnv(renderer), kit = makeKit(carEnv), keep = <M extends { dispose(): void }>(m: M) => { kit.disposables.push(m); return m; };
   const std = (color: number, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({ color, roughness: 0.6, ...o }));
   const glowMat = (color: number, power: number) => { const m = keep(new THREE.MeshBasicMaterial({ color, toneMapped: false })); m.color.multiplyScalar(power); return m; };
   const add = <O extends THREE.Object3D>(o: O) => { scene.add(o); return o; };
@@ -202,9 +87,9 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
   /* 光：空間全体はうす暗く、回転台にだけ強いスポット。色の付いた逆光で塗装に映り込みを作る */
   add(new THREE.HemisphereLight(0x8aa6ff, 0x05060a, 0.3));
   const fill = add(new THREE.DirectionalLight(0xbcd0ff, 0.55)); fill.position.set(0, 12, 18);
-  const key = add(new THREE.SpotLight(0xffffff, 1500, 40, 0.42, 0.55, 2)); key.position.set(0, 14, -3); key.target.position.copy(T); add(key.target);
+  const key = add(new THREE.SpotLight(0xffffff, 700, 40, 0.42, 0.55, 2)); key.position.set(0, 14, -3); key.target.position.copy(T); add(key.target);
   key.castShadow = hq; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0004;
-  for (const [x, c] of [[-14, 0x2f8bff], [14, 0xff3d8b]] as const) { const s = add(new THREE.SpotLight(c, 650, 45, 0.45, 0.7, 2)); s.position.set(x, 9, -18); s.target.position.copy(T); add(s.target); }
+  for (const [x, c] of [[-14, 0x2f8bff], [14, 0xff3d8b]] as const) { const s = add(new THREE.SpotLight(c, 420, 45, 0.45, 0.7, 2)); s.position.set(x, 9, -18); s.target.position.copy(T); add(s.target); }
 
   /* 床。広い端末では鏡面に映し込み、上に半透明の床を重ねてつやを出す */
   const tile = (() => {
@@ -422,12 +307,11 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
   /* クルマの出し入れ */
   const mobs = new Map<string, Mob>();
   function spawn(key: string, at: V3, yaw: number): Mob {
-    const car = CAR_BY_ID.get(key.replace(/^group:/, ""))!, b = buildCar(car, kit), m: Mob = { ...b, id: key, yaw, move: null };
+    const car = CAR_BY_ID.get(key.replace(/^group:/, ""))!, b = buildCar(car, kit, small ? 0 : 1), m: Mob = { ...b, id: key, yaw, move: null };
     m.g.position.copy(at); m.g.rotation.y = yaw; scene.add(m.g); mobs.set(key, m); return m;
   }
   function drop(m: Mob) {
-    scene.remove(m.g); mobs.delete(m.id); m.plate.dispose(); m.plateMat.dispose();
-    m.g.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); });
+    scene.remove(m.g); mobs.delete(m.id); m.plate.dispose(); m.plateMat.dispose(); for (const f of m.free) f.dispose();
   }
   function go(m: Mob, to: V3, yaw: number, wait = 0, leave = false) {
     const p0 = m.g.position.clone().setY(0), d = p0.distanceTo(to);
@@ -480,7 +364,7 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
   let scale = 1;
   // HalfFloat と MSAA を一緒に使うと、真っ黒になる GPU がある（AMD の Direct3D 11 で確認）。光のにじみを残すため、MSAA をやめる（床の映り込みも同じ）
   const composerTarget = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
-  const composer = new EffectComposer(renderer, composerTarget), bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.6, 0.5, 0.9);
+  const composer = new EffectComposer(renderer, composerTarget), bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.45, 0.4, 1.2);
   // 強い映り込みが HalfFloat の上限を超えると、光のにじみがそれを画面じゅうに広げて真っ黒になる。にじませる前に、壊れた値を消して上限をかける
   const sane = new ShaderPass({
     uniforms: { tDiffuse: { value: null } },
@@ -582,7 +466,7 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
     // 窓の場面（1人版）は車に寄って見るので、光の筋を弱め、光のにじみ（ブルーム）を切る。にじみが窓いっぱいに靄をかけ、車が見えにくくなる
     const near = cue.kind === "lineup" || cue.kind === "won";
     for (const b of heroBeams) b.goal = heroOn ? (near ? 0.07 : 0.4) : 0.1 * (near ? 0.5 : 1);
-    if (bloom.enabled) bloom.strength = lerp(bloom.strength, near ? 0 : 0.6, 1 - Math.exp(-dt * 3));
+    if (bloom.enabled) bloom.strength = lerp(bloom.strength, near ? 0 : 0.45, 1 - Math.exp(-dt * 3));
     sweep.forEach((b, i) => {
       b.goal = party ? (near ? 0.1 : 0.3) : near ? 0.03 : 0.05;
       if (!calm) { b.to.set(Math.sin(time * 0.45 + i * 1.7) * 9, 0, -6 + Math.cos(time * 0.38 + i * 2.3) * 7); aim(b); }
@@ -645,7 +529,7 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
       useMirror(false);
       scene.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); });
       for (const d of kit.disposables) d.dispose();
-      beamGeo.dispose(); env.dispose(); pmrem.dispose(); bloom.dispose(); sane.dispose(); composer.dispose(); composerTarget.dispose();
+      beamGeo.dispose(); env.dispose(); carEnv.dispose(); pmrem.dispose(); bloom.dispose(); sane.dispose(); composer.dispose(); composerTarget.dispose();
       renderer.dispose(); renderer.forceContextLoss(); el.remove();
     },
   };
