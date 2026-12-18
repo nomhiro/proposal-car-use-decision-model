@@ -14,8 +14,8 @@ import { look } from "../src/shared/look";
 import { ROOF, WINDOW, silhouette, type P } from "../src/shared/silhouette";
 
 export interface StageSeat { id: string; name: string; pos: string; me: boolean }
-/** lineup は1人版の質問画面。いまの1位を回転台に載せ、窓（opts.window）の奥に見せ続ける */
-export type CueKind = "intro" | "round" | "nominate" | "lottery" | "opened" | "signs" | "pass" | "speech" | "together" | "lineup";
+/** lineup は1人版の質問画面。いまの1位を回転台に載せ、窓（opts.window）の奥に見せ続ける。won は1人版の指名の発表（窓の奥で、紙吹雪つき） */
+export type CueKind = "intro" | "round" | "nominate" | "lottery" | "opened" | "signs" | "pass" | "speech" | "together" | "lineup" | "won";
 /** 場面の見出しと映すもの。大型画面に出す文字、hero: 回転台に載せる車のキー（全員の1台は group:id）、pic: 画面に出す車、who: 映す人 */
 export interface StageCue { kind: CueKind; title: string; big: string; sub: string; note: string; lines: [string, string][]; hero: string | null; pic: string | null; who: string[] }
 /** parked: 交渉権が決まった車、waiting: その人を指名して来ている車、pool: この回にまだ指名していない車 */
@@ -471,7 +471,7 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
       if (anim && parked && !prevParked.has(id)) { const at = p.at.clone().setY(2.2); later.push({ at: time + 0.5, f: () => { burst(at, 140, 2.2, 5); p.cheer = time; } }); }
     }
     prevParked = new Set(Object.keys(s.parked));
-    if (anim && cue.kind === "together") later.push({ at: time + 1.9, f: () => burst(v(T.x, 13, T.z), 700, 9, 0, true) });
+    if (anim && (cue.kind === "together" || cue.kind === "won")) later.push({ at: time + 1.9, f: () => burst(v(T.x, cue.kind === "won" ? 7 : 13, T.z), 700, cue.kind === "won" ? 6 : 9, 0, true) }); // 1人版は窓が狭いので、低いところから降らせる
   }
 
   /* カメラ。場面ごとに1つの画を決めて、そこへゆっくり寄せる。縦長の画面では、主役が収まるまで引く */
@@ -561,7 +561,7 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
     if (heroOn && !calm) ttTop.rotation.y += dt * 0.32;
     ringGlow = lerp(ringGlow, heroOn ? 1.6 : 0.7, 1 - Math.exp(-dt * 2)); ringMat.color.set(CYAN).multiplyScalar(ringGlow * 1.3); ttMat.emissiveIntensity = 0.25 + ringGlow * 0.35;
     // 光
-    const party = cue.kind === "intro" || cue.kind === "round" || cue.kind === "together" || cue.kind === "opened";
+    const party = cue.kind === "intro" || cue.kind === "round" || cue.kind === "together" || cue.kind === "opened" || cue.kind === "won";
     for (const b of heroBeams) b.goal = heroOn ? 0.4 : 0.1;
     sweep.forEach((b, i) => {
       b.goal = party ? 0.3 : 0.05;
@@ -578,7 +578,7 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
     }
     confetti(dt, time);
     // カメラ
-    const win = cue.kind === "lineup" ? opts.window?.() ?? null : null;
+    const win = cue.kind === "lineup" || cue.kind === "won" ? opts.window?.() ?? null : null;
     if (win) {
       // 窓の幅に回転台（約7m）が、窓の高さに車（約3m）が収まる距離から、ゆっくり左右に揺れて見る。窓の真ん中に回転台が来るよう、画面をずらす
       const r = win.getBoundingClientRect(), W = host.clientWidth || 1, H = host.clientHeight || 1;

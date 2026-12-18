@@ -241,7 +241,7 @@ const BY = { decision: "Decision-1.1", code: "プログラム", llm: "LLM" };
 go.addEventListener("click", async () => {
   if (joinRoom) return nameForm(joinRoom);
   stageIn.innerHTML = `<div class="call"><div class="sign" id="call">第1巡選択希望オーナー<b>あなた</b></div><div class="lamps" role="status" aria-label="会議中"><i></i><i></i><i></i></div></div>`;
-  stage.showModal(); stage.scrollTop = 0; document.body.style.overflow = "hidden";
+  stage.showModal(); stage.scrollTop = 0; document.body.style.overflow = "hidden"; hallRound();
   const opened = Date.now(); let result: Result | null = null;
   try {
     const r = await post("/api/draft");
@@ -253,7 +253,7 @@ go.addEventListener("click", async () => {
       for (const line of lines.filter(Boolean)) {
         const m = JSON.parse(line) as Result | Speech | { type: "error"; message: string };
         if (m.type === "error") return oops(m.message);
-        if (m.type === "result") { result = m; await wait(calm ? 0 : Math.max(0, 1900 - (Date.now() - opened))); m.offtopic ? showOfftopic() : m.blocked ? showBlocked(m) : m.none ? showNone(m) : showResult(m); }
+        if (m.type === "result") { result = m; await wait(calm ? 0 : Math.max(0, (d3s() ? 2600 : 1900) - (Date.now() - opened))); m.offtopic ? showOfftopic() : m.blocked ? showBlocked(m) : m.none ? showNone(m) : showResult(m); hallVerdict(m); }
         else if (result) showSpeech(result, m);
       }
     }
@@ -261,7 +261,7 @@ go.addEventListener("click", async () => {
   } catch { oops("通信が切れました。電波のよい場所でもう一度お試しください。"); }
 });
 const close = () => { stage.close(); };
-stage.addEventListener("close", () => { document.body.style.overflow = ""; if (!editing && !words.contains(document.activeElement)) go.focus(); });
+stage.addEventListener("close", () => { document.body.style.overflow = ""; if (d3s()) { stage.classList.remove("d3s"); hall?.apply(hallState(), true); } if (!editing && !words.contains(document.activeElement)) go.focus(); });
 stageIn.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("[data-room]")) return nameForm("new"); const b = (e.target as HTMLElement).closest<HTMLElement>("[data-close]"); if (!b) return; editing = null; close(); if (b.dataset.close) edit(b.dataset.close); });
 function oops(message: string) { stageIn.innerHTML = `<div class="call"><p id="call" tabindex="-1">${esc(message)}</p><button class="btn" data-close>もどる</button></div>`; $("call").focus({ preventScroll: true }); }
 
@@ -270,7 +270,7 @@ const stagesHtml = (s: Stage[], ms: number) => `<details class="stages"><summary
 
 function showResult(r: Result) {
   const car = CAR_BY_ID.get(r.car.id)!;
-  stageIn.innerHTML = `<article class="res">
+  stageIn.innerHTML = `${gap()}<article class="res">
 <p class="sub">${r.split ? "票が割れて決選投票。" : ""}第1巡、交渉権を獲得したのは</p>
 <h2 id="call" tabindex="-1">${car.maker} ${car.name}</h2><p class="what">${look(car).kind}</p>
 <div class="drive">${silhouette(car)}</div><div class="bigplate">${plate(car, r.car.fit)}</div>
@@ -294,20 +294,20 @@ function showSpeech(r: Result, s: Speech) {
 const RELAX: Record<string, string> = { parking: "駐車場を、高さ制限のない場所に変える", people: "乗る人数を見直す（大人数の日だけレンタカーにする）", budget: "予算を上げる" };
 const COND: Record<string, string> = { parking: "駐車場の高さ", people: "乗る人数", budget: "予算" };
 function showOfftopic() {
-  stageIn.innerHTML = `<article class="res"><p class="sub">協議の結果</p><h2 id="call" tabindex="-1">どのクルマも、首をかしげています</h2>
+  stageIn.innerHTML = `${gap()}<article class="res"><p class="sub">協議の結果</p><h2 id="call" tabindex="-1">どのクルマも、首をかしげています</h2>
 <p style="margin-top:1rem">あなたの話が聞こえませんでした。家族のこと、休みの日のこと、昔乗っていたクルマのことを教えてください。一言でも指名できます。</p>
 <div class="share"><button class="btn" data-close="words">自己紹介を書き直す</button></div></article>`;
   $("call").focus({ preventScroll: true });
 }
 function showBlocked(r: Result) {
-  stageIn.innerHTML = `<article class="res"><p class="sub">協議の結果</p><h2 id="call" tabindex="-1">条件に合うクルマが、1台もいませんでした</h2>
+  stageIn.innerHTML = `${gap()}<article class="res"><p class="sub">協議の結果</p><h2 id="call" tabindex="-1">条件に合うクルマが、1台もいませんでした</h2>
 <p style="margin-top:1rem">指名したかったクルマはいます。ただ、${(r.by ?? []).map((k) => COND[k]).join("と")}を全部満たすクルマがありません。</p>
 ${r.fixes?.length ? `<h3>どれか1つをゆるめると</h3><ul>${r.fixes.map((f) => `<li>${RELAX[f.slot]}と、${f.count}台が候補に戻ります</li>`).join("")}</ul>` : `<p>条件を2つ以上ゆるめると、候補が戻ってきます。</p>`}
 <div class="share">${(r.fixes?.length ? r.fixes.map((f) => f.slot) : r.by ?? []).map((k) => `<button class="btn" data-close="${k}">${COND[k]}の答えを変える</button>`).join("")}<button class="btn" data-close>もどる</button></div></article>`;
   $("call").focus({ preventScroll: true });
 }
 function showNone(r: Result) {
-  stageIn.innerHTML = `<article class="res"><p class="sub">協議の結果</p><h2 id="call" tabindex="-1">全車、指名を見送りました</h2>
+  stageIn.innerHTML = `${gap()}<article class="res"><p class="sub">協議の結果</p><h2 id="call" tabindex="-1">全車、指名を見送りました</h2>
 <div class="speech" style="margin-top:1.2rem">${r.byBudget ? "月1万円に収まるクルマが、40台の中にいませんでした。無理に買わず、必要な日だけ借りるのをおすすめします。月の予算を上げられるなら、答えを直してもう一度どうぞ。" : "いまのあなたは、クルマを持たないほうが身軽に暮らせそうです。必要な日だけ借りるのが、いちばん似合います。浮いたお金で、好きなことをしてください。"}</div>
 <h3>買い方は「買わずにカーシェアで」</h3><p>月2回、6時間ずつなら月1万円ほどが目安です。暮らしが変わったら、また会議を開いてください。</p>
 ${r.byBudget ? `<div class="share"><button class="btn" data-close="budget">予算の答えを変える</button></div>` : ""}
@@ -330,7 +330,7 @@ const roomSaved = (room: string) => { try { return JSON.parse(localStorage.getIt
 function nameForm(room: string | "new" | "empty") {
   const join = room !== "new" && room !== "empty", saved = join ? roomSaved(room) : null, withAnswers = room !== "empty";
   if (!stage.open) { stage.showModal(); document.body.style.overflow = "hidden"; }
-  stage.scrollTop = 0;
+  stage.classList.remove("d3s"); stage.scrollTop = 0;
   const send = async (nick: string, fail: (m: string) => void) => {
     try {
       const r = await fetch(join ? `/api/rooms/${room}/answer` : "/api/rooms", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: nick, token: saved?.token, ...(withAnswers ? { taps, text: told() } : {}) }) });
@@ -389,6 +389,23 @@ function hallState(): import("./stage3d").StageState {
     : { kind: "lineup" as const, title: "40台が、あなたの話を待っています", big: "クルマドラフト会議", sub: "答えるたびに、相性のいい1台が回転台に上がります", note: "", lines: [], hero: hero!, pic: null, who: [] };
   return { parked: {}, waiting: {}, pool: rest, passed: [], cue };
 }
+/** 1人版の指名会議も、3Dのときは会場で見せる。結果の画面は透かし、上の空き（#gap3s）を会場の窓にする */
+const d3s = () => stage.classList.contains("d3s");
+const gap = () => (d3s() ? `<div class="gap3s" id="gap3s" aria-hidden="true"></div>` : "");
+const lineupPool = () => [...new Set([...ranked, ...idle])].slice(0, 6);
+function hallRound() {
+  if (!hall) return;
+  stage.classList.add("d3s");
+  hall.apply({ parked: {}, waiting: {}, pool: lineupPool(), passed: [], cue: { kind: "round", title: "第1巡選択希望オーナー", big: "あなた", sub: "40台が協議しています", note: "", lines: [], hero: null, pic: null, who: [] } }, true);
+}
+function hallVerdict(m: Result) {
+  if (!hall || !d3s()) return;
+  const car = !m.offtopic && !m.blocked && !m.none ? CAR_BY_ID.get(m.car.id) : undefined;
+  const cue: import("./stage3d").StageCue = car
+    ? { kind: "won", title: `${m.split ? "決選投票の末、" : ""}第1巡 交渉権獲得`, big: car.name, sub: `${car.maker}　買い方は「${BUY_LABEL[m.buy]}」`, note: "", lines: [], hero: car.id, pic: car.id, who: [] }
+    : { kind: "lineup", title: "協議の結果", big: m.offtopic ? "全車、首をかしげています" : m.blocked ? "条件に合うクルマなし" : "全車、指名見送り", sub: "", note: "", lines: [], hero: null, pic: null, who: [] };
+  hall.apply({ parked: {}, waiting: {}, pool: car ? m.others.map((o) => o.id).filter((id) => id !== car.id) : lineupPool(), passed: [], cue }, true);
+}
 function toHall(top: string[], none = false) { ranked = top; allOut = none; hall?.apply(hallState(), true); }
 function label() { view3d.textContent = hallLoading ? "読み込み中…" : hall ? "ふつうの画面にもどす" : "3Dの会場で答える"; }
 async function hallOn() {
@@ -398,7 +415,7 @@ async function hallOn() {
     const url = "/stage3d.js", mod = (await import(url)) as StageMod;
     if (localStorage.getItem("kd:hall") !== "3d") return; // 読み込み中に戻された
     const host = document.createElement("div"); host.id = "hall3d"; document.body.prepend(host); document.body.classList.add("d3h");
-    hall = mod.createStage(host, [], calm, { window: () => road, maxFps: 30 });
+    hall = mod.createStage(host, [], calm, { window: () => (stage.open && document.getElementById("gap3s")) || road, maxFps: 30 });
     hall.apply(hallState(), false); hall.suspend(stage.open);
   } catch { localStorage.setItem("kd:hall", "2d"); hallOff(); } finally { hallLoading = false; label(); }
 }
@@ -407,8 +424,8 @@ if (gl) {
   view3d.hidden = false; label();
   view3d.addEventListener("click", () => { const on = !hall && !hallLoading; localStorage.setItem("kd:hall", on ? "3d" : "2d"); if (on) void hallOn(); else hallOff(); });
   if (localStorage.getItem("kd:hall") === "3d") requestAnimationFrame(() => void hallOn());
-  // 結果の画面を重ねているあいだは、会場を描かない
-  new MutationObserver(() => hall?.suspend(stage.open)).observe(stage, { attributes: true, attributeFilter: ["open"] });
+  // 結果の画面で会場を隠しているあいだ（部屋を作るときなど）は、会場を描かない
+  new MutationObserver(() => hall?.suspend(stage.open && !d3s())).observe(stage, { attributes: true, attributeFilter: ["open", "class"] });
 }
 
 /* ---- はじめの表示 ---- */

@@ -189,3 +189,16 @@ body.d3h .how{margin-bottom:1rem}
 
 @media(min-width:60rem){body.d3h .road{height:clamp(7rem,100vh - 36rem,15rem)}}
 body.d3h .lot{background:rgb(30 36 42/.78);backdrop-filter:blur(3px)}
+/* 1人版の指名会議を、3Dの会場で見せる */
+.stage.d3s{background:transparent}
+.stage.d3s::backdrop{background:transparent}
+body:has(.stage.d3s[open]) :is(.top,.layout,.how,.bar){visibility:hidden}
+.d3s #stage-in{padding-bottom:0}
+.d3s .call{min-height:calc(100dvh - 4.4rem);align-content:end;gap:.8rem}
+.d3s .call .sign{font-size:1rem;padding:.7rem 1rem}
+.d3s .call .sign b{display:inline;margin-left:.4rem;font-size:1.4rem}
+.d3s .call>p{padding:.9rem 1rem;border-radius:10px;background:#fff}
+.d3s .lamps i{background:#5d6b80}
+.gap3s{height:clamp(13rem,50dvh,30rem)}
+.d3s .drive{display:none}
+.d3s .res{margin:0 -1rem;padding:1.3rem 1rem 3rem;border-radius:16px 16px 0 0;background:var(--ground);box-shadow:0 -12px 40px rgb(0 0 0/.55)}
