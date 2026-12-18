@@ -538,10 +538,11 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
   hook(el, true);
   /* 窓の場面の画。大型画面と回転台の車が両方、窓に収まるまで引く（向きごとに、要所の点が窓の内側に入る距離を二分探索で探す） */
   const KEY = [v(T.x - TT_R, TT_H, T.z), v(T.x + TT_R, TT_H, T.z), v(T.x, TT_H, T.z + TT_R), v(T.x, 2, T.z), v(-6, 2.9, SCREEN_Z), v(6, 2.9, SCREEN_Z), v(0, 14.3, SCREEN_Z), v(-6.5, 13.4, SCREEN_Z), v(6.5, 13.4, SCREEN_Z)];
-  const AT = v(0, 4.4, -12.5), fw = new THREE.Vector3(), rt = new THREE.Vector3(), upv = new THREE.Vector3(), q3 = new THREE.Vector3(), dir3 = new THREE.Vector3();
-  function fitDist(dir: V3, tw: number, th: number) {
+  const NEAR = [v(T.x - TT_R, TT_H, T.z), v(T.x + TT_R, TT_H, T.z), v(T.x, TT_H, T.z + TT_R), v(T.x, TT_H, T.z - TT_R), v(T.x, 2, T.z)];
+  const AT = v(0, 4.4, -12.5), AT_NEAR = v(T.x, 0.9, T.z), fw = new THREE.Vector3(), rt = new THREE.Vector3(), upv = new THREE.Vector3(), q3 = new THREE.Vector3(), dir3 = new THREE.Vector3();
+  function fitDist(dir: V3, tw: number, th: number, at: V3, keys: V3[]) {
     fw.copy(dir).negate(); rt.crossVectors(fw, UP).normalize(); upv.crossVectors(rt, fw);
-    const ok = (d: number) => KEY.every((p) => { q3.copy(p).sub(AT).addScaledVector(dir, -d); const z = q3.dot(fw); return z > 0.5 && Math.abs(q3.dot(rt) / z) <= tw && Math.abs(q3.dot(upv) / z) <= th; });
+    const ok = (d: number) => keys.every((p) => { q3.copy(p).sub(at).addScaledVector(dir, -d); const z = q3.dot(fw); return z > 0.5 && Math.abs(q3.dot(rt) / z) <= tw && Math.abs(q3.dot(upv) / z) <= th; });
     let lo = 4, hi = 34; if (ok(lo)) return lo;
     for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2; if (ok(m)) hi = m; else lo = m; }
     return hi;
@@ -578,13 +579,16 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
     ringGlow = lerp(ringGlow, heroOn ? 1.6 : 0.7, 1 - Math.exp(-dt * 2)); ringMat.color.set(CYAN).multiplyScalar(ringGlow * 1.3); ttMat.emissiveIntensity = 0.25 + ringGlow * 0.35;
     // 光
     const party = cue.kind === "intro" || cue.kind === "round" || cue.kind === "together" || cue.kind === "opened" || cue.kind === "won";
-    for (const b of heroBeams) b.goal = heroOn ? 0.4 : 0.1;
+    // 窓の場面（1人版）は車に寄って見るので、光の筋を弱め、光のにじみ（ブルーム）を切る。にじみが窓いっぱいに靄をかけ、車が見えにくくなる
+    const near = cue.kind === "lineup" || cue.kind === "won";
+    for (const b of heroBeams) b.goal = heroOn ? (near ? 0.07 : 0.4) : 0.1 * (near ? 0.5 : 1);
+    if (bloom.enabled) bloom.strength = lerp(bloom.strength, near ? 0 : 0.6, 1 - Math.exp(-dt * 3));
     sweep.forEach((b, i) => {
-      b.goal = party ? 0.3 : 0.05;
+      b.goal = party ? (near ? 0.1 : 0.3) : near ? 0.03 : 0.05;
       if (!calm) { b.to.set(Math.sin(time * 0.45 + i * 1.7) * 9, 0, -6 + Math.cos(time * 0.38 + i * 2.3) * 7); aim(b); }
     });
     for (const b of beams) { b.level = lerp(b.level, b.goal, 1 - Math.exp(-dt * 3)); b.mat.uniforms.strength!.value = b.level; }
-    key.intensity = lerp(key.intensity, heroOn ? 700 : 400, 1 - Math.exp(-dt * 2));
+    key.intensity = lerp(key.intensity, heroOn ? (near ? 480 : 700) : 400, 1 - Math.exp(-dt * 2));
     flash = Math.max(0, flash - dt * 1.8); scrMat.color.setScalar(0.88 + flash * 0.7);
     // 人
     for (const p of people) {
@@ -602,8 +606,10 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
       // 正面やや上から、ゆっくり左右に揺れて見る。指で動かすと、まわりを回る
       const a = (calm ? 0 : Math.sin(time * 0.12) * 0.16) + yawOff * 2.4, e = clamp(0.1 + pitchOff * 1.3, 0.02, 0.85);
       dir3.set(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e));
-      const d = fitDist(dir3, Math.tan(hf / 2) * (r.width / W) * 0.94, Math.tan(vf / 2) * (r.height / H) * 0.94);
-      wantAt.copy(AT); want.copy(AT).addScaledVector(dir3, d); want.set(clamp(want.x, -21.5, 21.5), clamp(want.y, 0.6, 15), clamp(want.z, -22, 19));
+      const tw = Math.tan(hf / 2) * (r.width / W) * 0.94, th = Math.tan(vf / 2) * (r.height / H) * 0.94;
+      let at = AT, d = fitDist(dir3, tw, th, AT, KEY);
+      if (d > 27) { at = AT_NEAR; d = fitDist(dir3.set(Math.sin(a) * Math.cos(e + 0.12), Math.sin(e + 0.12), Math.cos(a) * Math.cos(e + 0.12)), tw, th, AT_NEAR, NEAR); } // 窓が小さく、壁まで下がっても大型画面が収まらないときは、車だけを映す
+      wantAt.copy(at); want.copy(at).addScaledVector(dir3, d); want.set(clamp(want.x, -21.5, 21.5), clamp(want.y, 0.6, 15), clamp(want.z, -22, 19));
       camera.setViewOffset(W, H, W / 2 - (r.left + r.width / 2), H / 2 - (r.top + r.height / 2), W, H); offset = true;
     } else {
       if (offset) { camera.clearViewOffset(); offset = false; }
