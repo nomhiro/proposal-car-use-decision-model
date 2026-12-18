@@ -412,19 +412,22 @@ function label() { view3d.textContent = hallLoading ? "読み込み中…" : hal
 async function hallOn() {
   if (hall || hallLoading) return;
   hallLoading = true; label();
+  // 読み込みを待たずに会場の枠に切り替える。あとから画面の並びがずれないように
+  const host = document.createElement("div"); host.id = "hall3d"; document.body.prepend(host); document.body.classList.add("d3h");
   try {
     const url = "/stage3d.js", mod = (await import(url)) as StageMod;
-    if (localStorage.getItem("kd:hall") !== "3d") return; // 読み込み中に戻された
-    const host = document.createElement("div"); host.id = "hall3d"; document.body.prepend(host); document.body.classList.add("d3h");
+    if (!want3d() || !host.isConnected) return; // 読み込み中に戻された
     hall = mod.createStage(host, [], calm, { window: () => (stage.open && document.getElementById("gap3s")) || road, maxFps: 30 });
     hall.apply(hallState(), false); hall.suspend(stage.open);
   } catch { localStorage.setItem("kd:hall", "2d"); hallOff(); } finally { hallLoading = false; label(); }
 }
+/** はじめから3Dで見せる。「ふつうの画面にもどす」を押した人と、通信量を減らす設定の人だけ2Dにする */
+const want3d = () => { const v = localStorage.getItem("kd:hall"); return v === "3d" || (v !== "2d" && !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData); };
 function hallOff() { hall?.dispose(); hall = null; document.getElementById("hall3d")?.remove(); document.body.classList.remove("d3h"); label(); }
 if (gl) {
   view3d.hidden = false; label();
   view3d.addEventListener("click", () => { const on = !hall && !hallLoading; localStorage.setItem("kd:hall", on ? "3d" : "2d"); if (on) void hallOn(); else hallOff(); });
-  if (localStorage.getItem("kd:hall") === "3d") requestAnimationFrame(() => void hallOn());
+  if (want3d()) void hallOn();
   // 結果の画面で会場を隠しているあいだ（部屋を作るときなど）は、会場を描かない
   new MutationObserver(() => hall?.suspend(stage.open && !d3s())).observe(stage, { attributes: true, attributeFilter: ["open", "class"] });
 }
