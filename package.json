@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild web/main.ts --bundle --minify --format=esm --target=es2022 --outfile=public/app.js && esbuild web/room.ts --bundle --minify --format=esm --target=es2022 --outfile=public/room.js && esbuild web/stage3d.ts --bundle --minify --format=esm --target=es2022 --outfile=public/stage3d.js",
+    "build": "esbuild web/main.ts --bundle --minify --format=esm --target=es2022 --outfile=public/app.js && esbuild web/room.ts --bundle --minify --format=esm --target=es2022 --outfile=public/room.js && esbuild web/stage3d.ts --bundle --minify --format=esm --target=es2022 --outfile=public/stage3d.js && esbuild web/admin.ts --bundle --minify --format=esm --target=es2022 --outfile=public/admin.js",
     "dev": "npm run build && wrangler dev",
     "check": "tsc --noEmit && vitest run",
     "types": "wrangler types",

@@ -8,3 +8,4 @@ worker-configuration.d.ts
 eval/out/
 __pycache__/
 public/stage3d.js
+public/admin.js

@@ -8,6 +8,7 @@ import { choose, type Stage } from "../shared/flow";
 import { cleanName, seatFrom } from "../shared/room";
 import { newToken, roomId } from "./room";
 import { badNumbers, checkQuestions, checkState, template } from "../shared/check";
+import { sameKey } from "../shared/secret";
 export { Ledger } from "./ledger";
 export { Room } from "./room";
 
@@ -34,6 +35,8 @@ function toProfile(b: Record<string, unknown>): Profile | null {
 const decisionCfg = (env: Env, deployment: string) => ({ endpoint: env.DECISION_ENDPOINT, key: env.AZURE_KEY, deployment });
 const llmCfg = (env: Env) => ({ endpoint: env.LLM_ENDPOINT, key: env.AZURE_KEY, deployment: env.LLM_DEPLOYMENT, effort: "none" as const });
 const ledger = (env: Env) => env.LEDGER.get(env.LEDGER.idFromName("v2"));
+/** 件数を裏で数える。数え損ねても、利用者への返事は止めない */
+const tally = (env: Env, ctx: ExecutionContext, ...keys: string[]) => ctx.waitUntil(ledger(env).count(keys).catch((e) => log("ledger_failed", { keys, error: String(e) })));
 // 上限に達したかどうかの控え。Ledger への問い合わせを毎回待たないため（個人の情報ではない）
 const closedUntil = { scout: 0, draft: 0 };
 
@@ -106,17 +109,19 @@ function draft(p: Profile, env: Env, ctx: ExecutionContext, colo: unknown): Resp
     if (kind === "blocked") {
       const fixes = relax(slots);
       await send({ type: "result", blocked: true, by: blockers(slots), fixes, stages, ms: Date.now() - t0 });
+      await ledger(env).count(["out:blocked"]);
       log("draft", { blocked: fixes.map((f) => f.slot), ms: Date.now() - t0, colo });
       return;
     }
     if (kind === "none") {
       await send({ type: "result", none: true, byBudget, stages, ms: Date.now() - t0 });
-      await ledger(env).record(NO_DRAFT);
+      await ledger(env).count([`car:${NO_DRAFT}`, "out:none"]);
       log("draft", { none: true, ms: Date.now() - t0, colo });
       return;
     }
     if (kind === "offtopic") {
       await send({ type: "result", offtopic: true, stages, ms: Date.now() - t0 });
+      await ledger(env).count(["out:offtopic"]);
       log("draft", { offtopic: true, ms: Date.now() - t0, colo });
       return;
     }
@@ -129,7 +134,7 @@ function draft(p: Profile, env: Env, ctx: ExecutionContext, colo: unknown): Resp
     });
     const { speech, by } = await writePitch(env, state, car, buy, options, llmOk, stages);
     await send({ type: "speech", ...speech, by, stages, ms: Date.now() - t0 });
-    await ledger(env).record(car.id);
+    await ledger(env).count([`car:${car.id}`, "out:car", `buy:${buy.buy}`, `by:${by}`, ...(split ? ["split"] : [])]);
     log("draft", { car: car.id, buy: buy.buy, split, by, safe, ms: Date.now() - t0, stages: stages.map((s) => [s.by, s.ms, s.tokens]), colo });
   };
   ctx.waitUntil(run().catch(async (e) => {
@@ -166,7 +171,7 @@ async function rooms(req: Request, url: URL, env: Env, ctx: ExecutionContext): P
     if (!name) return fail(400, "名前を入れてください。");
     if (p && closed("draft", env, ctx)) return fail(503, CLOSED.draft);
     const first = p ? await seatOf(p, name, env) : null, hostId = crypto.randomUUID().slice(0, 8);
-    log("room_create", { answered: !!p });
+    log("room_create", { answered: !!p }); tally(env, ctx, "room:create");
     for (let i = 0; i < 3; i++) {
       const rid = roomId(), t = newToken();
       if (await room(env, rid).create(hostId, name, t, first)) return json({ room: rid, token: t, me: first ? hostId : null, name });
@@ -182,7 +187,7 @@ async function rooms(req: Request, url: URL, env: Env, ctx: ExecutionContext): P
     if (closed("draft", env, ctx)) return fail(503, CLOSED.draft);
     if (!(await room(env, id).view(null))) return fail(404, "部屋が見つかりません。期限が切れたかもしれません。");
     const { seat, slots } = await seatOf(p, name, env), token = t ?? newToken();
-    log("room_answer", { pass: seat.pass ?? null });
+    log("room_answer", { pass: seat.pass ?? null }); tally(env, ctx, "room:answer");
     const r = await room(env, id).answer(seat, slots, token);
     return r.ok ? json({ room: id, token, me: r.me, name: r.name }) : fail(409, r.error);
   }
@@ -206,6 +211,15 @@ async function rooms(req: Request, url: URL, env: Env, ctx: ExecutionContext): P
     return json(pitch);
   }
   return fail(404, "見つかりません。");
+}
+/** 管理用の集計。鍵（ADMIN_KEY）を知っている人だけが読める。鍵が違えば、ないものとして返す */
+async function admin(req: Request, env: Env) {
+  const { success } = await env.DRAFT_LIMIT.limit({ key: `admin:${req.headers.get("cf-connecting-ip") ?? "local"}` });
+  if (!success) return fail(429, "少し急ぎすぎです。1分ほど待ってからもう一度どうぞ。");
+  const given = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, ""), key = env.ADMIN_KEY ?? "";
+  if (key.length < 32 || !(await sameKey(given, key))) return fail(404, "見つかりません。");
+  const caps = { scout: Number(env.SCOUT_PER_DAY), draft: Number(env.DRAFT_PER_DAY), llm: Number(env.LLM_PER_DAY) };
+  return json({ ...(await ledger(env).stats(30)), caps }, 200, { "x-robots-tag": "noindex" });
 }
 /** 部屋のページ。招待のリンクに名前を出さない */
 async function roomPage(url: URL, env: Env) {
@@ -240,6 +254,7 @@ export default {
       if (url.pathname.startsWith("/r/")) return await shared(url, env);
       if (url.pathname === "/api/top") return json(await ledger(env).top(), 200, { "cache-control": "public, max-age=30" });
       if (url.pathname === "/api/assumptions") return json(ASSUMPTIONS);
+      if (url.pathname === "/api/admin") return await admin(req, env);
       if (url.pathname.startsWith("/g/")) return await roomPage(url, env);
       if (url.pathname.startsWith("/api/rooms")) {
         if (req.method === "POST") {

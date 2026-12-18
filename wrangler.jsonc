@@ -25,5 +25,5 @@
     { "name": "DRAFT_LIMIT", "namespace_id": "2602", "simple": { "limit": 20, "period": 60 } }
   ],
   "observability": { "enabled": true, "traces": { "enabled": true }, "logs": { "invocation_logs": true } },
-  "secrets": { "required": ["AZURE_KEY"] }
+  "secrets": { "required": ["AZURE_KEY", "ADMIN_KEY"] }
 }
