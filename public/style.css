@@ -210,3 +210,28 @@ body:has(.stage.d3s[open]) :is(.top,.layout,.how,.bar){visibility:hidden}
   .d3s #stage-in:has(>.gap3s){grid-template-rows:none;grid-template-columns:1fr min(32rem,40%)}
   .d3s #stage-in>.res{padding:1.6rem 1.4rem 3rem;border-radius:16px 0 0 16px;box-shadow:-12px 0 40px rgb(0 0 0/.55)}
 }
+/* クリスマス仕様。body の class="xmas" を外すと、元の青い看板に戻る */
+.xmas-tag{display:none}
+body.xmas{--sign:#0e5a3a;--ground:#e6ece8;--road:#34453d}
+body.xmas .xmas-tag{display:block;margin-bottom:.15rem;font:800 .8rem/1.3 var(--round);letter-spacing:.14em;color:#ffd37a}
+body.xmas .chips button:hover,body.xmas .opts button:hover,body.xmas .host:hover{background:#e0f0e7}
+/* 雪。内容のうしろ（白い面の下）を、ゆっくり落ちる。3D会場では、会場の雪があるので出さない */
+body.xmas::before{content:"";position:fixed;z-index:-1;left:0;right:0;top:-260px;bottom:0;pointer-events:none;animation:snowfall 22s linear infinite;
+  background-size:260px 260px;
+  background-image:radial-gradient(circle at 40px 30px,#fff 0 2.5px,rgb(120 160 190/.55) 3.2px,transparent 5px),radial-gradient(circle at 150px 90px,#fff 0 3.5px,rgb(120 160 190/.5) 4.3px,transparent 6.5px),radial-gradient(circle at 220px 170px,#fff 0 2px,rgb(120 160 190/.55) 2.8px,transparent 4.5px),radial-gradient(circle at 90px 200px,#fff 0 3px,rgb(120 160 190/.5) 3.8px,transparent 6px),radial-gradient(circle at 20px 120px,#fff 0 2px,rgb(120 160 190/.55) 2.8px,transparent 4.5px),radial-gradient(circle at 190px 20px,#fff 0 2.5px,rgb(120 160 190/.5) 3.2px,transparent 5px)}
+@keyframes snowfall{to{transform:translateY(260px)}}
+body.xmas.d3h::before{display:none}
+/* 看板：上に豆電球、ふちに雪 */
+body.xmas .top .sign{position:relative}
+body.xmas .top .sign::before{content:"";position:absolute;left:14px;right:14px;top:-.5rem;height:.9rem;pointer-events:none;animation:twinkle 1.8s ease-in-out infinite alternate;
+  background:radial-gradient(circle at .75rem 50%,#ff4455 .3rem,transparent .36rem),radial-gradient(circle at 2.25rem 50%,#ffc45c .3rem,transparent .36rem),radial-gradient(circle at 3.75rem 50%,#4be08f .3rem,transparent .36rem),radial-gradient(circle at 5.25rem 50%,#fff .3rem,transparent .36rem),radial-gradient(circle at 6.75rem 50%,#5aa9ff .3rem,transparent .36rem);background-size:7.5rem .9rem;background-repeat:repeat-x}
+body.xmas .top .sign::after{content:"";position:absolute;left:14px;right:14px;top:3px;height:.55rem;pointer-events:none;
+  background:radial-gradient(circle at 1rem 0,#fff .5rem,transparent .55rem) 0 0/2.3rem .55rem repeat-x,radial-gradient(circle at 1.7rem 0,#fff .32rem,transparent .37rem) 0 0/3.1rem .45rem repeat-x}
+@keyframes twinkle{from{opacity:.7}to{opacity:1}}
+body.xmas .lamps i:nth-child(2){animation-name:lamp-g}
+@keyframes lamp-g{0%,60%,100%{background:#9aa2a5}30%{background:#1f8f54}}
+body.xmas.d3h .road{border-color:rgb(255 211 122/.7);box-shadow:inset 0 0 28px rgb(255 190 90/.22)}
+body.xmas.d3h .view3d{border-color:#ffd37a}
+@media(max-width:59.99rem){body.xmas.going .xmas-tag{display:none}}
+@media(max-width:59.99rem) and (max-height:45rem){body.xmas .xmas-tag{display:none}}
+@media(prefers-reduced-motion:reduce){body.xmas .top .sign::after{animation:none}}

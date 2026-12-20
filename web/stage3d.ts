@@ -30,7 +30,9 @@ type V3 = THREE.Vector3;
 const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const UP = v(0, 1, 0);
 const FONT = '"M PLUS Rounded 1c", "BIZ UDPGothic", sans-serif';
-const BG = 0x03050b, CYAN = 0x3cc0ff, BLUE = 0x2f6bff, GOLD = 0xffc45c, RED = 0xff2d48;
+const XMAS = true; // クリスマス仕様。false にすると、元の青い会場に戻る
+const BG = 0x03050b, GOLD = 0xffc45c, RED = 0xff2d48, CYAN = XMAS ? 0x23d47c : 0x3cc0ff, BLUE = XMAS ? 0xff3b4e : 0x2f6bff; // クリスマスでは、青い光を緑と赤に替える
+const MARK_Y = XMAS ? 2.72 : 2.35; // 「あなた」の印。サンタ帽をかぶるので、少し高く
 const T = v(0, 0, -7); // 回転台の中心
 const R_BAY = 11, R_APRON = 7.4, R_TOTEM = 14.4, TT_R = 3.3, TT_H = 0.2, POOL_Z = -19.5, SCREEN_Z = -24, WALL_Z = -25.6, GATE_Z = -31;
 const SHIRTS = [0xe9a23b, 0x6aa6d6, 0x7cbf8e, 0xd77a8f, 0x9c88d4, 0xe3c84e, 0x5fb7b0, 0xe58a5c];
@@ -50,6 +52,24 @@ function fit(x: CanvasRenderingContext2D, text: string, cx: number, y: number, m
   let s = size; x.font = `${weight} ${s}px ${FONT}`;
   while (x.measureText(text).width > maxW && s > 16) { s -= 3; x.font = `${weight} ${s}px ${FONT}`; }
   x.fillText(text, cx, y); return s;
+}
+
+/** クリスマスの大型画面：枠に豆電球を並べる */
+function xmasFrame(x: CanvasRenderingContext2D, W: number, H: number) {
+  x.save(); x.lineJoin = "round";
+  x.strokeStyle = "#0f5a35"; x.lineWidth = 18; x.strokeRect(24, 24, W - 48, H - 48);
+  x.strokeStyle = "#2a9a5e"; x.lineWidth = 5; x.setLineDash([9, 13]); x.strokeRect(24, 24, W - 48, H - 48); x.setLineDash([]);
+  const cols = ["#ff4455", "#ffc45c", "#4be08f", "#ffffff", "#5aa9ff"]; let k = 0;
+  const bulb = (px: number, py: number) => { const c = cols[k++ % cols.length]!; x.shadowColor = c; x.shadowBlur = 16; x.fillStyle = c; x.beginPath(); x.arc(px, py, 9, 0, Math.PI * 2); x.fill(); };
+  for (let px = 56; px < W - 40; px += 56) { bulb(px, 24); bulb(px, H - 24); }
+  for (let py = 80; py < H - 60; py += 56) { bulb(24, py); bulb(W - 24, py); }
+  x.restore();
+}
+/** 大型画面の雪（文字のうしろに、うっすら） */
+function xmasSnow(x: CanvasRenderingContext2D, W: number, H: number) {
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; x.save(); x.fillStyle = "#fff";
+  for (let i = 0; i < 80; i++) { x.globalAlpha = 0.1 + rnd() * 0.2; x.beginPath(); x.arc(60 + rnd() * (W - 120), 60 + rnd() * (H - 120), 2 + rnd() * 4, 0, Math.PI * 2); x.fill(); }
+  x.restore();
 }
 
 /* ---- 光の柱。円すいを足し算で重ねるだけの、軽いにせもの ---- */
@@ -89,7 +109,7 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
   const fill = add(new THREE.DirectionalLight(0xbcd0ff, 0.55)); fill.position.set(0, 12, 18);
   const key = add(new THREE.SpotLight(0xffffff, 700, 40, 0.42, 0.55, 2)); key.position.set(0, 14, -3); key.target.position.copy(T); add(key.target);
   key.castShadow = hq; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0004;
-  for (const [x, c] of [[-14, 0x2f8bff], [14, 0xff3d8b]] as const) { const s = add(new THREE.SpotLight(c, 420, 45, 0.45, 0.7, 2)); s.position.set(x, 9, -18); s.target.position.copy(T); add(s.target); }
+  for (const [x, c] of [[-14, XMAS ? 0x2fd27a : 0x2f8bff], [14, XMAS ? 0xff3347 : 0xff3d8b]] as const) { const s = add(new THREE.SpotLight(c, 420, 45, 0.45, 0.7, 2)); s.position.set(x, 9, -18); s.target.position.copy(T); add(s.target); }
 
   /* 床。広い端末では鏡面に映し込み、上に半透明の床を重ねてつやを出す */
   const tile = (() => {
@@ -124,9 +144,11 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
   for (const sx of [-1, 1]) for (let z = -22; z <= 14; z += 4) mesh(new THREE.BoxGeometry(0.08, 9, 0.18), (z / 4) % 2 ? blueLine : cyanLine, sx * 22.95, 6.5, z);
   // 横の壁の幕
   const banner = (() => {
-    const [c, x] = canvas(1400, 260), g = x.createLinearGradient(0, 0, 1400, 0); g.addColorStop(0, "#0b3f9e"); g.addColorStop(1, "#0a2a6a");
-    x.fillStyle = g; x.fillRect(0, 0, 1400, 260); x.strokeStyle = "#7fd3ff"; x.lineWidth = 8; x.strokeRect(14, 14, 1372, 232);
-    x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle"; fit(x, "クルマドラフト会議", 700, 136, 1240, 150); return keep(texOf(c));
+    const [c, x] = canvas(1400, 260), g = x.createLinearGradient(0, 0, 1400, 0); g.addColorStop(0, XMAS ? "#a3122a" : "#0b3f9e"); g.addColorStop(1, XMAS ? "#650b1b" : "#0a2a6a");
+    x.fillStyle = g; x.fillRect(0, 0, 1400, 260); x.strokeStyle = XMAS ? "#ffd37a" : "#7fd3ff"; x.lineWidth = 8; x.strokeRect(14, 14, 1372, 232);
+    x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle";
+    if (XMAS) { x.fillStyle = "#ffe3a0"; fit(x, "Merry Christmas", 700, 62, 900, 56); x.fillStyle = "#fff"; fit(x, "クルマドラフト会議", 700, 168, 1240, 118); } else fit(x, "クルマドラフト会議", 700, 136, 1240, 150);
+    return keep(texOf(c));
   })();
   const bannerMat = keep(new THREE.MeshBasicMaterial({ map: banner, toneMapped: false })); bannerMat.color.setScalar(0.8);
   for (const sx of [-1, 1]) { const b = mesh(new THREE.PlaneGeometry(14, 2.6), bannerMat, sx * 22.9, 11.5, -6); b.rotation.y = -sx * Math.PI / 2; }
@@ -182,6 +204,8 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
   const frameGeo = [new THREE.BoxGeometry(0.08, 0.01, 5.8), new THREE.BoxGeometry(2.9, 0.01, 0.08)];
   const body = { leg: new THREE.CapsuleGeometry(0.1, 0.6, 4, 8), torso: new THREE.CapsuleGeometry(0.27, 0.5, 4, 12), arm: new THREE.CapsuleGeometry(0.075, 0.5, 4, 8), head: new THREE.SphereGeometry(0.23, 20, 14), hair: new THREE.SphereGeometry(0.245, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2) };
   const dark = std(0x1c2230), skin = std(0xf0cfb2, { roughness: 0.5 }), totemBox = new THREE.BoxGeometry(1.7, 3.84, 0.24), totemFace = new THREE.PlaneGeometry(1.6, 3.6), totemMat = std(0x0c111b, { metalness: 0.6, roughness: 0.4 });
+  const hatGeo = { cone: new THREE.ConeGeometry(0.22, 0.44, 14), brim: new THREE.TorusGeometry(0.22, 0.07, 8, 20), pom: new THREE.SphereGeometry(0.075, 10, 8) };
+  const hatRed = std(0xc81e34, { roughness: 0.8 }), hatWhite = std(0xfafafa, { roughness: 0.9 });
   const people = bays.map((b) => {
     // 床の枠
     const frame = new THREE.Group(), lineMat = keep(new THREE.MeshBasicMaterial({ color: b.seat.me ? RED : 0x8fa4c8, toneMapped: false }));
@@ -200,8 +224,14 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
     for (const ax of [-0.36, 0.36]) { const a = new THREE.Mesh(body.arm, shirt); a.position.set(ax, 1.1, 0); a.rotation.z = ax > 0 ? 0.15 : -0.15; g.add(a); }
     const head = new THREE.Mesh(body.head, skin); head.position.y = 1.72; g.add(head);
     const hair = new THREE.Mesh(body.hair, dark); hair.position.y = 1.75; hair.rotation.x = -0.25; g.add(hair);
+    if (XMAS) { // サンタ帽
+      const hat = new THREE.Group(); hat.position.set(0, 1.9, 0); hat.rotation.z = 0.32;
+      const cone = new THREE.Mesh(hatGeo.cone, hatRed); cone.position.y = 0.2; hat.add(cone);
+      const brim = new THREE.Mesh(hatGeo.brim, hatWhite); brim.rotation.x = Math.PI / 2; hat.add(brim);
+      const pom = new THREE.Mesh(hatGeo.pom, hatWhite); pom.position.set(0, 0.42, 0); hat.add(pom); g.add(hat);
+    }
     let mark: THREE.Mesh | null = null;
-    if (b.seat.me) { mark = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.32, 4), glowMat(RED, 2.2)); mark.rotation.x = Math.PI; mark.position.y = 2.35; g.add(mark); }
+    if (b.seat.me) { mark = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.32, 4), glowMat(RED, 2.2)); mark.rotation.x = Math.PI; mark.position.y = MARK_Y; g.add(mark); }
     g.position.copy(T).addScaledVector(b.d, R_TOTEM - 1.1).addScaledVector(b.side, 1.45); g.rotation.y = Math.atan2(-b.d.x, -b.d.z); scene.add(g);
     const top = T.clone().addScaledVector(b.d, R_BAY - 0.5).setY(11.8), bm = beam(top, b.at.clone(), GOLD, 0.17, 0);
     return { ...b, x, tex, lineMat, g, shirt, mark, beam: bm, sig: "", status: { waiting: [] as string[], passed: false } as { parked?: string; waiting: string[]; passed: boolean }, cheer: -9, base: g.position.clone() };
@@ -211,7 +241,7 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
     const sig = JSON.stringify(status); if (sig === p.sig && !force) return; p.sig = sig; p.status = status;
     const { x, seat } = p, me = seat.me;
     const g = x.createLinearGradient(0, 0, 0, 1152); g.addColorStop(0, "#101a2e"); g.addColorStop(1, "#060912"); x.fillStyle = g; x.fillRect(0, 0, 512, 1152);
-    x.fillStyle = status.passed ? "#3a4252" : me ? "#d31b33" : "#0b4ea2"; x.fillRect(0, 0, 512, 170);
+    x.fillStyle = status.passed ? "#3a4252" : me ? "#d31b33" : XMAS ? "#0f6b43" : "#0b4ea2"; x.fillRect(0, 0, 512, 170);
     x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#fff"; fit(x, me ? "あなた" : seat.pos || "参加者", 256, 88, 440, 64);
     fit(x, seat.name, 256, 330, 450, 132);
     x.fillStyle = "#93a6c6"; if (me) fit(x, seat.pos, 256, 450, 440, 50, 700);
@@ -230,11 +260,111 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
   }
   for (const p of people) drawTotem(p, p.status, true);
 
+  /* ---- クリスマス：ツリー、プレゼント、壁の飾り、雪。XMAS を false にすると全部なくなる ---- */
+  let xmasTick: ((dt: number, near: boolean, t: number) => void) | null = null;
+  if (XMAS) {
+    let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, m4 = new THREE.Matrix4();
+    const bulbCols = [0xff4455, 0xffc45c, 0x4be08f, 0xffffff, 0x5aa9ff].map((c) => new THREE.Color(c));
+    const twA = glowMat(0xffffff, 1.4), twB = glowMat(0xffffff, 1.4), bulbGeo = new THREE.SphereGeometry(0.075, 8, 6);
+    /** 豆電球の列。偶数番と奇数番が、交互にまたたく */
+    const bulbs = (parent: THREE.Object3D, pts: V3[]) => {
+      for (const par of [0, 1]) {
+        const list = pts.filter((_, i) => i % 2 === par); if (!list.length) continue;
+        const im = new THREE.InstancedMesh(bulbGeo, par ? twB : twA, list.length);
+        list.forEach((p, i) => { im.setMatrixAt(i, m4.makeTranslation(p.x, p.y, p.z)); im.setColorAt(i, bulbCols[(i * 2 + par) % bulbCols.length]!); });
+        parent.add(im);
+      }
+    };
+    /* ツリー。円すいを5段に重ね、飾りの玉と豆電球と星をつける */
+    const pine = std(0x0e5c35, { roughness: 0.92 }), trunkM = std(0x4a2f1c, { roughness: 0.9 });
+    const ornMat = keep(new THREE.MeshStandardMaterial({ roughness: 0.2, metalness: 0.75 })), ornGeo = new THREE.SphereGeometry(0.17, 14, 10);
+    const ornCols = [0xe0213a, 0xffc45c, 0xe0213a, 0x5aa9ff, 0xe8edf5].map((c) => new THREE.Color(c));
+    const starShape = new THREE.Shape();
+    for (let i = 0; i < 10; i++) { const r = i % 2 ? 0.3 : 0.75, a = Math.PI / 2 + (i * Math.PI) / 5, px = Math.cos(a) * r, py = Math.sin(a) * r; if (i) starShape.lineTo(px, py); else starShape.moveTo(px, py); }
+    const starGeo = new THREE.ExtrudeGeometry(starShape, { depth: 0.2, bevelEnabled: false }).translate(0, 0, -0.1), starMat = glowMat(GOLD, 1.6), stars: THREE.Mesh[] = [];
+    const tree = (x: number, z: number, h: number) => {
+      const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.48, 1.6, 12), trunkM); trunk.position.y = 0.8; g.add(trunk);
+      const tiers: { r: number; y0: number; ch: number }[] = [];
+      for (let i = 0; i < 5; i++) {
+        const t = i / 4, r = lerp(h * 0.36, h * 0.12, t), ch = h * 0.3, y0 = 1.2 + t * h * 0.6; tiers.push({ r, y0, ch });
+        const c = new THREE.Mesh(new THREE.ConeGeometry(r, ch, 32), pine); c.position.y = y0 + ch / 2; g.add(c);
+      }
+      const surface = (y: number) => tiers.reduce((m, t) => (y >= t.y0 && y <= t.y0 + t.ch ? Math.max(m, t.r * (1 - (y - t.y0) / t.ch)) : m), 0);
+      const star = new THREE.Mesh(starGeo, starMat); star.position.y = 1.2 + h * 0.9 + 0.5; g.add(star); stars.push(star);
+      const orn = new THREE.InstancedMesh(ornGeo, ornMat, small ? 26 : 52);
+      for (let i = 0; i < orn.count; i++) {
+        const t = tiers[Math.floor(rnd() * 5)]!, u = 0.1 + rnd() * 0.55, a = rnd() * Math.PI * 2, rr = t.r * (1 - u) + 0.08;
+        orn.setMatrixAt(i, m4.makeTranslation(Math.cos(a) * rr, t.y0 + u * t.ch, Math.sin(a) * rr)); orn.setColorAt(i, ornCols[i % ornCols.length]!);
+      }
+      g.add(orn);
+      const spiral: V3[] = [], M = small ? 40 : 72;
+      for (let j = 0; j < M; j++) { const t = j / (M - 1), y = 1.5 + t * h * 0.84, rr = surface(y) + 0.12, a = t * Math.PI * 2 * 6; spiral.push(v(Math.cos(a) * rr, y, Math.sin(a) * rr)); }
+      bulbs(g, spiral);
+    };
+    // 搬入口と並んだ車の外側、いちばん奥の両すみ（車の通り道と展示枠の外）
+    tree(-16.5, -21, 8.2); tree(16.5, -21, 8.2);
+
+    /* プレゼント。ツリーの根もとに積む */
+    const giftMats = [0xd62839, 0x1f9d57, 0xf2c14e, 0xf4f4f0, 0x2a6fdb].map((c) => std(c, { roughness: 0.5 })), ribbonMat = std(0xffd37a, { metalness: 0.5, roughness: 0.35 });
+    const giftGeo = new THREE.BoxGeometry(1, 1, 1), ribA = new THREE.BoxGeometry(1.02, 1.02, 0.16), ribB = new THREE.BoxGeometry(0.16, 1.02, 1.02), bowGeo = new THREE.SphereGeometry(0.15, 10, 8);
+    const gifts = (cx: number, cz: number, n: number) => {
+      for (let i = 0; i < n; i++) {
+        const size = 0.5 + rnd() * 0.6, a = Math.PI * (0.12 + 0.76 * rnd()), rad = 2.2 + rnd() * 1.9;
+        const b = new THREE.Mesh(giftGeo, giftMats[i % giftMats.length]!); b.scale.setScalar(size); b.position.set(cx + Math.cos(a) * rad, size / 2, cz + Math.sin(a) * rad); b.rotation.y = rnd() * Math.PI;
+        for (const geo of [ribA, ribB]) b.add(new THREE.Mesh(geo, ribbonMat));
+        const bow = new THREE.Mesh(bowGeo, ribbonMat); bow.position.y = 0.56; b.add(bow); scene.add(b);
+      }
+    };
+    gifts(-16.5, -21, 7); gifts(16.5, -21, 7);
+
+    /* 壁のリースと、壁沿いのガーランド */
+    const ringGeo = new THREE.TorusGeometry(0.95, 0.24, 10, 28), bowRed = std(0xd62839, { roughness: 0.5 }), bowWing = new THREE.SphereGeometry(0.2, 10, 8);
+    for (const sx of [-1, 1]) {
+      for (const z of [-8, 0, 8]) {
+        const w = new THREE.Group(); w.position.set(sx * 22.85, 6.4, z); w.rotation.y = -sx * Math.PI / 2; scene.add(w);
+        w.add(new THREE.Mesh(ringGeo, pine));
+        const knot = new THREE.Mesh(bowGeo, bowRed); knot.position.set(0, -0.92, 0.2); w.add(knot);
+        for (const k of [-1, 1]) { const wing = new THREE.Mesh(bowWing, bowRed); wing.scale.set(1.5, 0.8, 0.6); wing.position.set(k * 0.3, -0.92, 0.2); wing.rotation.z = k * 0.4; w.add(wing); }
+      }
+      for (let z = -22; z < 14; z += 4) {
+        const pts: V3[] = [], arc: V3[] = [];
+        for (let i = 0; i <= 8; i++) { const s = i / 8; arc.push(v(sx * 22.8, 10.9 - 0.9 * 4 * s * (1 - s), z + 4 * s)); }
+        for (let i = 1; i < 8; i++) pts.push(arc[i]!);
+        scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arc), 16, 0.07, 6), pine)); bulbs(scene, pts);
+      }
+    }
+    // 天井の輪にも、豆電球をひとまわり
+    bulbs(scene, Array.from({ length: 72 }, (_, i) => { const a = (i / 72) * Math.PI * 2; return v(T.x + Math.cos(a) * R_BAY, 11.55, T.z + Math.sin(a) * R_BAY); }));
+
+    /* 雪。足し算にせず、白の濃さも1以下に抑える（にじみと白とびを出さない） */
+    const SN = small ? 320 : 640, sp = new Float32Array(SN * 3), sph = new Float32Array(SN), spd = new Float32Array(SN);
+    const place = (i: number, top: boolean) => { sp[i * 3] = (rnd() - 0.5) * 44; sp[i * 3 + 1] = top ? 15 + rnd() * 2 : rnd() * 16; sp[i * 3 + 2] = -24 + rnd() * 41; };
+    for (let i = 0; i < SN; i++) { place(i, false); sph[i] = rnd() * 6.3; spd[i] = 0.45 + rnd() * 0.6; }
+    const snowGeo = keep(new THREE.BufferGeometry()), snowPos = new THREE.BufferAttribute(sp, 3); snowPos.setUsage(THREE.DynamicDrawUsage); snowGeo.setAttribute("position", snowPos);
+    const [sc, sx2] = canvas(64, 64), sg = sx2.createRadialGradient(32, 32, 0, 32, 32, 30); sg.addColorStop(0, "rgba(255,255,255,1)"); sg.addColorStop(0.5, "rgba(255,255,255,.7)"); sg.addColorStop(1, "rgba(255,255,255,0)"); sx2.fillStyle = sg; sx2.fillRect(0, 0, 64, 64);
+    const snowMat = keep(new THREE.PointsMaterial({ map: keep(texOf(sc)), size: 0.13, transparent: true, opacity: 0.75, depthWrite: false, sizeAttenuation: true }));
+    const snow = add(new THREE.Points(snowGeo, snowMat)); snow.frustumCulled = false;
+
+    xmasTick = (dt, near, t) => {
+      const k = calm ? 0 : Math.sin(t * 2.2) * 0.45, base = near ? 0.95 : 1.35;
+      twA.color.setScalar(base + k); twB.color.setScalar(base - k);
+      snowMat.opacity = lerp(snowMat.opacity, near ? 0.4 : 0.75, 1 - Math.exp(-dt * 3));
+      if (calm) return;
+      for (const s of stars) s.rotation.y += dt * 0.8;
+      for (let i = 0; i < SN; i++) {
+        sp[i * 3 + 1]! -= spd[i]! * dt; sp[i * 3]! += Math.sin(t * 0.6 + sph[i]!) * 0.25 * dt; sp[i * 3 + 2]! += Math.cos(t * 0.5 + sph[i]!) * 0.2 * dt;
+        if (sp[i * 3 + 1]! < 0) place(i, true);
+      }
+      snowPos.needsUpdate = true;
+    };
+  }
+
   /* 紙吹雪 */
   const CN = 900, cg = new THREE.PlaneGeometry(0.07, 0.13), cm = keep(new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false }));
   const conf = add(new THREE.InstancedMesh(cg, cm, CN)); conf.instanceMatrix.setUsage(THREE.DynamicDrawUsage); conf.frustumCulled = false;
   const cp = new Float32Array(CN * 3), cvel = new Float32Array(CN * 3), cax = new Float32Array(CN * 3), clife = new Float32Array(CN);
-  const palette = [0xffc45c, 0xffffff, 0x3cc0ff, 0xff4f6d, 0x6f8cff, 0xffe28a].map((c) => new THREE.Color(c));
+  const palette = (XMAS ? [0xffc45c, 0xffffff, 0x35d98a, 0xff4f6d, 0x2fb36a, 0xffe28a] : [0xffc45c, 0xffffff, 0x3cc0ff, 0xff4f6d, 0x6f8cff, 0xffe28a]).map((c) => new THREE.Color(c));
   const zero = new THREE.Matrix4().makeScale(0, 0, 0), mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), ax = new THREE.Vector3(), pv = new THREE.Vector3(), sv = new THREE.Vector3();
   for (let i = 0; i < CN; i++) { conf.setColorAt(i, palette[i % palette.length]!); conf.setMatrixAt(i, zero); }
   let ci = 0, alive = 0;
@@ -275,14 +405,14 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
   }
   function drawScreen() {
     const x = sx, W = 1600, H = 900, c = cue;
-    const g = x.createRadialGradient(W / 2, H * 0.35, 40, W / 2, H * 0.4, 980); g.addColorStop(0, "#1b4fae"); g.addColorStop(0.55, "#0a1f4d"); g.addColorStop(1, "#040816");
+    const g = x.createRadialGradient(W / 2, H * 0.35, 40, W / 2, H * 0.4, 980); g.addColorStop(0, XMAS ? "#1f7a4d" : "#1b4fae"); g.addColorStop(0.55, XMAS ? "#0d3b27" : "#0a1f4d"); g.addColorStop(1, XMAS ? "#04120c" : "#040816");
     x.fillStyle = g; x.fillRect(0, 0, W, H);
-    x.save(); x.globalAlpha = 0.09; x.strokeStyle = "#9fd3ff"; x.lineWidth = 2; for (let i = -H; i < W; i += 46) { x.beginPath(); x.moveTo(i, H); x.lineTo(i + H, 0); x.stroke(); } x.restore();
-    x.strokeStyle = "#5fc8ff"; x.lineWidth = 6; x.strokeRect(24, 24, W - 48, H - 48);
-    x.fillStyle = "#0b4ea2"; x.beginPath(); x.roundRect(56, 52, 430, 72, 12); x.fill(); x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle"; fit(x, "クルマドラフト会議", 271, 90, 390, 44);
+    x.save(); x.globalAlpha = 0.09; x.strokeStyle = XMAS ? "#d8ffe6" : "#9fd3ff"; x.lineWidth = 2; for (let i = -H; i < W; i += 46) { x.beginPath(); x.moveTo(i, H); x.lineTo(i + H, 0); x.stroke(); } x.restore();
+    if (XMAS) { xmasSnow(x, W, H); xmasFrame(x, W, H); } else { x.strokeStyle = "#5fc8ff"; x.lineWidth = 6; x.strokeRect(24, 24, W - 48, H - 48); }
+    x.fillStyle = XMAS ? "#c3172d" : "#0b4ea2"; x.beginPath(); x.roundRect(56, 52, 430, 72, 12); x.fill(); x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle"; fit(x, "クルマドラフト会議", 271, 90, 390, 44);
     const pic = c.pic ? picture(c.pic) : null, hasPic = !!pic && pic.complete && pic.naturalWidth > 0;
-    x.fillStyle = "#8fd4ff"; fit(x, c.title, W / 2, hasPic ? 205 : 250, 1300, 76);
-    x.save(); x.shadowColor = "rgba(95,200,255,.85)"; x.shadowBlur = 40; x.fillStyle = "#fff"; fit(x, c.big, W / 2, hasPic ? 345 : 420, 1420, hasPic ? 170 : 220); x.restore();
+    x.fillStyle = XMAS ? "#ffe9a8" : "#8fd4ff"; fit(x, c.title, W / 2, hasPic ? 205 : 250, 1300, 76);
+    x.save(); x.shadowColor = XMAS ? "rgba(255,196,92,.8)" : "rgba(95,200,255,.85)"; x.shadowBlur = 40; x.fillStyle = "#fff"; fit(x, c.big, W / 2, hasPic ? 345 : 420, 1420, hasPic ? 170 : 220); x.restore();
     if (c.sub) { x.fillStyle = "#e6eefc"; fit(x, c.sub, W / 2, hasPic ? 470 : 580, 1400, 64, 700); }
     if (c.note) { x.fillStyle = "#ffc45c"; fit(x, c.note, W / 2, hasPic ? 545 : 670, 1400, 52, 700); }
     if (c.lines.length) {
@@ -296,7 +426,7 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
     }
     if (hasPic) {
       const w = 760, h = (w * 224) / 520, gx = W / 2 - w / 2, gy = H - h - 40;
-      const glow = x.createRadialGradient(W / 2, gy + h * 0.92, 10, W / 2, gy + h * 0.92, w * 0.6); glow.addColorStop(0, "rgba(120,200,255,.45)"); glow.addColorStop(1, "rgba(120,200,255,0)");
+      const glow = x.createRadialGradient(W / 2, gy + h * 0.92, 10, W / 2, gy + h * 0.92, w * 0.6); glow.addColorStop(0, XMAS ? "rgba(255,205,130,.4)" : "rgba(120,200,255,.45)"); glow.addColorStop(1, XMAS ? "rgba(255,205,130,0)" : "rgba(120,200,255,0)");
       x.fillStyle = glow; x.fillRect(gx - 100, gy, w + 200, h + 40); x.drawImage(pic!, gx, gy, w, h);
     }
     scrTex.needsUpdate = true;
@@ -478,9 +608,9 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
     for (const p of people) {
       const c = time - p.cheer, jump = c < 1.8 && !calm ? Math.abs(Math.sin(c * 8)) * 0.42 * (1 - c / 1.8) : 0;
       p.g.position.y = p.base.y + jump + (calm ? 0 : Math.sin(time * 1.6 + p.i) * 0.015);
-      if (p.mark) { p.mark.rotation.y = time * 2; p.mark.position.y = 2.35 + (calm ? 0 : Math.sin(time * 3) * 0.06); }
+      if (p.mark) { p.mark.rotation.y = time * 2; p.mark.position.y = MARK_Y + (calm ? 0 : Math.sin(time * 3) * 0.06); }
     }
-    confetti(dt, time);
+    confetti(dt, time); xmasTick?.(dt, near, time);
     // カメラ
     const win = cue.kind === "lineup" || cue.kind === "won" ? opts.window?.() ?? null : null;
     if (win) {
