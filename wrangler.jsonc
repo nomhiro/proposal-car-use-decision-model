@@ -14,9 +14,9 @@
     "LLM_ENDPOINT": "https://aif-kuruma-draft-jpe.openai.azure.com",
     "LLM_DEPLOYMENT": "gpt-6-luna",
     "RUNOFF_DEPLOYMENT": "gpt-6-luna",
-    "SCOUT_PER_DAY": "100000",
-    "DRAFT_PER_DAY": "20000",
-    "LLM_PER_DAY": "3000"
+    "SCOUT_PER_DAY": "10000",
+    "DRAFT_PER_DAY": "1000",
+    "LLM_PER_DAY": "800"
   },
   "durable_objects": { "bindings": [{ "name": "LEDGER", "class_name": "Ledger" }, { "name": "ROOM", "class_name": "Room" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Ledger"] }, { "tag": "v2", "new_sqlite_classes": ["Room"] }],

@@ -275,48 +275,111 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
         parent.add(im);
       }
     };
-    /* ツリー。円すいを5段に重ね、飾りの玉と豆電球と星をつける */
-    const pine = std(0x0e5c35, { roughness: 0.92 }), trunkM = std(0x4a2f1c, { roughness: 0.9 });
-    const ornMat = keep(new THREE.MeshStandardMaterial({ roughness: 0.2, metalness: 0.75 })), ornGeo = new THREE.SphereGeometry(0.17, 14, 10);
-    const ornCols = [0xe0213a, 0xffc45c, 0xe0213a, 0x5aa9ff, 0xe8edf5].map((c) => new THREE.Color(c));
+    /* ツリー。枝を1本ずつ、下にたれた葉の房として並べる。飾りの玉とモールは、車と同じスタジオの映り込みで光らせる */
+    const pine = std(0x0e5c35, { roughness: 0.92 }); // リース用
+    const needleTex = keep((() => {
+      const [c, x] = canvas(256, 256); x.fillStyle = "#8a8a8a"; x.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 1100; i++) { const u = rnd() * 256, v0 = rnd() * 256, l = 24 + rnd() * 90, g = 60 + Math.floor(rnd() * 190); x.strokeStyle = `rgb(${g},${g},${g})`; x.lineWidth = 1 + rnd() * 1.5; x.beginPath(); x.moveTo(u, v0); x.lineTo(u + (rnd() - 0.5) * 5, v0 + l); x.stroke(); }
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 1); t.anisotropy = 4; return t;
+    })());
+    const frond = keep(new THREE.ConeGeometry(0.5, 1, 9, 3, true).rotateZ(-Math.PI / 2).translate(0.5, 0, 0)); // 根もとが原点、先が +x の、平たい房
+    { // 根もと→先で明るく、下側は暗く
+      const p = frond.attributes.position!, col = new Float32Array(p.count * 3);
+      for (let i = 0; i < p.count; i++) {
+        const t = p.getX(i), up = clamp((p.getY(i) / Math.max(1e-4, 0.5 * (1 - t))) * 0.5 + 0.5, 0, 1), k = (0.45 + 0.55 * up) * 1.35, m = lerp(0.35, 1, t ** 0.7);
+        col[i * 3] = lerp(0.04, 0.16, m) * k; col[i * 3 + 1] = lerp(0.16, 0.5, m) * k; col[i * 3 + 2] = lerp(0.08, 0.26, m) * k;
+      }
+      frond.setAttribute("color", new THREE.BufferAttribute(col, 3));
+    }
+    const needleMat = std(0xffffff, { map: needleTex, vertexColors: true, roughness: 0.8, side: THREE.DoubleSide }), frostMat = std(0xdfe8f4, { roughness: 0.95, side: THREE.DoubleSide });
+    const coreMat = std(0x06231a, { roughness: 0.95 }), skirtMat = std(0xa81a2e, { roughness: 0.9 }), furMat = std(0xfafafa, { roughness: 0.95 });
+    const ornMat = keep(new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.07, envMap: carEnv, envMapIntensity: 1.7 })), ornGeo = new THREE.SphereGeometry(1, 20, 14);
+    const capMat = keep(new THREE.MeshStandardMaterial({ color: 0xffd27a, metalness: 1, roughness: 0.3, envMap: carEnv, envMapIntensity: 1.2 })), capGeo = new THREE.CylinderGeometry(1, 1, 1, 8);
+    const goldTin = keep(new THREE.MeshStandardMaterial({ color: 0xffd27a, metalness: 1, roughness: 0.3, envMap: carEnv, envMapIntensity: 1.4 })), silverTin = keep(new THREE.MeshStandardMaterial({ color: 0xe8eef8, metalness: 1, roughness: 0.28, envMap: carEnv, envMapIntensity: 1.3 }));
+    const ornCols = [0xffc45c, 0xe0213a, 0xe8edf5, 0x1f4fd8, 0xe0213a, 0xf2b8c6, 0xffc45c, 0x1f9d57].map((c) => new THREE.Color(c));
+    const soft = (() => { const [c, x] = canvas(64, 64), g = x.createRadialGradient(32, 32, 0, 32, 32, 30); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.35, "rgba(255,255,255,.35)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return keep(texOf(c)); })();
+    const softMat = keep(new THREE.PointsMaterial({ map: soft, size: 0.45, vertexColors: true, transparent: true, opacity: 0.42, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }));
+    const starTex = keep((() => { // 4つの尖った、きらめきの形
+      const [c, x] = canvas(64, 64); x.fillStyle = "#000"; x.fillRect(0, 0, 64, 64);
+      x.fillStyle = "#fff"; x.beginPath(); x.moveTo(32, 0); x.quadraticCurveTo(35, 29, 64, 32); x.quadraticCurveTo(35, 35, 32, 64); x.quadraticCurveTo(29, 35, 0, 32); x.quadraticCurveTo(29, 29, 32, 0); x.fill();
+      const g = x.createRadialGradient(32, 32, 0, 32, 32, 12); g.addColorStop(0, "rgba(255,255,255,.9)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return texOf(c);
+    })());
+    const glintMat = keep(new THREE.ShaderMaterial({
+      uniforms: { t: { value: 0 }, map: { value: starTex }, k: { value: 300 * ratio() }, gain: { value: 1 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: "attribute float ph; uniform float t; uniform float k; varying float a; void main() { a = pow(max(0.0, sin(t * 2.2 + ph)), 12.0); vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = max(0.0, 1.1 * a * k / -mv.z); gl_Position = projectionMatrix * mv; }",
+      fragmentShader: "uniform sampler2D map; uniform float gain; varying float a; void main() { float c = texture2D(map, gl_PointCoord).r; gl_FragColor = vec4(vec3(1.0, 0.93, 0.78) * c * a * gain, 1.0); }",
+    }));
     const starShape = new THREE.Shape();
     for (let i = 0; i < 10; i++) { const r = i % 2 ? 0.3 : 0.75, a = Math.PI / 2 + (i * Math.PI) / 5, px = Math.cos(a) * r, py = Math.sin(a) * r; if (i) starShape.lineTo(px, py); else starShape.moveTo(px, py); }
-    const starGeo = new THREE.ExtrudeGeometry(starShape, { depth: 0.2, bevelEnabled: false }).translate(0, 0, -0.1), starMat = glowMat(GOLD, 1.6), stars: THREE.Mesh[] = [];
-    const tree = (x: number, z: number, h: number) => {
+    const starGeo = keep(new THREE.ExtrudeGeometry(starShape, { depth: 0.2, bevelEnabled: false }).translate(0, 0, -0.1)), starMat = glowMat(GOLD, 2.4), stars: THREE.Mesh[] = [];
+    const haloMat = keep(new THREE.SpriteMaterial({ map: soft, color: 0xffd48a, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.5 }));
+    const qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), qc = new THREE.Quaternion(), qI = new THREE.Quaternion(), ZA = v(0, 0, 1), XA = v(1, 0, 0), p3 = new THREE.Vector3(), s3 = new THREE.Vector3(), up3 = new THREE.Vector3(), gc = new THREE.Color();
+    const tree = (x: number, z: number, h: number, sx: number) => {
       const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
-      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.48, 1.6, 12), trunkM); trunk.position.y = 0.8; g.add(trunk);
-      const tiers: { r: number; y0: number; ch: number }[] = [];
-      for (let i = 0; i < 5; i++) {
-        const t = i / 4, r = lerp(h * 0.36, h * 0.12, t), ch = h * 0.3, y0 = 1.2 + t * h * 0.6; tiers.push({ r, y0, ch });
-        const c = new THREE.Mesh(new THREE.ConeGeometry(r, ch, 32), pine); c.position.y = y0 + ch / 2; g.add(c);
+      const RINGS = small ? 12 : 18, y0 = 1.5, y1 = 1.2 + h * 0.93, sr = h * 0.41;
+      interface Tip { a: number; r: number; L: number; d: number; base: number }
+      const tips: Tip[][] = [], env: { y: number; r: number }[] = [], mats: THREE.Matrix4[] = [], frost: THREE.Matrix4[] = [], greys: number[] = [];
+      for (let r = 0; r < RINGS; r++) {
+        const t = r / (RINGS - 1), y = lerp(y0, y1, t), reach = lerp(h * 0.38, 0.4, t ** 0.85), cnt = Math.round(lerp(small ? 20 : 30, 6, t ** 0.8)), off = rnd() * 6.3, ring: Tip[] = []; let ey = 0, er = 0;
+        for (let k = 0; k < cnt; k++) {
+          const a = off + (k / cnt) * Math.PI * 2 + (rnd() - 0.5) * 0.3, L = reach * (0.85 + rnd() * 0.3), d = lerp(0.55, 0.22, t) + (rnd() - 0.5) * 0.18, wid = L * 0.52, thick = wid * 0.32;
+          qa.setFromAxisAngle(UP, -a); qb.setFromAxisAngle(ZA, -d); qc.setFromAxisAngle(XA, (rnd() - 0.5) * 0.7); qa.multiply(qb).multiply(qc);
+          mats.push(new THREE.Matrix4().compose(p3.set(Math.cos(a) * 0.12, y + (rnd() - 0.5) * 0.15, Math.sin(a) * 0.12), qa, s3.set(L, thick, wid))); greys.push(0.75 + rnd() * 0.5);
+          if (rnd() < 0.22) { up3.set(0, thick * 0.55, 0).applyQuaternion(qa); frost.push(new THREE.Matrix4().compose(p3.add(up3), qa, s3.set(L * 0.6, thick * 0.3, wid * 0.55))); }
+          ring.push({ a, r: Math.cos(d) * L, L, d, base: y }); ey += y - Math.sin(d) * L * 0.75; er += Math.cos(d) * L * 0.75;
+        }
+        tips.push(ring); env.push({ y: ey / cnt, r: er / cnt });
       }
-      const surface = (y: number) => tiers.reduce((m, t) => (y >= t.y0 && y <= t.y0 + t.ch ? Math.max(m, t.r * (1 - (y - t.y0) / t.ch)) : m), 0);
-      const star = new THREE.Mesh(starGeo, starMat); star.position.y = 1.2 + h * 0.9 + 0.5; g.add(star); stars.push(star);
-      const orn = new THREE.InstancedMesh(ornGeo, ornMat, small ? 26 : 52);
-      for (let i = 0; i < orn.count; i++) {
-        const t = tiers[Math.floor(rnd() * 5)]!, u = 0.1 + rnd() * 0.55, a = rnd() * Math.PI * 2, rr = t.r * (1 - u) + 0.08;
-        orn.setMatrixAt(i, m4.makeTranslation(Math.cos(a) * rr, t.y0 + u * t.ch, Math.sin(a) * rr)); orn.setColorAt(i, ornCols[i % ornCols.length]!);
+      const fol = new THREE.InstancedMesh(frond, needleMat, mats.length); mats.forEach((m, i) => { fol.setMatrixAt(i, m); fol.setColorAt(i, gc.setScalar(greys[i]!)); }); g.add(fol);
+      const fr = new THREE.InstancedMesh(frond, frostMat, frost.length); frost.forEach((m, i) => fr.setMatrixAt(i, m)); g.add(fr);
+      const core = new THREE.Mesh(new THREE.ConeGeometry(h * 0.17, h * 0.95, 18), coreMat); core.position.y = 1.2 + h * 0.475; g.add(core);
+      const skirt = new THREE.Mesh(new THREE.CylinderGeometry(sr, sr * 1.04, 0.16, 48), skirtMat); skirt.position.y = 0.08; g.add(skirt);
+      const fur = new THREE.Mesh(new THREE.TorusGeometry(sr * 1.02, 0.16, 10, 64), furMat); fur.rotation.x = Math.PI / 2; fur.position.y = 0.14; g.add(fur);
+      const at = (u: number) => { const f = u * (RINGS - 1), i = Math.min(RINGS - 2, Math.floor(f)), k = f - i; return { y: lerp(env[i]!.y, env[i + 1]!.y, k), r: lerp(env[i]!.r, env[i + 1]!.r, k) }; };
+      // 豆電球：らせんに5本。まわりに、にじむ光の粒を重ねる
+      const strands = small ? 3 : 5, per = small ? 55 : 85, bpos: V3[] = [];
+      for (let s = 0; s < strands; s++) for (let j = 0; j < per; j++) { const u = (j + 0.5) / per, e = at(u * 0.97), a = u * Math.PI * 2 * (5 + s * 0.4) + (s * Math.PI * 2) / strands, rr = e.r * (0.9 + rnd() * 0.2) + 0.1; bpos.push(v(Math.cos(a) * rr, e.y + 0.05, Math.sin(a) * rr)); }
+      bulbs(g, bpos);
+      const gGeo = keep(new THREE.BufferGeometry().setFromPoints(bpos)), gcol = new Float32Array(bpos.length * 3);
+      bpos.forEach((_, i) => { const c = bulbCols[i % bulbCols.length]!; gcol.set([c.r * 0.8, c.g * 0.8, c.b * 0.8], i * 3); }); gGeo.setAttribute("color", new THREE.BufferAttribute(gcol, 3)); g.add(new THREE.Points(gGeo, softMat));
+      // 飾りの玉（枝の先に、ぶらさげる）と、金具
+      const NO = small ? 46 : 96, orn = new THREE.InstancedMesh(ornGeo, ornMat, NO), cap = new THREE.InstancedMesh(capGeo, capMat, NO), glintPts: V3[] = [];
+      for (let i = 0; i < NO; i++) {
+        const ring = tips[Math.floor(rnd() ** 0.8 * (RINGS - 1.2))]!, tp = ring[Math.floor(rnd() * ring.length)]!, f = 0.4 + rnd() * 0.55, s = 0.13 + rnd() * 0.13 + (i % 9 === 0 ? 0.08 : 0);
+        const rr = 0.12 + tp.r * f, y = tp.base - Math.sin(tp.d) * tp.L * f - s * 1.2 - 0.05, px = Math.cos(tp.a) * rr, pz = Math.sin(tp.a) * rr;
+        orn.setMatrixAt(i, m4.compose(p3.set(px, y, pz), qI, s3.set(s, s, s))); orn.setColorAt(i, ornCols[i % ornCols.length]!);
+        cap.setMatrixAt(i, m4.compose(p3.set(px, y + s, pz), qI, s3.set(s * 0.4, s * 0.35, s * 0.4)));
+        if (i % 3 === 0) glintPts.push(v(px, y + s * 0.4, pz));
       }
-      g.add(orn);
-      const spiral: V3[] = [], M = small ? 40 : 72;
-      for (let j = 0; j < M; j++) { const t = j / (M - 1), y = 1.5 + t * h * 0.84, rr = surface(y) + 0.12, a = t * Math.PI * 2 * 6; spiral.push(v(Math.cos(a) * rr, y, Math.sin(a) * rr)); }
-      bulbs(g, spiral);
+      g.add(orn, cap);
+      // モール：金と銀を、らせんに巻く
+      for (const [mat, ph] of [[goldTin, 0], [silverTin, Math.PI]] as const) {
+        const pts: V3[] = [], N = small ? 140 : 260;
+        for (let j = 0; j <= N; j++) { const u = j / N, e = at(u * 0.96), a = u * Math.PI * 2 * 6 + ph, rr = e.r * 1.12 + 0.12 + Math.sin(u * 150) * 0.06; pts.push(v(Math.cos(a) * rr, e.y + 0.18 + Math.cos(u * 150) * 0.04, Math.sin(a) * rr)); }
+        g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), N * 2, 0.045, 5), mat));
+      }
+      // きらめき：飾りと豆電球のところで、ときどき光る
+      glintPts.push(...bpos.filter((_, i) => i % 11 === 0));
+      const kGeo = keep(new THREE.BufferGeometry().setFromPoints(glintPts)); kGeo.setAttribute("ph", new THREE.BufferAttribute(Float32Array.from(glintPts, () => rnd() * 6.3), 1)); g.add(new THREE.Points(kGeo, glintMat));
+      const star = new THREE.Mesh(starGeo, starMat); star.scale.setScalar(1.25); star.position.y = y1 + 0.55; g.add(star); stars.push(star);
+      const halo = new THREE.Sprite(haloMat); halo.scale.setScalar(3.4); halo.position.copy(star.position); g.add(halo); // 星のまわりの、ほんのりした光
+      const pl = new THREE.PointLight(0xffd7a0, 28, 14, 2); pl.position.set(-sx * (sr + 1.2), h * 0.42, 2.4); g.add(pl); // 会場の中央側から、ほんのり暖かく照らす
     };
-    // 搬入口と並んだ車の外側、いちばん奥の両すみ（車の通り道と展示枠の外）
-    tree(-16.5, -21, 8.2); tree(16.5, -21, 8.2);
+    // 大型画面の両わき。搬入口（x ±7）と、並んだ車（x ±8.5）の外側
+    tree(-14.5, -21.5, 10, -1); tree(14.5, -21.5, 10, 1);
 
     /* プレゼント。ツリーの根もとに積む */
     const giftMats = [0xd62839, 0x1f9d57, 0xf2c14e, 0xf4f4f0, 0x2a6fdb].map((c) => std(c, { roughness: 0.5 })), ribbonMat = std(0xffd37a, { metalness: 0.5, roughness: 0.35 });
     const giftGeo = new THREE.BoxGeometry(1, 1, 1), ribA = new THREE.BoxGeometry(1.02, 1.02, 0.16), ribB = new THREE.BoxGeometry(0.16, 1.02, 1.02), bowGeo = new THREE.SphereGeometry(0.15, 10, 8);
-    const gifts = (cx: number, cz: number, n: number) => {
+    const gifts = (cx: number, cz: number, n: number, sx: number, sr: number) => { // sr: ツリーのスカートの半径。その外に置く
       for (let i = 0; i < n; i++) {
-        const size = 0.5 + rnd() * 0.6, a = Math.PI * (0.12 + 0.76 * rnd()), rad = 2.2 + rnd() * 1.9;
-        const b = new THREE.Mesh(giftGeo, giftMats[i % giftMats.length]!); b.scale.setScalar(size); b.position.set(cx + Math.cos(a) * rad, size / 2, cz + Math.sin(a) * rad); b.rotation.y = rnd() * Math.PI;
+        const size = 0.5 + rnd() * 0.7, a = Math.PI * (0.05 + 0.45 * rnd()), rad = sr + 0.6 + rnd() * 1.4;
+        const b = new THREE.Mesh(giftGeo, giftMats[i % giftMats.length]!); b.scale.setScalar(size); b.position.set(cx + sx * Math.cos(a) * rad, size / 2, cz + Math.sin(a) * rad); b.rotation.y = rnd() * Math.PI;
         for (const geo of [ribA, ribB]) b.add(new THREE.Mesh(geo, ribbonMat));
         const bow = new THREE.Mesh(bowGeo, ribbonMat); bow.position.y = 0.56; b.add(bow); scene.add(b);
       }
     };
-    gifts(-16.5, -21, 7); gifts(16.5, -21, 7);
+    gifts(-14.5, -21.5, 8, -1, 4.1); gifts(14.5, -21.5, 8, 1, 4.1);
 
     /* 壁のリースと、壁沿いのガーランド */
     const ringGeo = new THREE.TorusGeometry(0.95, 0.24, 10, 28), bowRed = std(0xd62839, { roughness: 0.5 }), bowWing = new THREE.SphereGeometry(0.2, 10, 8);
@@ -349,6 +412,7 @@ export function createStage(host: HTMLElement, seats: StageSeat[], calm: boolean
     xmasTick = (dt, near, t) => {
       const k = calm ? 0 : Math.sin(t * 2.2) * 0.45, base = near ? 0.95 : 1.35;
       twA.color.setScalar(base + k); twB.color.setScalar(base - k);
+      glintMat.uniforms.t!.value = calm ? 0 : t; glintMat.uniforms.gain!.value = lerp(glintMat.uniforms.gain!.value, near ? 0.45 : 1, 1 - Math.exp(-dt * 3)); softMat.opacity = (near ? 0.25 : 0.42) + (calm ? 0 : Math.sin(t * 2.2) * 0.08);
       snowMat.opacity = lerp(snowMat.opacity, near ? 0.4 : 0.75, 1 - Math.exp(-dt * 3));
       if (calm) return;
       for (const s of stars) s.rotation.y += dt * 0.8;
