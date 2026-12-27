@@ -1,7 +1,7 @@
 # クルマドラフト会議
 
 選ぶのは、クルマのほう。40台のクルマがあなたの話を聞いて指名し、買い方まで提案する診断サイトです。
-https://kuruma-draft.nomhiro1204.workers.dev
+公開は終了しました（イベントでの利用が終わったため）。動かすには、自分の Azure と Cloudflare の環境が必要です。`wrangler.jsonc` のエンドポイントとデプロイ名を書き換えてください。
 
 ## 役割分担
 
@@ -19,12 +19,12 @@ https://kuruma-draft.nomhiro1204.workers.dev
 ```bash
 npm install
 npx wrangler types
-echo "AZURE_KEY=..." > .dev.vars   # rg-kuruma-draft / aif-kuruma-draft-jpe のキー
+echo "AZURE_KEY=..." > .dev.vars   # Azure AI のキー
 npm run dev
 npm run check                      # 型検査とテスト
 npx tsx scripts/og.ts              # 車や買い方の名前を変えたら共有画像を作り直す
 npm run deploy
-npx tsx scripts/flow.ts https://kuruma-draft.nomhiro1204.workers.dev   # 押すだけで最後まで遊べるか
+npx tsx scripts/flow.ts <公開先のURL>   # 押すだけで最後まで遊べるか
 ```
 
 ## 評価
@@ -40,8 +40,8 @@ npx tsx eval/persona/ablate.ts --vote            # 変更を1つずつ外した�
 npx tsx eval/persona/drop.ts                     # 質問を1つずつ無くした比較
 npx tsx eval/attack.ts                         # AIへの命令の検出
 npx tsx eval/order.ts                          # 選択肢の並び順の影響
-npx tsx eval/rewrite.ts https://kuruma-draft.nomhiro1204.workers.dev   # 書き直しの頻度とトークン量
-npx tsx eval/latency.ts https://kuruma-draft.nomhiro1204.workers.dev
+npx tsx eval/rewrite.ts <公開先のURL>   # 書き直しの頻度とトークン量
+npx tsx eval/latency.ts <公開先のURL>
 ```
 
 結果のまとめは [docs/findings.md](docs/findings.md) にあります。
@@ -58,3 +58,7 @@ npx tsx eval/latency.ts https://kuruma-draft.nomhiro1204.workers.dev
 ## 上限と費用
 
 1日の上限は `wrangler.jsonc` の `SCOUT_PER_DAY`（入力中の採点）、`DRAFT_PER_DAY`（指名）、`LLM_PER_DAY`（LLMを使う指名）で決めます。採点と指名はDecisionのデプロイも分けてあり（`decision11` と `decision11-draft`）、採点が混んでも指名は止まりません。LLMの上限に達すると、口説き文句は定型文になります。利用者の文章は保存せず、ログにも残しません。
+
+## ライセンス
+
+[MIT](LICENSE)

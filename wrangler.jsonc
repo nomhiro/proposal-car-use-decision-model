@@ -1,7 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "kuruma-draft",
-  "account_id": "4a9e26ea049d14ea31d20f7a086eaa7c",
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-12-16",
   "workers_dev": true,
